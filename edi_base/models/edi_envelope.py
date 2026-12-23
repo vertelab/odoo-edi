@@ -284,6 +284,10 @@ class EdiEnvelope(models.Model):
         FOR UPDATE SKIP LOCKED, runs each envelope in a savepoint and
         commits per envelope. Returns the number of envelopes processed.
         """
+        # Pending ORM writes (new envelopes, retry_after, state changes) must
+        # reach the database before the raw SELECT — otherwise a just-created
+        # envelope is invisible to the queue (seen in full-suite runs).
+        self.env.flush_all()
         retry_from = self._get_retry_from()
         processed = 0
         while processed < job_count:
