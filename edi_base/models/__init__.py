@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from . import edi_envelope
+from . import edi_envelope_event
 from . import edi_message
 from . import edi_message_format
 from . import edi_transport

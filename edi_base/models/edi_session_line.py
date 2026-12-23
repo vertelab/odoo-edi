@@ -14,7 +14,11 @@ class EdiSessionLine(models.Model):
 
     session_id = fields.Many2one("edi.session", string="Session")
 
-    odoo_reference = fields.Reference(selection=[('purchase.order', "Purchase")], string="Odoo Reference", help="Is the odoo record connected to this line.")
+    odoo_reference = fields.Reference(selection='_selection_target_model', string="Odoo Reference", help="Is the odoo record connected to this line.")
+
+    @api.model
+    def _selection_target_model(self):
+        return [(model.model, model.name) for model in self.env['ir.model'].sudo().search([])]
 
     def pack(self):
         self.ensure_one()

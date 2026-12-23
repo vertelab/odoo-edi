@@ -36,7 +36,7 @@
     'website': 'https://vertel.se/apps/odoo-',
     'images': ['static/description/banner.png'], # 560x280
     'license': 'AGPL-3',
-    'depends': ['account_edi_ubl_cii'],
+    'depends': ['account_edi_ubl_cii', 'cron_tick'],
      #"external_dependencies": {
      #   "bin": ["openssl",], 
      #   "python": ["acme_tiny", "IPy",],
@@ -55,6 +55,7 @@
         'views/menu.xml',
         'wizard/edi_envelope_wizard.xml',
         'data/edi_message_format.xml',
+        'data/cron_task.xml',
     ],
     'demo': [],
     'application': False,

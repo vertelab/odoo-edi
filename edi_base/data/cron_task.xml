@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Meddelandekön på edi_base (message-delivery-queue, D4).
+
+            Kön körs av cron.task (odoo-base/cron_tick), inte av en egen
+            ir.cron. Kadens `min` = 5 minuter — golvet; batchutskick kan
+            trigga direkt med POST /cron/trigger/edi_envelope_queue.
+
+            `active` sätts explicit: en inaktiv rad kör aldrig.
+        -->
+        <record id="cron_task_edi_envelope_queue" model="cron.task">
+            <field name="name">EDI: envelope queue</field>
+            <field name="technical_name">edi_envelope_queue</field>
+            <field name="module">edi_base</field>
+            <field name="model_name">edi.envelope</field>
+            <field name="method_name">_cron_process_queue</field>
+            <field name="cadence">min</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

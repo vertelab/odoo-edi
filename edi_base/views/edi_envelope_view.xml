@@ -4,12 +4,18 @@
         <field name="name">edi.envelope.list</field>
         <field name="model">edi.envelope</field>
         <field name="arch" type="xml">
-            <list string="EDI Envelope">
+            <list string="EDI Envelope"
+                  decoration-danger="queue_state == 'failed'"
+                  decoration-warning="queue_state == 'retry'"
+                  decoration-muted="queue_state == 'manual'">
                 <field name="name"/>
                 <field name="sender"/>
                 <field name="receiver"/>
                 <field name="type"/>
+                <field name="queue_state"/>
+                <field name="delivery_state"/>
                 <field name="state"/>
+                <field name="attempt_count"/>
             </list>
         </field>
     </record>
@@ -19,6 +25,11 @@
         <field name="model">edi.envelope</field>
         <field name="arch" type="xml">
             <form string="EDI Envelope">
+                <header>
+                    <button name="action_retry" type="object"
+                            string="Retry" class="btn-primary"
+                            invisible="queue_state not in ('failed', 'retry', 'cancelled')"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
@@ -32,9 +43,33 @@
                             <field name="type" readonly="1"/>
                             <field name="state" readonly="1"/>
                             <field name="transport_id" readonly="1"/>
+                            <field name="reference" readonly="1"/>
+                            <field name="res_model" invisible="1"/>
+                            <field name="res_id" invisible="1"/>
+                            <field name="queue_state" readonly="1"/>
+                            <field name="delivery_state" readonly="1"/>
+                            <field name="attempt_count" readonly="1"/>
+                            <field name="retry_after" readonly="1"/>
+                            <field name="last_error" readonly="1"/>
                         </group>
-                        <field name="message_ids" readonly="1"/>
                     </group>
+                    <notebook>
+                        <page string="Messages" name="messages">
+                            <field name="message_ids" readonly="1"/>
+                        </page>
+                        <page string="Event Log" name="events">
+                            <field name="event_ids" readonly="1">
+                                <list>
+                                    <field name="occurred_at"/>
+                                    <field name="kind"/>
+                                    <field name="source"/>
+                                    <field name="error_code"/>
+                                    <field name="error_text"/>
+                                    <field name="raw"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
@@ -45,5 +80,15 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">edi.envelope</field>
         <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Fellistan: kuvert som inte kunde genereras (D18). En vy över
+         händelseloggen — ingen egen tabell. -->
+    <record id="action_open_edi_envelope_failed_view" model="ir.actions.act_window">
+        <field name="name">EDI Envelope Failed</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.envelope</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('queue_state', '=', 'failed')]</field>
     </record>
 </odoo>

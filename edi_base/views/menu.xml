@@ -12,6 +12,13 @@
         sequence="5"
     />
 
+    <menuitem id="edi_envelope_failed"
+        name="Envelope Failed"
+        action="action_open_edi_envelope_failed_view"
+        parent="edi_parent"
+        sequence="7"
+    />
+
     <menuitem id="edi_message"
         name="EDI Message"
         action="action_open_edi_message_view"
