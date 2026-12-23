@@ -70,4 +70,22 @@
         <field name="name">urn:fdc:peppol.eu:poacc:trns:invoice_response:3</field>
         <field name="description">Peppol Invoice Response 3</field>
     </record>
+
+    <!-- ORDER CANCELLATION (T115) -->
+    <record id="edi_message_format_peppol_order_cancellation" model="edi.message.format">
+        <field name="name">urn:fdc:peppol.eu:poacc:trns:order_cancellation:3</field>
+        <field name="description">Peppol Order Cancellation 3</field>
+    </record>
+
+    <!-- MESSAGE LEVEL RESPONSE (T71) -->
+    <record id="edi_message_format_peppol_mlr" model="edi.message.format">
+        <field name="name">urn:fdc:peppol.eu:poacc:trns:mlr:3</field>
+        <field name="description">Peppol Message Level Response 3</field>
+    </record>
+
+    <!-- CATALOGUE RESPONSE (T58) -->
+    <record id="edi_message_format_peppol_catalogue_response" model="edi.message.format">
+        <field name="name">urn:fdc:peppol.eu:poacc:trns:catalogue_response:3</field>
+        <field name="description">Peppol Catalogue Response 3</field>
+    </record>
 </odoo>

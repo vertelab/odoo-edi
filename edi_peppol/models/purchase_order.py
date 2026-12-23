@@ -17,6 +17,13 @@ class PurchaseOrder(models.Model):
     customer_partner_id = fields.Many2one('res.partner')
     show_send_peppol_button = fields.Boolean(compute="compute_show_send_peppol_button", store=False) #compute="compute_show_send_peppol_button"
     peppol_order_reference = fields.Char(string="Peppol Order Ref")
+    peppol_response_code = fields.Char(
+        string="Peppol Response Code",
+        help="Last response code (UNCL4343) received for this order: "
+             "AP accepted, CA accepted with change, RE rejected, AB acknowledged.")
+    edi_change_sequence = fields.Integer(
+        string="Order Change Sequence", default=1,
+        help="Sequence number on Peppol Order Change (T114).")
 
     def compute_show_send_peppol_button(self):
         for purchase_order in self:

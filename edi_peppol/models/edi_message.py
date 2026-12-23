@@ -27,8 +27,9 @@ class EdiMessage(models.Model):
             if not self.message_format_id:
                 _logger.warning("No message type found peppol")
                 return False
-            # return payload_dict
-            self._process_peppol_message(payload=payload_dict)
+            processed = self._process_peppol_message(payload=payload_dict)
+            if processed:
+                return processed
 
         return result
 
@@ -103,8 +104,8 @@ class EdiMessage(models.Model):
             # Get the root element (try common UBL document types)
             document_types = [
                 'Catalogue', 'ApplicationResponse', 'Invoice',
-                'Order', 'OrderResponse', 'DespatchAdvice',
-                'CreditNote', 'DebitNote'
+                'Order', 'OrderResponse', 'OrderChange', 'OrderCancellation',
+                'DespatchAdvice', 'CreditNote', 'DebitNote'
             ]
 
             document = None
