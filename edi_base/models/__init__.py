@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from . import edi_delivery_error
+from . import edi_xml
 from . import edi_channel
 from . import edi_transport_format
 from . import edi_transport_type

@@ -126,7 +126,25 @@ class EdiEnvelope(models.Model):
 
     reference = fields.Reference(
         string='Reference', selection='_selection_target_model',
-        compute='_compute_reference')
+        compute='_compute_reference', search='_search_reference')
+
+    @api.model
+    def _search_reference(self, operator, value):
+        """Search by the source document (D20).
+
+        Accepts `model,id` and a plain document number — a search for the
+        invoice number finds the envelope, like Bots' `reference`.
+        """
+        if not isinstance(value, str) or not value:
+            return [('id', '=', False)]
+        if ',' in value:
+            model, _, rec_id = value.partition(',')
+            return [('res_model', '=', model), ('res_id', '=', int(rec_id or 0))]
+        invoices = self.env['account.move'].sudo().search(
+            [('name', 'ilike', value)], limit=100)
+        return ['|', ('name', 'ilike', value),
+                '&', ('res_model', '=', 'account.move'),
+                ('res_id', 'in', invoices.ids)]
 
     # ── Event log ───────────────────────────────────────────────────────
     event_ids = fields.One2many(
@@ -266,6 +284,7 @@ class EdiEnvelope(models.Model):
         FOR UPDATE SKIP LOCKED, runs each envelope in a savepoint and
         commits per envelope. Returns the number of envelopes processed.
         """
+        retry_from = self._get_retry_from()
         processed = 0
         while processed < job_count:
             self.env.cr.execute("""
@@ -273,10 +292,13 @@ class EdiEnvelope(models.Model):
                  WHERE queue_state IN ('queued', 'retry')
                    AND (retry_after IS NULL
                         OR retry_after <= (now() AT TIME ZONE 'UTC'))
+                   AND (queue_state <> 'retry'
+                        OR %s IS NULL
+                        OR write_date >= %s)
                  ORDER BY id
                  LIMIT 1
                    FOR UPDATE SKIP LOCKED
-            """)
+            """, (retry_from, retry_from))
             row = self.env.cr.fetchone()
             if not row:
                 break
@@ -391,6 +413,27 @@ class EdiEnvelope(models.Model):
                        'last_error': False})
         self.flush_recordset(['queue_state', 'retry_after', 'last_error'])
         return True
+
+    # ── retry_from (D19) ──────────────────────────────────────────────
+
+    @api.model
+    def _get_retry_from(self):
+        """The start point for automatic retries (D19).
+
+        Set the first time automatic retry is enabled. Envelopes in `retry`
+        whose error is older than this are NOT picked — the Bots lesson:
+        a new installation must not resend every old failure.
+        """
+        return self.env['ir.config_parameter'].sudo().get_param(
+            'edi_base.retry_from') or None
+
+    @api.model
+    def _enable_automatic_retry(self):
+        """Enable automatic retry and stamp the start point once (D19)."""
+        params = self.env['ir.config_parameter'].sudo()
+        if not params.get_param('edi_base.retry_from'):
+            params.set_param('edi_base.retry_from', fields.Datetime.now())
+        return params.get_param('edi_base.retry_from')
 
     @api.model
     def _trigger_queue(self):
