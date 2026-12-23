@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 
+from . import edi_delivery_error
+from . import edi_channel
+from . import edi_transport_format
+from . import edi_transport_type
+from . import edi_transport_type_test
 from . import edi_envelope
 from . import edi_envelope_event
 from . import edi_message

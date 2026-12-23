@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Destination channels (D6). `mina_meddelanden` is open to public
+             actors only (D8). Min Myndighetspost is a mailbox operator inside
+             `mina_meddelanden`, not a channel of its own. -->
+        <record id="edi_channel_peppol" model="edi.channel">
+            <field name="code">peppol</field>
+            <field name="name">Peppol</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="edi_channel_kivra" model="edi.channel">
+            <field name="code">kivra</field>
+            <field name="name">Kivra</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="edi_channel_mina_meddelanden" model="edi.channel">
+            <field name="code">mina_meddelanden</field>
+            <field name="name">Mina meddelanden</field>
+            <field name="sequence">30</field>
+            <field name="requires_public_actor" eval="True"/>
+        </record>
+        <record id="edi_channel_gs1" model="edi.channel">
+            <field name="code">gs1</field>
+            <field name="name">GS1</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="edi_channel_bgc" model="edi.channel">
+            <field name="code">bgc</field>
+            <field name="name">BGC</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="edi_channel_email" model="edi.channel">
+            <field name="code">email</field>
+            <field name="name">E-post</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="edi_channel_post" model="edi.channel">
+            <field name="code">post</field>
+            <field name="name">Papperspost</field>
+            <field name="sequence">70</field>
+        </record>
+    </data>
+</odoo>

@@ -15,6 +15,7 @@ class TestEdiEnvelopeQueue(TransactionCase):
         cls.transport = cls.env['edi.transport'].create({
             'name': 'Test transport',
             'type': 'none',
+            'transport_type': 'test',
         })
 
     def _envelope(self, **kw):

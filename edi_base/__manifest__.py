@@ -43,9 +43,12 @@
      #},
     'data': [
         'security/ir.model.access.csv',
+        'data/edi_channel.xml',
         'views/edi_envelope_view.xml',
         'views/edi_message_view.xml',
         'views/edi_transport_view.xml',
+        'views/edi_channel_view.xml',
+        'views/res_company_inherited_view.xml',
         'views/edi_route_view.xml',
         'views/edi_route_line_view.xml',
         'views/edi_session_view.xml',

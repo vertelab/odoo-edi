@@ -11,6 +11,10 @@ class EdiMessage(models.Model):
     message_format_id = fields.Many2one("edi.message.format", string="Message Format", ondelete="cascade")
     payload = fields.Binary(string="Payload")
     payload_filename = fields.Char(string="Payload filename")
+    mimetype = fields.Char(string="Mime Type")
+    charset = fields.Char(string="Charset", default='utf-8')
+    message_type = fields.Char(string="Message Type",
+                               help="Message type the format declaration uses (D7), e.g. 'invoice'.")
     consignor = fields.Many2one("res.partner", string="Consignor")
     consignee = fields.Many2one("res.partner", string="Consignee")
     sender = fields.Many2one("res.partner", string="Sender")

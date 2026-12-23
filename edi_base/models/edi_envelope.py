@@ -9,6 +9,8 @@ from datetime import timedelta
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
+from .edi_delivery_error import classify_error
+
 _logger = logging.getLogger(__name__)
 
 # Queue states owned by the queue worker (D2/D3). `delivery_state` is a
@@ -81,6 +83,13 @@ class EdiEnvelope(models.Model):
         ('to_be_sent', 'To be sent'),('sent', 'Sent'), ('received', 'Received'), ('error', 'Error')])
 
     transport_id = fields.Many2one('edi.transport', string="Transport")
+    channel_id = fields.Many2one(
+        'edi.channel', string="Channel", index=True,
+        help="Destination channel (D6). The transport is what we call; the "
+             "channel is where the document lands.")
+    mimetype = fields.Char(string="Mime Type")
+    charset = fields.Char(string="Charset", default='utf-8')
+    message_type = fields.Char(string="Message Type")
 
     # ── Queue (owned by the worker) ─────────────────────────────────────
     queue_state = fields.Selection(
@@ -182,6 +191,71 @@ class EdiEnvelope(models.Model):
                     best = event.kind
             env.delivery_state = KIND_TO_STATE.get(best, 'none') if best else 'none'
 
+    # ── Channel selection, sender gate, collector (D6–D9) ───────────────
+
+    @api.model
+    def _select_channel(self, partner, message_type=None, company=None):
+        """Pick the channel + transport for `partner` (D6).
+
+        Channel comes from the partner's capabilities in the company's
+        priority order; the transport is the one that serves that channel and
+        declares a format for `message_type`. Returns
+        `(channel, transport, capability)` — empty recordsets when there is
+        no channel (never a silent fallback).
+        """
+        empty = (self.env['edi.channel'], self.env['edi.transport'],
+                 self.env['res.partner.delivery.capability'])
+        if not partner:
+            return empty
+        for channel, capability in partner._edi_delivery_candidates():
+            transport = self.env['edi.transport'].search([
+                ('channel_id', '=', channel.id)], limit=1)
+            if transport:
+                return channel, transport, capability
+        return empty
+
+    @api.model
+    def _queue_message(self, message, company=None):
+        """Put one message in the queue (D6–D9, D22).
+
+        Selects the channel, applies the sender gate and the format check
+        before packing, and either reuses an open envelope (when the
+        transport's `envelope_limit` is 0) or creates one. The collector key
+        is (receiver, channel, message_type, charset) — messages that differ
+        in any of them never share an envelope. Returns the envelope; empty
+        when the partner has no channel (no silent fallback).
+        """
+        company = company or self.env.company
+        partner = message.receiver or message.consignee
+        channel, transport, capability = self._select_channel(
+            partner, message.message_type, company)
+        if not channel:
+            return self.env['edi.envelope']
+        channel._check_sender(company)
+        transport._check_format(message.message_type)
+        key = {
+            'receiver': partner.id,
+            'channel_id': channel.id,
+            'message_type': message.message_type or False,
+            'charset': message.charset or 'utf-8',
+        }
+        envelope = self.env['edi.envelope']
+        if transport.envelope_limit == 0:
+            envelope = self.search([
+                ('queue_state', '=', 'queued'),
+                ('transport_id', '=', transport.id),
+            ] + [(k, '=', v) for k, v in key.items()], limit=1)
+        if not envelope:
+            envelope = self.create(dict(key, **{
+                'name': message.name or _("Envelope %s") % partner.name,
+                'sender': (message.sender or message.consignor).id or False,
+                'transport_id': transport.id,
+                'res_model': message.res_model,
+                'res_id': message.res_id,
+            }))
+        message.envelope_id = envelope
+        return envelope
+
     # ── Queue worker (called by cron.task `edi_envelope_queue`) ─────────
 
     @api.model
@@ -197,7 +271,8 @@ class EdiEnvelope(models.Model):
             self.env.cr.execute("""
                 SELECT id FROM edi_envelope
                  WHERE queue_state IN ('queued', 'retry')
-                   AND (retry_after IS NULL OR retry_after <= now())
+                   AND (retry_after IS NULL
+                        OR retry_after <= (now() AT TIME ZONE 'UTC'))
                  ORDER BY id
                  LIMIT 1
                    FOR UPDATE SKIP LOCKED
@@ -219,40 +294,102 @@ class EdiEnvelope(models.Model):
             self._trigger_queue()
         return processed
 
+    def _pack(self):
+        """Pack the messages into the envelope payload (D9).
+
+        Stores payload, filename, sha256 and mimetype BEFORE the state goes
+        to `packed`. A retry reuses the same bytes (D10) — an existing
+        payload is never re-packed.
+        """
+        self.ensure_one()
+        if self.payload and self.payload_hash:
+            return False
+        transport = self.transport_id
+        messages = self.message_ids
+        for message in messages:
+            transport._check_format(message.message_type)
+        packed = transport._get_transport_type().pack(transport, messages) or {}
+        payload = packed.get('payload')
+        if isinstance(payload, bytes):
+            payload = base64.b64encode(payload)
+        if not payload:
+            raise UserError(_(
+                "The transport returned an empty payload for envelope %s.",
+                self.name or self.id))
+        raw = base64.b64decode(payload) if isinstance(payload, str) else payload
+        self.write({
+            'payload': payload,
+            'payload_filename': packed.get('filename') or self.payload_filename,
+            'mimetype': packed.get('mimetype'),
+            'payload_hash': hashlib.sha256(raw).hexdigest(),
+        })
+        self.queue_state = 'packed'
+        self._add_event('packed', 'call', raw={
+            'filename': self.payload_filename,
+            'mimetype': self.mimetype,
+            'sha256': self.payload_hash,
+        })
+        return True
+
     def _process_one(self):
         """Send one envelope through its transport."""
         self.ensure_one()
+        if self.queue_state == 'accepted':
+            # Already handed over — a second call is the same shipment (D10).
+            return True
         transport = self.transport_id
         if not transport:
             raise UserError(_("Envelope %s has no transport.") % self.name)
         self.queue_state = 'sending'
-        result = transport.send_envelope()
+        if self.message_ids:
+            self._pack()
+        result = transport.send_envelope(self)
         if isinstance(result, dict) and result.get('error'):
             raise UserError(result['error'])
         self.queue_state = 'accepted'
         self.state = 'sent'
         self._add_event('submitted', 'call', raw=result)
-        self._add_event('provider_accepted', 'call', raw=result)
+        events = (result or {}).get('events') if isinstance(result, dict) else None
+        if events:
+            for event in events:
+                self._add_event(event.get('kind') or 'unknown', 'call',
+                                raw=event.get('raw') or event,
+                                error_code=event.get('error_code'),
+                                error_text=event.get('error_text'))
+        else:
+            self._add_event('provider_accepted', 'call', raw=result)
 
     def _mark_failure(self, exc):
-        """Classify and record a failed attempt (D5/D6)."""
+        """Classify and record a failed attempt (D5/D6).
+
+        Technical errors are retried with backoff; application errors stop
+        the envelope at once. After MAX_ATTEMPTS the envelope is `failed`.
+        """
         self.ensure_one()
+        retryable, error_code = classify_error(exc)
         self.attempt_count += 1
         self.last_error = str(exc)[:4000]
-        self._add_event('confirmed_failed', 'call', raw={'error': str(exc)},
-                        error_text=str(exc))
-        if self.attempt_count >= MAX_ATTEMPTS:
+        self._add_event('confirmed_failed', 'call', raw={
+            'error': str(exc), 'error_code': error_code,
+            'retryable': retryable},
+            error_code=error_code, error_text=str(exc))
+        if not retryable or self.attempt_count >= MAX_ATTEMPTS:
             self.queue_state = 'failed'
         else:
             self.queue_state = 'retry'
             self.retry_after = fields.Datetime.now() + timedelta(
                 minutes=5 * self.attempt_count)
+        # The worker picks the next row with plain SQL — flush first, or the
+        # same envelope is selected again on the next loop iteration.
+        self.flush_recordset(['queue_state', 'attempt_count', 'retry_after',
+                              'last_error'])
 
     def action_retry(self):
         """Put a failed/retry/cancelled envelope back in the queue."""
         for env in self:
             env.write({'queue_state': 'queued', 'retry_after': False,
                        'last_error': False})
+        self.flush_recordset(['queue_state', 'retry_after', 'last_error'])
         return True
 
     @api.model

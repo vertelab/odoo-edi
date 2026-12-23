@@ -9,6 +9,13 @@
                 <page string="EDI" name="edi">
                     <group>
                         <field name="route_id"/>
+                        <field name="delivery_capability_ids">
+                            <list editable="bottom">
+                                <field name="channel_id"/>
+                                <field name="key"/>
+                                <field name="verified"/>
+                            </list>
+                        </field>
                     </group>
                 </page>
             </page>

@@ -9,3 +9,6 @@ edi_base.access_edi_session,access_edi_session,edi_base.model_edi_session,base.g
 edi_base.access_edi_session_line,access_edi_session_line,edi_base.model_edi_session_line,base.group_user,1,1,1,1
 edi_base.file_upload_envelope_wizard,access_file_upload_envelope_wizard,edi_base.model_file_upload_envelope_wizard,base.group_user,1,1,1,1
 edi_base.access_edi_envelope_event,access_edi_envelope_event,edi_base.model_edi_envelope_event,base.group_user,1,0,1,0
+edi_base.access_edi_channel,access_edi_channel,edi_base.model_edi_channel,base.group_user,1,1,1,1
+edi_base.access_res_partner_delivery_capability,access_res_partner_delivery_capability,edi_base.model_res_partner_delivery_capability,base.group_user,1,1,1,1
+edi_base.access_edi_transport_format,access_edi_transport_format,edi_base.model_edi_transport_format,base.group_user,1,1,1,1

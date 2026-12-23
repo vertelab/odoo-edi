@@ -6,6 +6,9 @@
         <field name="arch" type="xml">
             <list string="EDI Transport">
                 <field name="name"/>
+                <field name="channel_id"/>
+                <field name="transport_type"/>
+                <field name="envelope_limit"/>
                 <field name="create_date"/>
             </list>
         </field>
@@ -20,7 +23,22 @@
                     <group>
                         <field name="name"/>
                         <field name="type"/>
+                        <field name="channel_id"/>
+                        <field name="transport_type"/>
+                        <field name="envelope_limit"/>
                     </group>
+                    <notebook>
+                        <page string="Format Declarations" name="formats">
+                            <field name="format_ids">
+                                <list>
+                                    <field name="message_type"/>
+                                    <field name="format"/>
+                                    <field name="mimetype"/>
+                                    <field name="max_size"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
