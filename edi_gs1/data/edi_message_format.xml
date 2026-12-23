@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- EDIFACT message formats of the ESAP 20.1 delivery flow (5.2).
+             The name's first part is the EDIFACT message type: edi_gs1
+             dispatches on it (`INVOIC:D:96A` → INVOIC). -->
+
+        <record id="edi_message_format_orders_d96a" model="edi.message.format">
+            <field name="name">ORDERS:D:96A</field>
+            <field name="description">EDIFACT ORDERS D96A (order)</field>
+        </record>
+
+        <record id="edi_message_format_ordrsp_d96a" model="edi.message.format">
+            <field name="name">ORDRSP:D:96A</field>
+            <field name="description">EDIFACT ORDRSP D96A (order response / acknowledgement)</field>
+        </record>
+
+        <record id="edi_message_format_desadv_d96a" model="edi.message.format">
+            <field name="name">DESADV:D:96A</field>
+            <field name="description">EDIFACT DESADV D96A (despatch advice)</field>
+        </record>
+
+        <record id="edi_message_format_aperak_d96a" model="edi.message.format">
+            <field name="name">APERAK:D:96A</field>
+            <field name="description">EDIFACT APERAK D96A (application error / acknowledgement)</field>
+        </record>
+
+        <record id="edi_message_format_contrl_d96a" model="edi.message.format">
+            <field name="name">CONTRL:D:96A</field>
+            <field name="description">EDIFACT CONTRL D96A (technical acknowledgement)</field>
+        </record>
+    </data>
+</odoo>

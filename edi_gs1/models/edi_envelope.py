@@ -14,6 +14,8 @@ _logger = logging.getLogger(__name__)
 class EdiEnvelope(models.Model):
     _inherit = 'edi.envelope'
 
+    type = fields.Selection(selection_add=[('gs1', 'GS1 EDIFACT')])
+
     @api.model
     def _selection_target_model(self):
         return [(model.model, model.name) for model in self.env['ir.model'].sudo().search([])]

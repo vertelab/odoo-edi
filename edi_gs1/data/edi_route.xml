@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Routes for the ESAP 20.1 delivery flow (5.2): one incoming and
+             one outgoing EDIFACT route. The partner is linked to its route
+             via `res.partner.route_id`; `direction` is the machine-readable
+             fact (edi-route-grammar D1). -->
+
+        <record id="edi_route_gs1_in" model="edi.route">
+            <field name="route_type">GS1 EDIFACT Incoming</field>
+            <field name="direction">in</field>
+        </record>
+
+        <record id="edi_route_gs1_out" model="edi.route">
+            <field name="route_type">GS1 EDIFACT Outgoing</field>
+            <field name="direction">out</field>
+        </record>
+
+        <!-- Incoming: ORDERS (customer's order), DESADV (supplier's advice),
+             INVOIC (supplier's invoice) and the acknowledgements. -->
+        <record id="edi_route_line_gs1_in_orders" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_in"/>
+            <field name="message_format_id" ref="edi_message_format_orders_d96a"/>
+            <field name="res_model">purchase.order</field>
+        </record>
+        <record id="edi_route_line_gs1_in_desadv" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_in"/>
+            <field name="message_format_id" ref="edi_message_format_desadv_d96a"/>
+            <field name="res_model">stock.picking</field>
+        </record>
+        <record id="edi_route_line_gs1_in_invoic" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_in"/>
+            <field name="message_format_id" ref="edi_base.edi_message_format_invoic_d96a"/>
+            <field name="res_model">account.move</field>
+        </record>
+
+        <!-- Outgoing: INVOIC (our invoice), ORDRSP (order response) and the
+             acknowledgements. -->
+        <record id="edi_route_line_gs1_out_invoic" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_out"/>
+            <field name="message_format_id" ref="edi_base.edi_message_format_invoic_d96a"/>
+            <field name="res_model">account.move</field>
+        </record>
+        <record id="edi_route_line_gs1_out_ordrsp" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_out"/>
+            <field name="message_format_id" ref="edi_message_format_ordrsp_d96a"/>
+            <field name="res_model">purchase.order</field>
+        </record>
+        <record id="edi_route_line_gs1_out_aperak" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_out"/>
+            <field name="message_format_id" ref="edi_message_format_aperak_d96a"/>
+        </record>
+        <record id="edi_route_line_gs1_out_contrl" model="edi.route.line">
+            <field name="route_id" ref="edi_route_gs1_out"/>
+            <field name="message_format_id" ref="edi_message_format_contrl_d96a"/>
+        </record>
+    </data>
+</odoo>

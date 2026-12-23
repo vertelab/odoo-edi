@@ -4,3 +4,8 @@ from . import edi_envelope
 from . import edi_message
 from . import edi_route
 from . import account_move
+from . import edi_message_orders
+from . import edi_message_ordrsp
+from . import purchase_order
+from . import edi_message_desadv
+from . import edi_message_ack

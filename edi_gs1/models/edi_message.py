@@ -557,11 +557,14 @@ class EdiMessage(models.Model):
         if message_type == 'INVOIC':
             return self._process_invoic()
         elif message_type == 'ORDERS':
-            # TODO: Implement ORDERS processing using same registry pattern
-            _logger.info(f"ORDERS processing not yet implemented for {self.name}")
-        else:
-            _logger.info(f"Generic processing not yet implemented for {self.name}")
-        return True
+            return self._process_orders()
+        elif message_type == 'ORDRSP':
+            return self._process_ordrsp()
+        elif message_type == 'DESADV':
+            return self._process_desadv()
+        # Not an EDIFACT message: let the next module in the MRO handle it
+        # (edi_peppol.unpack parses UBL/XML when this returns falsy).
+        return super().unpack()
 
     @api.model
     def pack(self, rec=None):
@@ -597,8 +600,21 @@ class EdiMessage(models.Model):
 
         # Create EDI message
         message_type = 'INVOIC'
-        message_format = self._get_or_create_message_format(message_type, 'D', '96A')
-        message_ref = invoice.name.replace('/', '_')
+        # Format version: use the one already on the partner's route line
+        # if it names a specific INVOIC variant (D96A/D01B/D03A), else D96A.
+        version, release = 'D', '96A'
+        route_id = invoice.partner_id.route_id
+        if route_id:
+            for rl in route_id.route_line_ids:
+                fmt_name = (rl.message_format_id.name or '')
+                parts = fmt_name.split(':')
+                if (len(parts) >= 3 and parts[0] == 'INVOIC'
+                        and parts[1] and parts[2]):
+                    version, release = parts[1], parts[2]
+                    break
+        message_format = self._get_or_create_message_format(
+            message_type, version, release)
+        message_ref = (invoice.name or str(invoice.id)).replace('/', '_')
 
         message = self.create({
             'name': f"{message_type} {message_ref}",
@@ -628,7 +644,8 @@ class EdiMessage(models.Model):
         segments = []
 
         # UNH - Message Header
-        segments.append(f"UNH+{self.message_reference}+INVOIC:D:96A:UN'")
+        fmt_name = (self.message_format_id.name or 'INVOIC:D:96A')
+        segments.append(f"UNH+{self.message_reference}+{fmt_name}:UN'")
 
         # BGM - Beginning of Message
         doc_code = '380' if invoice.move_type == 'out_invoice' else '381'  # 381 for credit note
