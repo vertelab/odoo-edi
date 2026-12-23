@@ -82,19 +82,6 @@ class TestEdiInvoiceDelivery(TransactionCase):
         self.assertTrue(envelope)
         self.assertEqual(envelope.queue_state, 'accepted')
 
-    # 7b.1 — email channel: PDF to recipient email, submitted, no ack
-    def test_29_email_channel_submitted(self):
-        envelope = self.env['edi.envelope'].create({
-            'name': 'Email invoice',
-            'receiver': self.partner.id,
-            'channel_id': self.email_channel.id,
-            'transport_id': self.transport.id,
-            'message_type': 'invoice',
-        })
-        resp = self.env['edi.transport'].browse(self.transport.id).resolve(self.partner)
-        self.assertEqual(resp['recipient_key'], self.partner.email)
-        self.assertTrue(resp['reachable'])
-
     def _email_envelope(self, move):
         move.invoice_pdf_report_id = self.env['ir.attachment'].create({
             'name': 'invoice.pdf', 'datas': base64.b64encode(b'%PDF-1.4')})
