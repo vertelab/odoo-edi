@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Testtransport (6.5): loggar i stället för att skicka, med en
+             formatdeklaration för fakturor. Se menyn EDI → EDI Transport. -->
+        <record id="edi_transport_test" model="edi.transport">
+            <field name="name">Test transport (logs, does not send)</field>
+            <field name="channel_id" ref="edi_base.edi_channel_email"/>
+            <field name="transport_type">test</field>
+            <field name="envelope_limit">1</field>
+        </record>
+        <record id="edi_transport_test_format_invoice" model="edi.transport.format">
+            <field name="transport_id" ref="edi_base.edi_transport_test"/>
+            <field name="message_type">invoice</field>
+            <field name="format">json</field>
+            <field name="mimetype">application/json</field>
+        </record>
+    </data>
+</odoo>

@@ -59,6 +59,7 @@
         'wizard/edi_envelope_wizard.xml',
         'data/edi_message_format.xml',
         'data/cron_task.xml',
+        'data/edi_transport_test.xml',
     ],
     'demo': [],
     'application': False,

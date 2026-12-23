@@ -207,3 +207,84 @@ class TestEdiChannelAndPackaging(TransactionCase):
         envelope._add_event('unknown', 'webhook', raw='{"code": "XY"}')
         self.assertEqual(envelope.event_ids[0].source, 'webhook')
         self.assertEqual(envelope.event_ids[0].raw, '{"code": "XY"}')
+
+
+class TestEdiTransportContract(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.partner = cls.env['res.partner'].create({
+            'name': 'Contract Receiver', 'email': 'contract@example.com'})
+        cls.sender = cls.env['res.partner'].create({'name': 'Contract Sender'})
+
+    # 6.1 — the contract: pack without an implementation gives a clear error
+    def test_24_transport_type_contract(self):
+        transport = self.env['edi.transport'].create({
+            'name': 'Base transport', 'transport_type': 'base'})
+        self.assertEqual(transport.resolve(self.partner), {})
+        self.assertEqual(transport.poll(), [])
+        self.assertEqual(transport.parse_receipt('{"x": 1}'), {})
+        with self.assertRaises(UserError) as caught:
+            transport.pack(self.env['edi.message'])
+        self.assertIn('pack()', str(caught.exception))
+        with self.assertRaises(UserError) as caught:
+            transport.send_envelope(self.env['edi.envelope'])
+        self.assertIn('send()', str(caught.exception))
+
+    # 6.3 — session line reference is generic (account.move can be packed)
+    def test_25_session_line_generic_reference(self):
+        line = self.env['edi.session.line'].create({'odoo_reference': 'res.partner,%s' % self.partner.id})
+        self.assertEqual(line.odoo_reference, self.partner)
+        # any model in the selection is accepted — an account.move too
+        models = [m[0] for m in self.env['edi.session.line']._selection_target_model()]
+        self.assertIn('account.move', models)
+        self.assertIn('res.partner', models)
+
+    # 6.4 — test transport: resolve, pack, send through the whole chain
+    def test_26_test_transport_chain(self):
+        channel = self.env.ref('edi_base.edi_channel_peppol')
+        transport = self.env['edi.transport'].create({
+            'name': 'Chain transport',
+            'channel_id': channel.id,
+            'transport_type': 'test',
+        })
+        self.env['edi.transport.format'].create({
+            'transport_id': transport.id,
+            'message_type': 'invoice',
+            'format': 'json',
+            'mimetype': 'application/json',
+        })
+        self.env['res.partner.delivery.capability'].create({
+            'partner_id': self.partner.id,
+            'channel_id': channel.id,
+            'key': '0007:123',
+        })
+        self.env.company.delivery_channel_priority = 'peppol'
+        resolved = transport.resolve(self.partner)
+        self.assertTrue(resolved['reachable'])
+        self.assertEqual(resolved['channel'], 'peppol')
+        msg = self.env['edi.message'].create({
+            'name': 'Chain invoice', 'sender': self.sender.id,
+            'receiver': self.partner.id, 'message_type': 'invoice'})
+        envelope = self.env['edi.envelope']._queue_message(msg)
+        self.assertTrue(envelope)
+        self.assertEqual(envelope.transport_id, transport)
+        self.env['edi.envelope']._cron_process_queue()
+        self.assertEqual(envelope.queue_state, 'accepted')
+        kinds = envelope.event_ids.mapped('kind')
+        self.assertIn('packed', kinds)
+        self.assertIn('submitted', kinds)
+        self.assertIn('provider_accepted', kinds)
+
+    # 6.5 — data loading gives the test transport a format row; view exists
+    def test_27_test_transport_data(self):
+        transport = self.env.ref('edi_base.edi_transport_test')
+        self.assertEqual(transport.transport_type, 'test')
+        self.assertTrue(transport.format_ids.filtered(
+            lambda f: f.message_type == 'invoice'))
+        view = self.env.ref('edi_base.view_edi_channel_list')
+        self.assertEqual(view.model, 'edi.channel')
+        menu = self.env.ref('edi_base.edi_envelope')
+        self.assertEqual(menu.action.res_model, 'edi.envelope')
