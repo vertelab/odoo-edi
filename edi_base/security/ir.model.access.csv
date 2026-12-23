@@ -12,3 +12,7 @@ edi_base.access_edi_envelope_event,access_edi_envelope_event,edi_base.model_edi_
 edi_base.access_edi_channel,access_edi_channel,edi_base.model_edi_channel,base.group_user,1,1,1,1
 edi_base.access_res_partner_delivery_capability,access_res_partner_delivery_capability,edi_base.model_res_partner_delivery_capability,base.group_user,1,1,1,1
 edi_base.access_edi_transport_format,access_edi_transport_format,edi_base.model_edi_transport_format,base.group_user,1,1,1,1
+edi_base.access_edi_message_type,access_edi_message_type,edi_base.model_edi_message_type,base.group_user,1,1,1,1
+edi_base.access_edi_confirm_rule,access_edi_confirm_rule,edi_base.model_edi_confirm_rule,base.group_user,1,1,1,1
+edi_base.access_edi_exchange_agreement,access_edi_exchange_agreement,edi_base.model_edi_exchange_agreement,base.group_user,1,1,1,1
+edi_base.access_edi_exchange_agreement_line,access_edi_exchange_agreement_line,edi_base.model_edi_exchange_agreement_line,base.group_user,1,1,1,1

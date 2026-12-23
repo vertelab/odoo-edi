@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The order-to-invoice chain on both tracks (D7). One row per
+             business event: the EDIFACT code and the Peppol CustomizationID
+             are the two ways to say the same thing. -->
+
+        <record id="edi_message_type_order" model="edi.message.type">
+            <field name="name">Order</field>
+            <field name="business_event">order</field>
+            <field name="edifact_code">ORDERS</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order:3</field>
+        </record>
+
+        <record id="edi_message_type_order_acknowledgement" model="edi.message.type">
+            <field name="name">Order acknowledgement</field>
+            <field name="business_event">order_acknowledgement</field>
+            <field name="edifact_code">ORDRSP</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_response:3</field>
+        </record>
+
+        <record id="edi_message_type_order_confirmation" model="edi.message.type">
+            <field name="name">Order confirmation</field>
+            <field name="business_event">order_confirmation</field>
+            <field name="edifact_code">ORDRSP</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_response_advanced:3</field>
+        </record>
+
+        <record id="edi_message_type_order_response" model="edi.message.type">
+            <field name="name">Order response</field>
+            <field name="business_event">order_response</field>
+            <field name="edifact_code">ORDRSP</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_response_advanced:3</field>
+        </record>
+
+        <record id="edi_message_type_order_change" model="edi.message.type">
+            <field name="name">Order change</field>
+            <field name="business_event">order_change</field>
+            <field name="edifact_code">ORDERS</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_change:3</field>
+        </record>
+
+        <record id="edi_message_type_order_cancellation" model="edi.message.type">
+            <field name="name">Order cancellation</field>
+            <field name="business_event">order_cancellation</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_cancellation:3</field>
+        </record>
+
+        <record id="edi_message_type_order_agreement" model="edi.message.type">
+            <field name="name">Order agreement</field>
+            <field name="business_event">order_agreement</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:order_agreement:3</field>
+        </record>
+
+        <record id="edi_message_type_catalogue" model="edi.message.type">
+            <field name="name">Catalogue</field>
+            <field name="business_event">catalogue</field>
+            <field name="edifact_code">PRICAT</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:catalogue:3</field>
+        </record>
+
+        <record id="edi_message_type_catalogue_response" model="edi.message.type">
+            <field name="name">Catalogue response</field>
+            <field name="business_event">catalogue_response</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:catalogue_response:3</field>
+        </record>
+
+        <record id="edi_message_type_despatch_advice" model="edi.message.type">
+            <field name="name">Despatch advice</field>
+            <field name="business_event">despatch_advice</field>
+            <field name="edifact_code">DESADV</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:despatch_advice:3</field>
+        </record>
+
+        <record id="edi_message_type_invoice" model="edi.message.type">
+            <field name="name">Invoice</field>
+            <field name="business_event">invoice</field>
+            <field name="edifact_code">INVOIC</field>
+            <field name="peppol_urn">urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</field>
+        </record>
+
+        <record id="edi_message_type_credit_note" model="edi.message.type">
+            <field name="name">Credit note</field>
+            <field name="business_event">credit_note</field>
+            <field name="edifact_code">INVOIC</field>
+            <field name="peppol_urn">urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0:creditnote</field>
+        </record>
+
+        <record id="edi_message_type_invoice_response" model="edi.message.type">
+            <field name="name">Invoice response</field>
+            <field name="business_event">invoice_response</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:invoice_response:3</field>
+        </record>
+
+        <record id="edi_message_type_message_level_response" model="edi.message.type">
+            <field name="name">Message level response</field>
+            <field name="business_event">message_level_response</field>
+            <field name="edifact_code">APERAK</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:mlr:3</field>
+        </record>
+
+        <record id="edi_message_type_punch_out" model="edi.message.type">
+            <field name="name">Punch out</field>
+            <field name="business_event">punch_out</field>
+            <field name="peppol_urn">urn:fdc:peppol.eu:poacc:trns:punch_out:3</field>
+        </record>
+    </data>
+</odoo>

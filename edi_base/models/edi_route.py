@@ -9,6 +9,11 @@ class EdiRoute(models.Model):
     _rec_name = "route_type"
 
     route_type = fields.Char(string="Route Type")
+    direction = fields.Selection(
+        [('out', 'Outgoing'), ('in', 'Incoming')],
+        string="Direction", required=True, default='out', index=True,
+        help="Which way the documents go. `route_type` is a label; the "
+             "direction is the machine-readable fact (D1 of edi-route-grammar).")
     route_line_ids = fields.One2many("edi.route.line", "route_id", string="Route Lines")
     session_ids = fields.One2many("edi.session", "route_id", string="Sessions")
 

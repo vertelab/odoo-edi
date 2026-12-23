@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list string="EDI Route">
                 <field name="route_type"/>
+                <field name="direction"/>
             </list>
         </field>
     </record>
@@ -18,6 +19,7 @@
                 <sheet>
                     <group>
                         <field name="route_type"/>
+                        <field name="direction"/>
                         <field name="route_line_ids"/>
                         <field name="session_ids"/>
                     </group>

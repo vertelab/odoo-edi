@@ -76,4 +76,10 @@
     <menuitem id="edi_message_format_menu" name="Message Format" action="edi_base.action_edi_message_format_view" parent="edi_base.edi_configuration"/>
 
     <menuitem id="edi_channel_menu" name="Channel" action="edi_base.action_open_edi_channel_view" parent="edi_base.edi_configuration"/>
+
+    <menuitem id="edi_message_type_menu" name="Message Type" action="edi_base.action_edi_message_type_view" parent="edi_base.edi_configuration"/>
+
+    <menuitem id="edi_confirm_rule_menu" name="Acknowledgement Rule" action="edi_base.action_edi_confirm_rule_view" parent="edi_base.edi_configuration"/>
+
+    <menuitem id="edi_exchange_agreement_menu" name="Exchange Agreement" action="edi_base.action_edi_exchange_agreement_view" parent="edi_parent" sequence="35"/>
 </odoo>

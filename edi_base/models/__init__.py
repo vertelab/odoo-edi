@@ -19,3 +19,6 @@ from . import edi_route_line
 from . import edi_session
 from . import edi_session_line
 from . import res_partner_inherited
+from . import edi_message_type
+from . import edi_confirm_rule
+from . import edi_exchange_agreement

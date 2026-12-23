@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_message_type_list" model="ir.ui.view">
+        <field name="name">edi.message.type.list</field>
+        <field name="model">edi.message.type</field>
+        <field name="arch" type="xml">
+            <list string="EDI Message Type">
+                <field name="business_event"/>
+                <field name="name"/>
+                <field name="edifact_code"/>
+                <field name="peppol_urn"/>
+                <field name="direction"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_message_type_form" model="ir.ui.view">
+        <field name="name">edi.message.type.form</field>
+        <field name="model">edi.message.type</field>
+        <field name="arch" type="xml">
+            <form string="EDI Message Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="business_event"/>
+                            <field name="direction"/>
+                        </group>
+                        <group>
+                            <field name="edifact_code"/>
+                            <field name="edifact_version"/>
+                            <field name="peppol_urn"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edi_message_type_view" model="ir.actions.act_window">
+        <field name="name">EDI Message Type</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.message.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

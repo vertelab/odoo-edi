@@ -15,6 +15,18 @@ class EdiMessage(models.Model):
     charset = fields.Char(string="Charset", default='utf-8')
     message_type = fields.Char(string="Message Type",
                                help="Message type the format declaration uses (D7), e.g. 'invoice'.")
+    message_type_id = fields.Many2one(
+        'edi.message.type', string="Message Type (event)",
+        help="The shared business event (D7). Optional: without it the type "
+             "is resolved from `message_format_id.name`.")
+
+    def _get_message_type(self):
+        """The `edi.message.type` for this message (D7 fallback)."""
+        self.ensure_one()
+        if self.message_type_id:
+            return self.message_type_id
+        return self.env['edi.message.type']._from_format_name(
+            self.message_format_id.name if self.message_format_id else '')
     consignor = fields.Many2one("res.partner", string="Consignor")
     consignee = fields.Many2one("res.partner", string="Consignee")
     sender = fields.Many2one("res.partner", string="Sender")

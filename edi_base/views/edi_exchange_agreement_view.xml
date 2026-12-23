@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_exchange_agreement_list" model="ir.ui.view">
+        <field name="name">edi.exchange.agreement.list</field>
+        <field name="model">edi.exchange.agreement</field>
+        <field name="arch" type="xml">
+            <list string="Exchange Agreements">
+                <field name="partner_id"/>
+                <field name="direction"/>
+                <field name="version"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_exchange_agreement_form" model="ir.ui.view">
+        <field name="name">edi.exchange.agreement.form</field>
+        <field name="model">edi.exchange.agreement</field>
+        <field name="arch" type="xml">
+            <form string="Exchange Agreement">
+                <header>
+                    <button name="action_activate" type="object"
+                            string="Activate" class="btn-primary"
+                            invisible="state == 'active'"/>
+                    <button name="action_new_version" type="object"
+                            string="New Version"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="direction"/>
+                        </group>
+                        <group>
+                            <field name="version"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Message Types">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="business_event"/>
+                                    <field name="included"/>
+                                    <field name="mandatory"/>
+                                    <field name="confirm_ask"/>
+                                    <field name="confirm_send"/>
+                                    <field name="implicit_acceptance"/>
+                                    <field name="timeout_minutes"/>
+                                    <field name="condition_domain"/>
+                                    <field name="deviation_note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Agreement">
+                            <field name="agreement_reference" readonly="1"/>
+                            <field name="agreement_model" invisible="1"/>
+                            <field name="agreement_res_id" invisible="1"/>
+                        </page>
+                    </notebook>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edi_exchange_agreement_line_list" model="ir.ui.view">
+        <field name="name">edi.exchange.agreement.line.list</field>
+        <field name="model">edi.exchange.agreement.line</field>
+        <field name="arch" type="xml">
+            <list string="Agreement Lines">
+                <field name="agreement_id"/>
+                <field name="business_event"/>
+                <field name="included"/>
+                <field name="mandatory"/>
+                <field name="confirm_ask"/>
+                <field name="confirm_send"/>
+                <field name="implicit_acceptance"/>
+                <field name="timeout_minutes"/>
+                <field name="deviation_note"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_edi_exchange_agreement_view" model="ir.actions.act_window">
+        <field name="name">Exchange Agreement</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.exchange.agreement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

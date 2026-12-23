@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_confirm_rule_list" model="ir.ui.view">
+        <field name="name">edi.confirm.rule.list</field>
+        <field name="model">edi.confirm.rule</field>
+        <field name="arch" type="xml">
+            <list string="Acknowledgement Rules">
+                <field name="sequence" widget="handle"/>
+                <field name="confirmtype"/>
+                <field name="ruletype"/>
+                <field name="negativerule"/>
+                <field name="route_id"/>
+                <field name="channel_id"/>
+                <field name="frompartner_id"/>
+                <field name="topartner_id"/>
+                <field name="message_type"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_confirm_rule_form" model="ir.ui.view">
+        <field name="name">edi.confirm.rule.form</field>
+        <field name="model">edi.confirm.rule</field>
+        <field name="arch" type="xml">
+            <form string="Acknowledgement Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="confirmtype"/>
+                            <field name="ruletype"/>
+                            <field name="negativerule"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="route_id"
+                                   invisible="ruletype != 'route'"/>
+                            <field name="channel_id"
+                                   invisible="ruletype != 'channel'"/>
+                            <field name="frompartner_id"
+                                   invisible="ruletype != 'frompartner'"/>
+                            <field name="topartner_id"
+                                   invisible="ruletype != 'topartner'"/>
+                            <field name="message_type"
+                                   invisible="ruletype != 'messagetype'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edi_confirm_rule_view" model="ir.actions.act_window">
+        <field name="name">Acknowledgement Rule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.confirm.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
