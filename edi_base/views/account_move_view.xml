@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kuvertikonen på fakturan (D16 / 7b.1c): samma status som Odoos
+         notification_model.js — fyllt kuvert = fel, tomt kuvert = ok.
+         Knappen öppnar händelseloggen. -->
+    <record id="view_move_form_edi_delivery" model="ir.ui.view">
+        <field name="name">account.move.form.edi.delivery</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_delivery_events" type="object"
+                            class="oe_stat_button" icon="fa-envelope"
+                            invisible="delivery_state == 'none'">
+                        <field name="delivery_state" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_list_edi_delivery" model="ir.ui.view">
+        <field name="name">account.move.list.edi.delivery</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="delivery_state" optional="show"
+                       decoration-danger="delivery_state == 'confirmed_failed'"
+                       decoration-success="delivery_state in ('submitted', 'provider_accepted', 'confirmed_delivered')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

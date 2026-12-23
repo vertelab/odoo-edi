@@ -5,11 +5,14 @@ from . import edi_channel
 from . import edi_transport_format
 from . import edi_transport_type
 from . import edi_transport_type_test
+from . import edi_transport_type_email
 from . import edi_envelope
 from . import edi_envelope_event
 from . import edi_message
 from . import edi_message_format
 from . import edi_transport
+from . import account_move
+from . import account_move_send
 from . import edi_route
 from . import edi_route_line
 from . import edi_session

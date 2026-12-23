@@ -15,7 +15,9 @@ class EdiTransport(models.Model):
         help="The destination channel this transport delivers to (D6). "
              "Channel and transport are two fields — they may differ.")
     transport_type = fields.Selection(
-        [('base', 'Base (no driver)'), ('test', 'Test (logs, does not send)')],
+        [('base', 'Base (no driver)'),
+         ('test', 'Test (logs, does not send)'),
+         ('email', 'Email (mail.mail)')],
         string="Transport Type", default='base', required=True,
         help="Which edi.transport.type implementation runs this transport.")
     envelope_limit = fields.Integer(
