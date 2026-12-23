@@ -1,10 +1,8 @@
-# -*- coding: utf-8 -*-
 """4b.1–4b.7 — the agreed exchange (D10–D11)."""
 
 from datetime import date, timedelta
 
 from odoo import fields
-
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
@@ -112,7 +110,7 @@ class TestEdiExchangeAgreement(TransactionCase):
                 'business_event': 'order_acknowledgement',
                 'included': False,
                 'deviation_note': 'Avtalat bort steg'})]})
-        line = AgrLine = agr.line_ids[0]
+        line = agr.line_ids[0]
         self.assertFalse(line.included)
         self.assertTrue(line.deviation_note)
 
@@ -153,9 +151,8 @@ class TestEdiExchangeAgreement(TransactionCase):
             'move_type': 'out_invoice',
             'partner_id': self.partner_a.id})
         from odoo.exceptions import UserError as UE
-        with self.assertRaises(UE):
-            with self.cr.savepoint():
-                line.applies_to(order)
+        with self.assertRaises(UE), self.cr.savepoint():
+            line.applies_to(order)
 
     def test_09_condition_without_document_raises(self):
         line = self.env['edi.exchange.agreement.line'].create({
@@ -272,7 +269,6 @@ class TestEdiExchangeAgreement(TransactionCase):
     # ── 4b.3 implicit acceptance writes an event ───────────────────────
 
     def test_17_implicit_acceptance_after_timeout(self):
-        from datetime import datetime, timedelta
         agr = self.env['edi.exchange.agreement'].create({
             'name': 'A', 'partner_id': self.partner_a.id,
             'direction': 'out', 'version': 1, 'state': 'active',
@@ -292,7 +288,6 @@ class TestEdiExchangeAgreement(TransactionCase):
         self.assertIn('implicit', implicit[0].raw or '')
 
     def test_18_explicit_reply_blocks_implicit_acceptance(self):
-        from datetime import timedelta
         agr = self.env['edi.exchange.agreement'].create({
             'name': 'A', 'partner_id': self.partner_a.id,
             'direction': 'out', 'version': 1, 'state': 'active',
@@ -311,7 +306,6 @@ class TestEdiExchangeAgreement(TransactionCase):
         self.assertNotIn('recipient_acknowledged', kinds)
 
     def test_19_no_timeout_no_implicit_event(self):
-        from datetime import timedelta
         agr = self.env['edi.exchange.agreement'].create({
             'name': 'A', 'partner_id': self.partner_a.id,
             'direction': 'out', 'version': 1, 'state': 'active',
