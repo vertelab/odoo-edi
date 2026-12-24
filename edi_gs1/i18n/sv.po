@@ -1,0 +1,319 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_gs1
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:12+0000\n"
+"PO-Revision-Date: 2026-12-24 13:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__purchase_order__edi_order_state__acknowledged
+msgid "Acknowledged"
+msgstr "Bekräftad"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__purchase_order__edi_order_state__confirmed
+msgid "Confirmed"
+msgstr "Bekräftad"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__purchase_order__edi_order_state__confirmed_changed
+msgid "Confirmed with changes"
+msgstr "Bekräftad med ändringar"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_envelope__interchange_control_reference
+msgid "Control Reference"
+msgstr "Kontrollreferens"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message.py:0
+msgid "Customer %s does not have an EDI code"
+msgstr "Kunden %s saknar EDI-kod"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_desadv.py:0
+msgid "DESADV %s has no order reference (RFF+ON)."
+msgstr "DESADV %s saknar orderreferens (RFF+ON)."
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_res_partner__edi_code
+#: model:ir.model.fields,field_description:edi_gs1.field_res_users__edi_code
+msgid "EDI Code"
+msgstr "EDI-kod"
+
+#. module: edi_gs1
+#: model:ir.model.constraint,message:edi_gs1.constraint_res_partner_edi_code_unique
+msgid "EDI Code must be unique per partner!"
+msgstr "EDI-koden måste vara unik per partner!"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_purchase_order__edi_order_reference
+#: model:ir.model.fields,field_description:edi_gs1.field_stock_picking__edi_order_reference
+msgid "EDI Order Reference"
+msgstr "EDI-orderreferens"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_purchase_order__edi_order_state
+msgid "EDI Order State"
+msgstr "EDI-orderstatus"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_route.py:0
+msgid "EDI Packing Complete"
+msgstr "EDI-packning klar"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_route.py:0
+msgid "EDI Packing Failed"
+msgstr "EDI-packning misslyckades"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_stock_picking__edi_sscc
+msgid "EDI SSCC"
+msgstr "EDI SSCC"
+
+#. module: edi_gs1
+#: model:ir.model.fields,help:edi_gs1.field_res_partner__edi_code
+#: model:ir.model.fields,help:edi_gs1.field_res_users__edi_code
+msgid "EDI interchange identifier for this partner"
+msgstr "EDI-interchange-identifierare för denna partner"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_edi_envelope
+msgid "Edi Envelope"
+msgstr "EDI-kuvert"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_edi_message
+msgid "Edi Message"
+msgstr "EDI-meddelande"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_edi_route
+msgid "Edi Route"
+msgstr "Edi-route"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_edi_route_line
+msgid "Edi Route Line"
+msgstr "Edi Route Rad"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_envelope.py:0
+msgid "Failed to create envelope from EDI file: %s"
+msgstr "Kunde inte skapa kuvert från EDI-filen: %s"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_envelope.py:0
+msgid "Failed to process INVOIC message: %s"
+msgstr "Kunde inte bearbeta INVOIC-meddelandet: %s"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__edi_envelope__type__gs1
+msgid "GS1 EDIFACT"
+msgstr "GS1 EDIFACT"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__edi_route__route_type__gs1_in
+msgid "GS1 EDIFACT Incoming"
+msgstr "GS1 EDIFACT inkommande"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__edi_route__route_type__gs1_out
+msgid "GS1 EDIFACT Outgoing"
+msgstr "GS1 EDIFACT utgående"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikat"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_message__message_reference
+msgid "Message Reference"
+msgstr "Meddelandereferens"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_route_line__res_model
+msgid "Model"
+msgstr "Modell"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_envelope.py:0
+msgid "No UNH segment found in message"
+msgstr "Inget UNH-segment hittades i meddelandet"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_orders.py:0
+msgid "No buyer (NAD+BY with a known edi_code) in ORDERS %s."
+msgstr "Ingen köpare (NAD+BY med känd edi_code) i ORDERS %s."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_desadv.py:0
+msgid "No incoming picking found for DESADV %s (order %s)."
+msgstr "Ingen inkommande plockning hittades för DESADV %s (order %s)."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message.py:0
+msgid "No partner found for invoice"
+msgstr "Ingen partner hittades för fakturan"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_orders.py:0
+msgid "No partner with EDI code %s for ORDERS %s. Create the partner first."
+msgstr "Ingen partner med EDI-kod %s för ORDERS %s. Skapa partnern först."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_desadv.py:0
+msgid "No purchase order found for DESADV %s (ref %s)."
+msgstr "Ingen inköpsorder hittades för DESADV %s (ref %s)."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_ordrsp.py:0
+msgid "No purchase order found for ORDRSP %s (ref %s)."
+msgstr "Ingen inköpsorder hittades för ORDRSP %s (ref %s)."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message.py:0
+msgid "No record provided for packing"
+msgstr "Ingen post angiven för packning"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message.py:0
+msgid "No valid invoice lines found"
+msgstr "Inga giltiga fakturarader hittades"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_orders.py:0
+msgid "No valid order lines in ORDERS %s."
+msgstr "Inga giltiga orderrader i ORDERS %s."
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_ordrsp.py:0
+msgid "ORDRSP %s has no order reference (RFF+ON)."
+msgstr "ORDRSP %s saknar orderreferens (RFF+ON)."
+
+#. module: edi_gs1
+#: model_terms:ir.ui.view,arch_db:edi_gs1.view_edi_route_form_extended
+msgid "Pack EDI Message"
+msgstr "Packa EDI-meddelande"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message.py:0
+msgid "Packing not supported for model: %s"
+msgstr "Packning stöds inte för modellen: %s"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__purchase_order__edi_order_state__pending
+msgid "Pending"
+msgstr "Väntar"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_purchase_order
+msgid "Purchase Order"
+msgstr "Inköpsorder"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_route.py:0
+msgid "Records have been packed into EDI messages."
+msgstr "Posterna har packats till EDI-meddelanden."
+
+#. module: edi_gs1
+#: model:ir.model.fields,help:edi_gs1.field_edi_message__message_reference
+msgid "Reference from UNH segment"
+msgstr "Referens från UNH-segmentet"
+
+#. module: edi_gs1
+#: model:ir.model.fields.selection,name:edi_gs1.selection__purchase_order__edi_order_state__rejected
+msgid "Rejected"
+msgstr "Avvisad"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_route__route_type
+msgid "Route Type"
+msgstr "Routetyp"
+
+#. module: edi_gs1
+#: model:ir.model.fields,help:edi_gs1.field_stock_picking__edi_sscc
+msgid ""
+"SSCC of the logistic units from the despatch advice (EDIFACT GIN/RFF+SI)"
+msgstr "SSCC för logistiska enheter från aviseringen (EDIFACT GIN/RFF+SI)"
+
+#. module: edi_gs1
+#: model_terms:ir.ui.view,arch_db:edi_gs1.view_account_move_form_extended
+msgid "Send EDI Message"
+msgstr "Skicka EDI-meddelande"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_envelope__syntax_identifier
+msgid "Syntax Identifier"
+msgstr "Syntaxidentifierare"
+
+#. module: edi_gs1
+#: model:ir.model,name:edi_gs1.model_stock_picking
+msgid "Transfer"
+msgstr "Överföring"
+
+#. module: edi_gs1
+#: model:ir.model.fields,field_description:edi_gs1.field_edi_envelope__type
+msgid "Type"
+msgstr "Typ"
+
+#. module: edi_gs1
+#. odoo-python
+#: code:addons/edi_gs1/models/edi_message_ordrsp.py:0
+msgid "Unknown confirmation status: %s"
+msgstr "Okänd bekräftelsestatus: %s"
+
+#. module: edi_gs1
+#: model:ir.model.fields,help:edi_gs1.field_edi_route__route_type
+msgid ""
+"Which flow this route carries. Modules add their own values with "
+"selection_add (e.g. gs1_in, gs1_out, xls_order_in)."
+msgstr ""
+"Vilket flöde routen bär. Moduler lägger till egna värden med selection_add "
+"(t.ex. gs1_in, gs1_out, xls_order_in)."
+
+#. module: edi_gs1
+#: model_terms:ir.ui.view,arch_db:edi_gs1.view_partner_form_edi
+msgid "e.g. 8716106053841"
+msgstr "t.ex. 8716106053841"

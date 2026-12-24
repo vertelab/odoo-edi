@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'EDI: XLS Order Import',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'summary': 'Incoming customer purchase orders as XLS through the EDI flow',
     'category': 'Inventory/Purchase',
     'description': """

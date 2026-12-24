@@ -26,7 +26,7 @@ class TestEdiRouteGrammar(TransactionCase):
 
     def test_01_route_direction_and_partner(self):
         route = self.env['edi.route'].create({
-            'route_type': 'XLS order in', 'direction': 'in',
+            'route_type': 'generic', 'direction': 'in',
             'partner_id': self.partner.id,
         })
         self.assertEqual(route.direction, 'in')
@@ -36,10 +36,10 @@ class TestEdiRouteGrammar(TransactionCase):
 
     def test_02_partner_two_routes(self):
         out = self.env['edi.route'].create({
-            'route_type': 'Out', 'direction': 'out',
+            'route_type': 'generic', 'direction': 'out',
             'partner_id': self.partner.id})
         self.env['edi.route'].create({
-            'route_type': 'In', 'direction': 'in',
+            'route_type': 'generic', 'direction': 'in',
             'partner_id': self.partner.id})
         routes = self.env['edi.route'].search(
             [('partner_id', '=', self.partner.id)])
@@ -48,7 +48,7 @@ class TestEdiRouteGrammar(TransactionCase):
 
     def test_03_create_edi_session_filters_direction(self):
         route = self.env['edi.route'].create({
-            'route_type': 'Mixed', 'direction': 'out',
+            'route_type': 'generic', 'direction': 'out',
             'route_line_ids': [
                 (0, 0, {'message_format_id': self.format.id,
                         'direction': 'out'}),
@@ -219,3 +219,19 @@ class TestEdiRouteGrammar(TransactionCase):
                 h.write(r, 1, v)
         wb.close()
         return buf.getvalue()
+
+    # ── edi-route-type-selection ───────────────────────────────────────
+
+    def test_19_route_type_default_generic(self):
+        route = self.env['edi.route'].create({})
+        self.assertEqual(route.route_type, 'generic')
+        self.assertEqual(route.display_name, 'Generic route')
+
+    def test_20_route_type_unknown_value_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.env['edi.route'].create({'route_type': 'Not a flow'})
+
+    def test_21_session_route_type_is_the_label(self):
+        route = self.env['edi.route'].create({'direction': 'out'})
+        session = route.create_edi_session()
+        self.assertEqual(session.route_type, 'Generic route')

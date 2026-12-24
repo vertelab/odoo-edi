@@ -6,6 +6,11 @@ _logger = logging.getLogger(__name__)
 class EdiRoute(models.Model):
     _inherit = 'edi.route'
 
+    route_type = fields.Selection(
+        selection_add=[('gs1_in', 'GS1 EDIFACT Incoming'),
+                       ('gs1_out', 'GS1 EDIFACT Outgoing')],
+        ondelete={'gs1_in': 'set default', 'gs1_out': 'set default'})
+
     def _process_edi_route(self, rec):
         # for line in self.route_line_ids.filtered(lambda x: x.res_model == rec._name):
         try:

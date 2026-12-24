@@ -9,9 +9,9 @@ class TestGs1Route(TransactionCase):
     def test_01_incoming_and_outgoing_routes_exist(self):
         Route = self.env['edi.route']
         incoming = Route.search([('direction', '=', 'in'),
-                                 ('route_type', 'ilike', 'GS1')], limit=1)
+                                 ('route_type', '=', 'gs1_in')], limit=1)
         outgoing = Route.search([('direction', '=', 'out'),
-                                 ('route_type', 'ilike', 'GS1')], limit=1)
+                                 ('route_type', '=', 'gs1_out')], limit=1)
         self.assertTrue(incoming, 'no incoming GS1 route')
         self.assertTrue(outgoing, 'no outgoing GS1 route')
         self.assertNotEqual(incoming, outgoing)
@@ -31,7 +31,7 @@ class TestGs1Route(TransactionCase):
         self.assertIn('INVOIC', names_out)
 
     def test_03_direction_default_is_out(self):
-        route = self.env['edi.route'].create({'route_type': 'Test'})
+        route = self.env['edi.route'].create({})
         self.assertEqual(route.direction, 'out')
 
     def test_04_route_line_model_is_set(self):
@@ -51,3 +51,16 @@ class TestGs1GrammarTemplate(TransactionCase):
         self.assertTrue(template)
         self.assertEqual(template.format, 'edifact')
         self.assertIn('qty_6060', template.column_ids.mapped('name'))
+
+    def test_05_gs1_values_join_the_selection(self):
+        values = [v for v, _l in
+                  self.env['edi.route']._fields['route_type']
+                  ._description_selection(self.env)]
+        self.assertIn('generic', values)
+        self.assertIn('gs1_in', values)
+        self.assertIn('gs1_out', values)
+
+    def test_06_route_type_label_is_display_name(self):
+        route = self.env.ref('edi_gs1.edi_route_gs1_in')
+        self.assertEqual(route.route_type, 'gs1_in')
+        self.assertEqual(route.display_name, 'GS1 EDIFACT Incoming')

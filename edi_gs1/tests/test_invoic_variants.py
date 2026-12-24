@@ -29,7 +29,7 @@ class TestInvoicVariants(TransactionCase):
 
     def _route_with_format(self, fmt_name):
         fmt = self.env['edi.message.format'].create({'name': fmt_name})
-        route = self.env['edi.route'].create({'route_type': 'GS1 Out'})
+        route = self.env['edi.route'].create({'route_type': 'gs1_out'})
         self.env['edi.route.line'].create({
             'route_id': route.id, 'message_format_id': fmt.id,
             'domain': "[]"})

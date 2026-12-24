@@ -65,7 +65,7 @@ class TestEdiMessageType(TransactionCase):
     def test_08_gs1_route_picks_edifact(self):
         mt = self.env['edi.message.type']._get_by_event('order')
         route = self.env['edi.route'].create({
-            'route_type': 'GS1 EDIFACT'})
+            'route_type': 'generic'})
         fmt = self.env['edi.message.format'].create(
             {'name': 'ORDERS:D:96A'})
         self.env['edi.route.line'].create({
@@ -76,7 +76,7 @@ class TestEdiMessageType(TransactionCase):
     def test_09_peppol_route_picks_peppol(self):
         mt = self.env['edi.message.type']._get_by_event('order')
         route = self.env['edi.route'].create({
-            'route_type': 'BIS Ordering 3.3 Outgoing'})
+            'route_type': 'generic'})
         fmt = self.env['edi.message.format'].create({
             'name': 'urn:fdc:peppol.eu:poacc:trns:order:3'})
         self.env['edi.route.line'].create({

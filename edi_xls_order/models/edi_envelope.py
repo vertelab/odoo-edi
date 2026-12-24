@@ -82,3 +82,11 @@ class EdiTransport(models.Model):
 
     type = fields.Selection(
         selection_add=[('email', 'Email (incoming)')])
+
+
+class EdiRoute(models.Model):
+    _inherit = 'edi.route'
+
+    route_type = fields.Selection(
+        selection_add=[('xls_order_in', 'XLS Order Incoming')],
+        ondelete={'xls_order_in': 'set default'})

@@ -13,7 +13,7 @@ class TestEdiConfirmRule(TransactionCase):
                                        tracking_disable=True))
         cls.partner_a = cls.env['res.partner'].create({'name': 'Partner A'})
         cls.partner_x = cls.env['res.partner'].create({'name': 'Partner X'})
-        cls.route = cls.env['edi.route'].create({'route_type': 'Test'})
+        cls.route = cls.env['edi.route'].create({'route_type': 'generic'})
         cls.channel = cls.env['edi.channel'].create({
             'code': 'test_ch', 'name': 'Test Channel'})
 

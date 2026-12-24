@@ -9,7 +9,11 @@ class EdiRoute(models.Model):
 
     _rec_name = "route_type"
 
-    route_type = fields.Char(string="Route Type")
+    route_type = fields.Selection(
+        [('generic', 'Generic route')],
+        string="Route Type", required=True, default='generic', index=True,
+        help="Which flow this route carries. Modules add their own values "
+             "with selection_add (e.g. gs1_in, gs1_out, xls_order_in).")
     direction = fields.Selection(
         [('out', 'Outgoing'), ('in', 'Incoming')],
         string="Direction", required=True, default='out', index=True,
@@ -46,8 +50,8 @@ class EdiRoute(models.Model):
         self.ensure_one()
 
         edi_session = self.env['edi.session'].create({
-            'route_type':self.route_type,
-            'route_id':self.id,
+            'route_type': self.get_route_type_label(),
+            'route_id': self.id,
         })
 
         for edi_line in self._lines_for_direction():
@@ -59,6 +63,22 @@ class EdiRoute(models.Model):
         })
 
         return edi_session
+
+    def get_route_type_label(self):
+        """The label of this route's flow (the selection text)."""
+        self.ensure_one()
+        for value, label in self._fields['route_type']._description_selection(
+                self.env):
+            if value == self.route_type:
+                return label
+        return self.route_type or False
+
+    @api.depends('route_type')
+    def _compute_display_name(self):
+        """Selection's convert_to_display_name returns the key — show the
+        label so the route reads 'GS1 EDIFACT Incoming', not 'gs1_in'."""
+        for route in self:
+            route.display_name = route.get_route_type_label() or False
 
     @api.model
     def _safe_domain(self, line):

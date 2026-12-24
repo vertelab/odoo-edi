@@ -7,12 +7,12 @@
              fact (edi-route-grammar D1). -->
 
         <record id="edi_route_gs1_in" model="edi.route">
-            <field name="route_type">GS1 EDIFACT Incoming</field>
+            <field name="route_type">gs1_in</field>
             <field name="direction">in</field>
         </record>
 
         <record id="edi_route_gs1_out" model="edi.route">
-            <field name="route_type">GS1 EDIFACT Outgoing</field>
+            <field name="route_type">gs1_out</field>
             <field name="direction">out</field>
         </record>
 

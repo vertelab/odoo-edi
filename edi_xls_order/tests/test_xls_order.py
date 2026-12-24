@@ -351,3 +351,14 @@ class TestXlsOrder(TransactionCase):
         wizard.action_preview()
         with self.assertRaises(UserError):
             wizard.action_create_draft()
+
+    def test_20_xls_order_in_joins_the_route_selection(self):
+        values = [v for v, _l in
+                  self.env['edi.route']._fields['route_type']
+                  ._description_selection(self.env)]
+        self.assertIn('generic', values)
+        self.assertIn('xls_order_in', values)
+        route = self.env['edi.route'].create({
+            'route_type': 'xls_order_in', 'direction': 'in'})
+        self.assertEqual(route.route_type, 'xls_order_in')
+        self.assertEqual(route.display_name, 'XLS Order Incoming')
