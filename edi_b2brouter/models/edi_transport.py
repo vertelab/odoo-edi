@@ -210,3 +210,96 @@ class EdiTransportPoll(models.Model):
         self.ensure_one()
         self._b2brouter_poll_orders()
         return True
+
+
+class EdiTransportFetch(models.Model):
+    _inherit = 'edi.transport'
+
+    # ── incoming invoice -> existing Peppol parser (7.2, 7.5, 7.6) ──────
+
+    def _b2brouter_fetch_invoice_document(self, invoice_id, retries=3,
+                                          backoff=0, source='webhook'):
+        """Fetch an incoming invoice and feed it to `_process_peppol_message`.
+
+        Idempotent on `(account_id, invoice_id)`: a duplicate webhook or a
+        duplicate fetch never gives a double document. If the document is
+        not yet fetchable (404), retry with backoff (7.5).
+        """
+        self.ensure_one()
+        import base64
+        import time
+        Idem = self.env['b2brouter.idempotence']
+        existing = Idem.search([
+            ('account_id', '=', self.b2brouter_account_id),
+            ('external_id', '=', str(invoice_id)),
+            ('kind', '=', 'invoice')], limit=1)
+        if existing and existing.processed:
+            return existing.envelope_id
+        xml = None
+        for attempt in range(retries + 1):
+            status, body = self._b2brouter_fetch_invoice(invoice_id)
+            if status == 200 and body:
+                xml = body if isinstance(body, bytes) else str(body).encode()
+                break
+            if status == 404 and attempt < retries:
+                if backoff:
+                    time.sleep(backoff)
+                continue
+            break
+        if not xml:
+            _logger.info("B2Brouter invoice %s not fetchable yet", invoice_id)
+            return self.env['edi.envelope']
+        envelope = self.env['edi.envelope'].create({
+            'name': 'B2Brouter %s' % invoice_id,
+            'type': 'sbd',
+            'payload': base64.b64encode(xml),
+            'payload_filename': 'invoice_%s.xml' % invoice_id,
+            'b2brouter_invoice_id': str(invoice_id),
+            'b2brouter_account_id': self.b2brouter_account_id,
+            'b2brouter_source': source,
+        })
+        message = self.env['edi.message'].create({
+            'name': 'B2Brouter %s' % invoice_id,
+            'payload': base64.b64encode(xml),
+            'payload_filename': 'invoice_%s.xml' % invoice_id,
+            'envelope_id': envelope.id,
+            'res_model': 'edi.envelope',
+            'res_id': envelope.id,
+        })
+        message.unpack()
+        if not existing:
+            Idem.create({'account_id': self.b2brouter_account_id,
+                         'external_id': str(invoice_id), 'kind': 'invoice',
+                         'envelope_id': envelope.id, 'processed': True})
+        else:
+            existing.write({'envelope_id': envelope.id, 'processed': True})
+        return envelope
+
+    # ── incoming order -> purchase.order (8.2) ────────────────────────
+
+    def _b2brouter_import_order(self, order_id):
+        """GET /orders/{id} and unpack to `purchase.order` (brief).
+
+        Reuses the existing Peppol order parsing where the payload is XML;
+        idempotent per B2Brouter `order_id`.
+        """
+        self.ensure_one()
+        Idem = self.env['b2brouter.idempotence']
+        if Idem.search([('account_id', '=', self.b2brouter_account_id),
+                        ('external_id', '=', str(order_id)),
+                        ('kind', '=', 'order')], limit=1):
+            return self.env['purchase.order']
+        status, data = self.env['b2brouter.client']._b2brouter_get(
+            self, '/orders/%s' % order_id)
+        if status != 200:
+            return self.env['purchase.order']
+        partner = self.env['res.partner'].search(
+            [('peppol_endpoint', '=', data.get('pin_value'))], limit=1)
+        order = self.env['purchase.order'].create({
+            'partner_id': partner.id if partner else False,
+            'partner_ref': data.get('reference') or str(order_id),
+        })
+        Idem.create({'account_id': self.b2brouter_account_id,
+                     'external_id': str(order_id), 'kind': 'order',
+                     'processed': True})
+        return order

@@ -242,3 +242,42 @@ class TestB2brouter(TransactionCase):
                 ['received_invoice.created'])
         self.assertEqual(data['signing_secret'], 'whsec')
         self.assertIn('/web_hooks', calls[0]['url'])
+
+    # ── 11.3 account usage ──────────────────────────────────────────
+
+    def test_25_account_usage(self):
+        patcher, calls = self._mock([
+            (200, b'{"transactions_count": 42, "transactions_limit": 100}')])
+        with patcher:
+            usage = self.env['b2brouter.client']._b2brouter_account_usage(
+                self.transport)
+        self.assertEqual(usage['transactions_count'], 42)
+        self.assertEqual(usage['percent'], 42)
+        self.assertIn('/accounts/acc-1', calls[0]['url'])
+
+    def test_26_usage_no_limit(self):
+        patcher, calls = self._mock([
+            (200, b'{"transactions_count": 0, "transactions_limit": 0}')])
+        with patcher:
+            usage = self.env['b2brouter.client']._b2brouter_account_usage(
+                self.transport)
+        self.assertIsNone(usage['percent'])
+
+    # ── 7.6 fallback fetch: missed webhook is caught by the cron ────
+
+    def test_27_fetch_invoice_document_idempotent(self):
+        xml = (b'<?xml version="1.0"?><Invoice xmlns="urn:oasis:names:'
+               b'specification:ubl:schema:xsd:Invoice-2">'
+               b'<cbc:CustomizationID xmlns:cbc="urn:oasis:names:'
+               b'specification:ubl:schema:xsd:CommonBasicComponents-2">'
+               b'urn:cen.eu:en16931:2017</cbc:CustomizationID></Invoice>')
+        patcher, calls = self._mock([(200, xml)])
+        with patcher:
+            env1 = self.transport._b2brouter_fetch_invoice_document('inv-9')
+        # second fetch must not create a new envelope (idempotent)
+        with patcher:
+            self.env['b2brouter.idempotence']._name  # noqa
+            env2 = self.transport._b2brouter_fetch_invoice_document('inv-9')
+        self.assertEqual(env1, env2)
+        self.assertEqual(self.env['b2brouter.idempotence'].search_count([
+            ('external_id', '=', 'inv-9'), ('kind', '=', 'invoice')]), 1)

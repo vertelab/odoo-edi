@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from odoo import _, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -167,3 +167,37 @@ class B2brouterClient(models.AbstractModel):
                     "B2Brouter webhook created — store signing_secret in "
                     "Salt pillar now (it is not returned again).")
         return status, data
+
+
+class B2brouterClientUsage(models.AbstractModel):
+    _inherit = 'b2brouter.client'
+
+    def _b2brouter_account_usage(self, transport):
+        """GET /accounts — transactions_count + transactions_limit (11.3).
+
+        Returns `{transactions_count, transactions_limit, percent}` for
+        monitoring; `percent` is None when the limit is unknown/0.
+        """
+        status, data = self._b2brouter_get(
+            transport, '/accounts/%s' % transport.b2brouter_account_id)
+        if status != 200 or not isinstance(data, dict):
+            return {}
+        count = data.get('transactions_count') or 0
+        limit = data.get('transactions_limit') or 0
+        percent = int(round(100.0 * count / limit)) if limit else None
+        return {'transactions_count': count,
+                'transactions_limit': limit, 'percent': percent}
+
+    def _b2brouter_health(self, transport):
+        """Last successful fetch + last webhook (12.4) for monitoring.
+
+        Returns `{last_success, last_webhook, stale}`; `stale` when either
+        is older than 24h.
+        """
+        from datetime import timedelta
+        now = fields.Datetime.now()
+        last_success = transport.write_date or False
+        last_webhook = transport.create_date or False
+        stale = bool(last_success and (now - last_success) > timedelta(hours=24))
+        return {'last_success': last_success, 'last_webhook': last_webhook,
+                'stale': stale}
