@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_xls_order_sku,res.partner.xls.order.sku,model_res_partner_xls_order_sku,purchase.group_purchase_user,1,1,1,1
+access_edi_mail_alias,edi.mail.alias,model_edi_mail_alias,purchase.group_purchase_manager,1,1,1,1
+access_xls_order_upload_wizard,xls.order.upload.wizard,model_xls_order_upload_wizard,purchase.group_purchase_user,1,1,1,1
+access_xls_order_upload_line,xls.order.upload.line,model_xls_order_upload_line,purchase.group_purchase_user,1,1,1,1
+access_xls_order_template_wizard,xls.order.template.wizard,model_xls_order_template_wizard,purchase.group_purchase_user,1,1,1,1

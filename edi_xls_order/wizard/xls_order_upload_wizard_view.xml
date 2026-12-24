@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xls_order_upload_wizard_view" model="ir.ui.view">
+        <field name="name">xls.order.upload.wizard.form</field>
+        <field name="model">xls.order.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Upload XLS Order">
+                <field name="state" invisible="1"/>
+                <group invisible="state != 'draft'">
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <group invisible="state != 'preview'">
+                    <field name="header_text" readonly="1"/>
+                    <field name="unmatched_count" readonly="1"/>
+                    <field name="warning_text" readonly="1"/>
+                </group>
+                <field name="line_ids" invisible="state != 'preview'">
+                    <list editable="bottom">
+                        <field name="row" readonly="1"/>
+                        <field name="sku" readonly="1"/>
+                        <field name="needs_choice" column_invisible="1"/>
+                        <field name="product_id"
+                               required="needs_choice and not product_id"
+                               domain="[('purchase_ok', '=', True)]"/>
+                        <field name="match" readonly="1"/>
+                        <field name="qty" readonly="1"/>
+                        <field name="unit" readonly="1"/>
+                        <field name="pack_size" readonly="1"/>
+                        <field name="qty_units" readonly="1"/>
+                        <field name="pack_warning" readonly="1"/>
+                        <field name="price" readonly="1"/>
+                        <field name="po_price_unit" readonly="1"/>
+                        <field name="odoo_price_unit" readonly="1"/>
+                        <field name="price_diff_pack" readonly="1"/>
+                        <field name="price_choice"/>
+                        <field name="description" readonly="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button string="Preview" type="object" name="action_preview"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button string="Create Draft" type="object"
+                            name="action_create_draft"
+                            class="btn-primary" invisible="state != 'preview'"/>
+                    <button string="Back" type="object" name="action_back"
+                            invisible="state != 'preview'"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xls_order_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Upload XLS Order</field>
+        <field name="res_model">xls.order.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

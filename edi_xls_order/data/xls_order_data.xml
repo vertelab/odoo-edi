@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Formatet `xls:order` (D1) — samma namn som parsern letar efter. -->
+        <record id="edi_message_format_xls_order" model="edi.message.format">
+            <field name="name">xls:order</field>
+            <field name="description">XLS purchase order (own format, version 1)</field>
+        </record>
+
+        <!-- Formatmallen (D3b): kolumnraderna för `Order`-arket. Användaren
+             skapar sin grammatik ur mallen (Skapa grammatik ur mall). -->
+        <record id="xls_order_grammar_template" model="edi.grammar.template">
+            <field name="name">xls:order</field>
+            <field name="format">xls</field>
+            <field name="version">1</field>
+            <field name="description">XLS purchase order, version 1 — Order sheet with header row</field>
+        </record>
+        <record id="xls_order_template_col_sku" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">sku</field>
+            <field name="type">text</field>
+            <field name="required" eval="True"/>
+            <field name="position">10</field>
+            <field name="description">Customer article number</field>
+        </record>
+        <record id="xls_order_template_col_qty" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">qty</field>
+            <field name="type">decimal</field>
+            <field name="required" eval="True"/>
+            <field name="position">20</field>
+            <field name="description">Quantity in the given unit</field>
+        </record>
+        <record id="xls_order_template_col_price" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">price</field>
+            <field name="type">decimal</field>
+            <field name="position">30</field>
+            <field name="description">Unit price per unit/pack</field>
+        </record>
+        <record id="xls_order_template_col_description" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">description</field>
+            <field name="type">text</field>
+            <field name="position">40</field>
+            <field name="description">Free text</field>
+        </record>
+        <record id="xls_order_template_col_unit" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">unit</field>
+            <field name="type">text</field>
+            <field name="position">50</field>
+            <field name="description">Packaging unit: styck, kartong, paket, pall</field>
+        </record>
+        <record id="xls_order_template_col_units_per_pack" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">units_per_pack</field>
+            <field name="type">decimal</field>
+            <field name="position">60</field>
+            <field name="description">Units per pack</field>
+        </record>
+        <record id="xls_order_template_col_delivery_date" model="edi.grammar.template.column">
+            <field name="template_id" ref="xls_order_grammar_template"/>
+            <field name="name">delivery_date</field>
+            <field name="type">date</field>
+            <field name="position">70</field>
+            <field name="description">Requested delivery date, YYYY-MM-DD</field>
+        </record>
+    </data>
+</odoo>

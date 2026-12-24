@@ -1,0 +1,64 @@
+======================
+EDI: XLS Order Import
+======================
+
+Import a customer's XLS purchase order through the EDI flow.
+
+A customer sends an order as an ``.xlsx`` (or ``.csv``) attachment to the
+company's XLS order mailbox (``edi.mail.alias``), or a user uploads the file
+in Purchase → XLS Orders → Upload Order File. Either way the file becomes an
+``edi.envelope`` → ``edi.message`` with the format ``xls:order`` →
+``edi.message.unpack()`` → a draft ``purchase.order``.
+
+Features
+========
+
+* **Format `xls:order`** — sheets ``Order``/``Header``/``Instruktioner``;
+  columns matched by header name (any order), ``format_version`` 1; limits
+  500 rows / 1 MiB (see ``docs/xls-order-format.md``).
+* **Customer SKU mapping** — ``res.partner.xls.order.sku`` (SKU → product,
+  pack size, unit, description) on the partner's *XLS Order SKUs* page. A
+  saved mapping wins over a unique ``default_code`` match.
+* **Pack conversion** — quantity is always product units (``qty × pack_size``);
+  ``xls_pack_qty``, ``xls_pack_size``, ``xls_pack_unit`` are stored on the
+  order line. No pack size found → warning, never a silent 1.
+* **Price comparison** — Odoo's effective unit price vs the customer's PO
+  price per pack. Per line the choice ``xls_price_choice`` (``odoo`` / ``po``)
+  is stored; ``po`` replaces ``price_unit`` and clears the discount.
+* **Duplicate control** — same ``payload_hash`` on another envelope, and
+  ``(partner, company, partner_ref)`` against active purchase orders.
+* **Incoming email** — ``edi.mail.alias`` (one per company,
+  ``res.company.xls_order_alias_id``), sender allowlist
+  (``res.company.xls_order_allowed_emails``; empty = known partners only). An
+  email without an attachment or from a disallowed sender is bounced; an
+  unsupported attachment becomes an envelope in ``error``.
+* **Upload wizard** — Purchase → XLS Orders → Upload Order File: preview
+  (matched/unmatched rows, pack conversion, price differences), then
+  *Create Draft* calls the same ``unpack()``.
+* **Template** — *Create XLS Order Template* (blank or per customer with the
+  customer's mapped SKUs prefilled). Columns come from the ``xls:order``
+  grammar template (``edi.grammar.template``, created as data).
+* **Traceability** — the envelope's event log records receiving, unpacking
+  and the created order (or the error).
+
+Depends
+=======
+
+``edi_base``, ``purchase``.
+
+Usage
+=====
+
+1. On the vendor's partner card fill in *XLS Order SKUs* (customer SKU →
+   product, pack size, unit).
+2. On the company's *XLS Order* tab, set the allowed sender addresses and
+   the mailbox.
+3. Send the order file to the mailbox, or upload it in Purchase → XLS Orders.
+
+Known limits
+============
+
+* Only ``purchase.order`` is created (direction in: the customer is the
+  vendor). A ``sale.order`` direction is an open question.
+* The wizard's saved choice is not remembered as a mapping — a manual
+  product choice must be saved on the partner to stick.

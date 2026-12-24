@@ -1,0 +1,811 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_xls_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:11+0000\n"
+"PO-Revision-Date: 2026-12-24 12:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_message.py:0
+msgid ""
+"%(count)s row(s) had no matching product and were not added. Match the SKU "
+"on the customer or set the product's internal reference."
+msgstr ""
+"%(count)s rad(er) saknade matchande produkt och lades inte till. Mappa SKU:n"
+" på kunden eller sätt produktens interna referens."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when "
+"creating new records for this alias."
+msgstr ""
+"En Python-dictionary som utvärderas för att ge standardvärden när nya poster"
+" skapas för detta alias."
+
+#. module: edi_xls_order
+#: model:ir.model.constraint,message:edi_xls_order.constraint_res_partner_xls_order_sku_partner_sku_uniq
+msgid "A customer can only map one SKU per article number."
+msgstr "En kund kan bara mappa en SKU per artikelnummer."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_id
+msgid "Alias"
+msgstr "Alias"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_domain_id
+msgid "Alias Domain"
+msgstr "Aliasdomän"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_domain
+msgid "Alias Domain Name"
+msgstr "Aliasdomännamn"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_name
+msgid "Alias Name"
+msgstr "Aliasnamn"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_upload_wizard_view
+msgid "Back"
+msgstr "Tillbaka"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_template_wizard_view
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_upload_wizard_view
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__purchase_order_line__xls_match_type__manual
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_line__match__manual
+msgid "Chosen manually"
+msgstr "Vald manuellt"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_company__xls_order_allowed_emails
+msgid ""
+"Comma-separated sender addresses allowed to email orders to this company. "
+"Empty = every known partner is accepted."
+msgstr ""
+"Kommaseparerade avsändaradresser som får mejla ordrar till detta bolag. Tom "
+"= varje känd partner godtas."
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_envelope__company_id
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__company_id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__company_id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_upload_wizard_view
+msgid "Create Draft"
+msgstr "Skapa utkast"
+
+#. module: edi_xls_order
+#: model:ir.ui.menu,name:edi_xls_order.menu_xls_order_template
+msgid "Create Template"
+msgstr "Skapa mall"
+
+#. module: edi_xls_order
+#: model:ir.actions.act_window,name:edi_xls_order.action_xls_order_template_wizard
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_template_wizard_view
+msgid "Create XLS Order Template"
+msgstr "Skapa XLS-ordermall"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__create_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__create_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__create_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__create_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__create_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__create_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__create_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__create_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__create_date
+msgid "Created on"
+msgstr "Skapad"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__partner_id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__partner_id
+msgid "Customer"
+msgstr "Kund"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__purchase_order_line__xls_price_choice__po
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_line__price_choice__po
+msgid "Customer PO price"
+msgstr "Kundens PO-pris"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_sku
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__sku
+msgid "Customer SKU"
+msgstr "Kundens SKU"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_res_partner_xls_order_sku
+msgid "Customer XLS Order SKU Mapping"
+msgstr "Kundens XLS-order SKU-mappning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_line__match__mapping
+msgid "Customer mapping"
+msgstr "Kundmappning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_defaults
+msgid "Default Values"
+msgstr "Standardvärden"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__delivery_date
+msgid "Delivery Date"
+msgstr "Leveransdatum"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__description
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__description
+msgid "Description"
+msgstr "Beskrivning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__price_diff_pack
+msgid "Diff per Pack"
+msgstr "Differens per förpackning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_price_diff_pack
+msgid ""
+"Difference between the customer price per pack and Odoo's effective price "
+"per pack."
+msgstr ""
+"Skillnad mellan kundens pris per förpackning och Odoos effektiva pris per "
+"förpackning."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__display_name
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__display_name
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__display_name
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__display_name
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_edi_mail_alias
+msgid "EDI Mail Alias"
+msgstr "EDI-brevlåda"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_edi_envelope
+msgid "Edi Envelope"
+msgstr "EDI-kuvert"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_edi_message
+msgid "Edi Message"
+msgstr "EDI-meddelande"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_edi_transport
+msgid "Edi Transport"
+msgstr "EDI-transport"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_transport__type__email
+msgid "Email (incoming)"
+msgstr "E-post (inkommande)"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__alias_email
+msgid "Email Alias"
+msgstr "E-postalias"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr "E-postdomän, t.ex. 'example.com' i 'odoo@example.com'"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__file_name
+msgid "File Name"
+msgstr "Filnamn"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_template_wizard_view
+msgid "Generate Template"
+msgstr "Generera mall"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__header_text
+msgid "Header"
+msgstr "Rubrik"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__id
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om ikryssad kräver nya meddelanden din uppmärksamhet."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__message_has_error
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om ikryssad har vissa meddelanden ett leveransfel."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__include_examples
+msgid "Include Example Rows"
+msgstr "Inkludera exempelrader"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_line__match__default_code
+msgid "Internal reference"
+msgstr "Intern referens"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__last_envelope_id
+msgid "Last Envelope"
+msgstr "Senaste kuvert"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__write_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__write_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__write_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__write_uid
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__write_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__write_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_template_wizard__write_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__write_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_xls_order_template_wizard__partner_id
+msgid ""
+"Leave empty for a blank template. With a customer the customer's mapped SKUs"
+" are prefilled."
+msgstr ""
+"Lämna tomt för en tom mall. Med en kund förifylls kundens mappade SKU:er."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__name
+msgid "Mailbox Name"
+msgstr "Brevlådenamn"
+
+#. module: edi_xls_order
+#: model:ir.ui.menu,name:edi_xls_order.menu_xls_order_mailbox
+msgid "Mailboxes"
+msgstr "Brevlådor"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__match
+msgid "Match"
+msgstr "Matchning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__purchase_order_line__xls_match_type__mapping
+msgid "Matched on customer mapping"
+msgstr "Matchad på kundmappning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__purchase_order_line__xls_match_type__default_code
+msgid "Matched on internal reference"
+msgstr "Matchad på intern referens"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__needs_choice
+msgid "Needs Choice"
+msgstr "Behöver val"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_mail_alias.py:0
+msgid "No XLS order mailbox is configured for this address."
+msgstr "Ingen XLS-orderbrevlåda är konfigurerad för denna adress."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_pack_qty
+msgid "Number of packs the customer ordered."
+msgstr "Antal förpackningar kunden beställt."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_partner_xls_order_sku__pack_size
+msgid "Number of product units in one of the customer's packs."
+msgstr "Antal produktenheter i en av kundens förpackningar."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_odoo_price
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__odoo_price_unit
+msgid "Odoo Price per Unit"
+msgstr "Odoo-pris per enhet"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__purchase_order_line__xls_price_choice__odoo
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_line__price_choice__odoo
+msgid "Odoo price"
+msgstr "Odoo-pris"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_odoo_price
+msgid "Odoo's effective unit price (after discount)."
+msgstr "Odoos effektiva enhetspris (efter rabatt)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__file_data
+msgid "Order File"
+msgstr "Orderfil"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__line_ids
+msgid "Order Lines"
+msgstr "Orderrader"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__price
+msgid "PO Price per Pack"
+msgstr "PO-pris per förpackning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_po_price
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__po_price_unit
+msgid "PO Price per Unit"
+msgstr "PO-pris per enhet"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__pack_warning
+msgid "Pack Warning"
+msgstr "Förpackningsvarning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_wizard__state__preview
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_upload_wizard_view
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__price_choice
+msgid "Price Choice"
+msgstr "Prisval"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__product_id
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__product_id
+msgid "Product"
+msgstr "Produkt"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_pack_size
+msgid "Product units per pack (e.g. 12)."
+msgstr "Produktenheter per förpackning (t.ex. 12)."
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/wizard/xls_order_upload_wizard.py:0
+#: model:ir.model,name:edi_xls_order.model_purchase_order
+msgid "Purchase Order"
+msgstr "Inköpsorder"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Inköpsorderrad"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__qty
+msgid "Qty (packs)"
+msgstr "Antal (förpackningar)"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__qty_units
+msgid "Qty (units)"
+msgstr "Antal (enheter)"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__row
+msgid "Row"
+msgstr "Rad"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/wizard/xls_order_upload_wizard.py:0
+msgid ""
+"Row %(rows)s has no product: choose a product for every unmatched SKU before"
+" creating the order."
+msgstr ""
+"Rad %(rows)s saknar produkt: välj produkt för varje omatchad SKU innan "
+"ordern skapas."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__sku
+msgid "SKU"
+msgstr "SKU"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Leveransfel för SMS"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__state
+msgid "Step"
+msgstr "Steg"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_sku
+msgid "The SKU the customer sent (the line's source row)."
+msgstr "SKU:n kunden skickade (radens källrad)."
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_message.py:0
+msgid ""
+"The XLS order has no sender: the email address or the vendor is needed to "
+"create a purchase order."
+msgstr ""
+"XLS-ordern saknar avsändare: e-postadressen eller leverantören behövs för "
+"att skapa en inköpsorder."
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_mail_alias.py:0
+msgid "The attachment '%s' is not an XLS or CSV file."
+msgstr "Bilagan '%s' är inte en XLS- eller CSV-fil."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_pack_unit
+msgid "The customer's packaging unit (kartong, paket, pall)."
+msgstr "Kundens förpackningsenhet (kartong, paket, pall)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_partner_xls_order_sku__unit
+msgid "The customer's packaging unit, e.g. kartong."
+msgstr "Kundens förpackningsenhet, t.ex. kartong."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_po_price
+msgid "The customer's price converted to a per-unit price."
+msgstr "Kundens pris omräknat till pris per enhet."
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_mail_alias.py:0
+msgid ""
+"The email has no attachment; the XLS order must be an email attachment "
+"(.xlsx or .csv)."
+msgstr ""
+"Mejlet saknar bilaga; XLS-ordern måste vara en bilaga (.xlsx eller .csv)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__name
+msgid "The local part of the mailbox address, e.g. 'orders'."
+msgstr "Brevlådans lokala del, t.ex. 'orders'."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_company__xls_order_alias_id
+msgid "The mailbox that receives customer XLS purchase orders."
+msgstr "Brevlådan som tar emot kundernas XLS-inköpsorder."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for "
+"<jobs@example.odoo.com>"
+msgstr ""
+"E-postaliasets namn, t.ex. 'jobb' om du vill fånga mejl till "
+"<jobb@example.odoo.com>"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_mail_alias.py:0
+msgid "The sender %s is not allowed to send XLS orders to this mailbox."
+msgstr "Avsändaren %s får inte skicka XLS-order till denna brevlåda."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_xls_order_upload_wizard__partner_id
+msgid "The vendor the order is from (the sender of the email)."
+msgstr "Leverantören ordern kommer från (mejlets avsändare)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_xls_order_template_wizard__include_examples
+msgid ""
+"Two example rows (one piece item, one pack item) when no customer rows are "
+"given."
+msgstr ""
+"Två exempelrader (en styckartikel, en förpackningsartikel) när inga "
+"kundrader anges."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_transport__type
+msgid "Type"
+msgstr "Typ"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__unit
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__unit
+msgid "Unit"
+msgstr "Enhet"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_message.py:0
+msgid "Unit '%(unit)s' has no pack size — quantity taken as 1 unit per pack."
+msgstr ""
+"Enheten '%(unit)s' saknar förpackningsstorlek — kvantiteten tas som 1 enhet "
+"per förpackning."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner_xls_order_sku__pack_size
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__pack_size
+msgid "Units per Pack"
+msgstr "Enheter per förpackning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__unmatched_count
+msgid "Unmatched Rows"
+msgstr "Omatchade rader"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_wizard__state__draft
+msgid "Upload"
+msgstr "Ladda upp"
+
+#. module: edi_xls_order
+#: model:ir.ui.menu,name:edi_xls_order.menu_xls_order_upload
+msgid "Upload Order File"
+msgstr "Ladda upp orderfil"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/wizard/xls_order_upload_wizard.py:0
+#: model:ir.actions.act_window,name:edi_xls_order.action_xls_order_upload_wizard
+#: model:ir.model,name:edi_xls_order.model_xls_order_upload_wizard
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.purchase_order_form_xls_order_button
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.xls_order_upload_wizard_view
+msgid "Upload XLS Order"
+msgstr "Ladda upp XLS-order"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__partner_id
+msgid "Vendor"
+msgstr "Leverantör"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__warning_text
+msgid "Warnings"
+msgstr "Varningar"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__website_message_ids
+msgid "Website communication history"
+msgstr "Webbplatsens kommunikationshistorik"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_price_choice
+msgid "Which price was kept: Odoo's or the customer's PO price."
+msgstr "Vilket pris som behölls: Odoos eller kundens PO-pris."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_line__wizard_id
+msgid "Wizard"
+msgstr "Guide"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_match_type
+msgid "XLS Match"
+msgstr "XLS-matchning"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.view_company_form_xls_order
+msgid "XLS Order"
+msgstr "XLS-order"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_company__xls_order_allowed_emails
+msgid "XLS Order Allowed Senders"
+msgstr "Tillåtna avsändare för XLS-order"
+
+#. module: edi_xls_order
+#: model:ir.actions.act_window,name:edi_xls_order.action_edi_mail_alias_view
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_company__xls_order_alias_id
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.view_edi_mail_alias_form
+msgid "XLS Order Mailbox"
+msgstr "XLS-orderbrevlåda"
+
+#. module: edi_xls_order
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.view_edi_mail_alias_list
+msgid "XLS Order Mailboxes"
+msgstr "XLS-orderbrevlådor"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_xls_order_upload_line
+msgid "XLS Order Preview Line"
+msgstr "Förhandsgranskningsrad för XLS-order"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner__xls_order_sku_count
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_users__xls_order_sku_count
+msgid "XLS Order SKU Count"
+msgstr "Antal XLS-order-SKU:er"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_partner__xls_order_sku_ids
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_users__xls_order_sku_ids
+#: model_terms:ir.ui.view,arch_db:edi_xls_order.view_res_partner_form_xls_order
+msgid "XLS Order SKUs"
+msgstr "XLS-order-SKU:er"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_xls_order_template_wizard
+msgid "XLS Order Template"
+msgstr "XLS-ordermall"
+
+#. module: edi_xls_order
+#: model:ir.ui.menu,name:edi_xls_order.menu_xls_order_root
+msgid "XLS Orders"
+msgstr "XLS-ordrar"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_pack_qty
+msgid "XLS Pack Qty"
+msgstr "XLS förpackningsantal"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_pack_size
+msgid "XLS Pack Size"
+msgstr "XLS förpackningsstorlek"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_pack_unit
+msgid "XLS Pack Unit"
+msgstr "XLS förpackningsenhet"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_pack_warning
+msgid "XLS Pack Warning"
+msgstr "XLS förpackningsvarning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_price_choice
+msgid "XLS Price Choice"
+msgstr "XLS prisval"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_price_diff_pack
+msgid "XLS Price Diff per Pack"
+msgstr "XLS prisdifferens per förpackning"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_envelope.py:0
+#: code:addons/edi_xls_order/wizard/xls_order_upload_wizard.py:0
+msgid "XLS order"
+msgstr "XLS-order"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_message.py:0
+msgid "XLS order import"
+msgstr "XLS-orderimport"

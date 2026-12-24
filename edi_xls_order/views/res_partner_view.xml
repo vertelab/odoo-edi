@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kundens SKU-mappning (D2) på partnern. -->
+    <record id="view_res_partner_form_xls_order" model="ir.ui.view">
+        <field name="name">res.partner.form.xls.order</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="XLS Order SKUs" name="xls_order_skus">
+                    <field name="xls_order_sku_ids">
+                        <list editable="bottom">
+                            <field name="sku"/>
+                            <field name="product_id"/>
+                            <field name="pack_size"/>
+                            <field name="unit"/>
+                            <field name="description"/>
+                        </list>
+                    </field>
+                    <field name="xls_order_sku_count" invisible="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inställningar per bolag (D2/4.3): avsändarallowlist och brevlåda. -->
+    <record id="view_company_form_xls_order" model="ir.ui.view">
+        <field name="name">res.company.form.xls.order</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="XLS Order" name="xls_order">
+                    <group>
+                        <group>
+                            <field name="xls_order_allowed_emails"/>
+                        </group>
+                        <group>
+                            <field name="xls_order_alias_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

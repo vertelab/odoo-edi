@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menyn under Inköp (task 5.3). -->
+    <menuitem id="menu_xls_order_root" name="XLS Orders"
+              parent="purchase.menu_procurement_management" sequence="30"
+              groups="purchase.group_purchase_user"/>
+
+    <menuitem id="menu_xls_order_upload" name="Upload Order File"
+              action="action_xls_order_upload_wizard"
+              parent="menu_xls_order_root" sequence="10"/>
+
+    <menuitem id="menu_xls_order_template" name="Create Template"
+              action="action_xls_order_template_wizard"
+              parent="menu_xls_order_root" sequence="20"/>
+
+    <menuitem id="menu_xls_order_mailbox" name="Mailboxes"
+              action="action_edi_mail_alias_view"
+              parent="menu_xls_order_root" sequence="30"
+              groups="purchase.group_purchase_manager"/>
+</odoo>

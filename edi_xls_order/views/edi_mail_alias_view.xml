@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Brevlådan (D2/task 4.1): en per bolag. -->
+    <record id="view_edi_mail_alias_list" model="ir.ui.view">
+        <field name="name">edi.mail.alias.list</field>
+        <field name="model">edi.mail.alias</field>
+        <field name="arch" type="xml">
+            <list string="XLS Order Mailboxes">
+                <field name="name"/>
+                <field name="alias_email"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_mail_alias_form" model="ir.ui.view">
+        <field name="name">edi.mail.alias.form</field>
+        <field name="model">edi.mail.alias</field>
+        <field name="arch" type="xml">
+            <form string="XLS Order Mailbox">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="alias_id" readonly="1"
+                                   invisible="not alias_id"/>
+                            <field name="alias_email" readonly="1"/>
+                            <field name="active"/>
+                            <field name="last_envelope_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edi_mail_alias_view" model="ir.actions.act_window">
+        <field name="name">XLS Order Mailbox</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.mail.alias</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

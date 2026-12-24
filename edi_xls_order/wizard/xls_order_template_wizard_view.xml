@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="xls_order_template_wizard_view" model="ir.ui.view">
+        <field name="name">xls.order.template.wizard.form</field>
+        <field name="model">xls.order.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create XLS Order Template">
+                <group>
+                    <field name="partner_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="include_examples"
+                           invisible="partner_id and partner_id.xls_order_sku_count"/>
+                </group>
+                <footer>
+                    <button string="Generate Template" type="object"
+                            name="action_generate_template" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xls_order_template_wizard" model="ir.actions.act_window">
+        <field name="name">Create XLS Order Template</field>
+        <field name="res_model">xls.order.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
