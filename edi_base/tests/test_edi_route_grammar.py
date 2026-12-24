@@ -188,6 +188,23 @@ class TestEdiRouteGrammar(TransactionCase):
         self.assertFalse(msg._get_route_grammar())
         msg.unpack()  # no error
 
+    # ── 4.1 envelope type xls ────────────────────────────────────────
+
+    def test_14_envelope_type_xls(self):
+        env = self.env['edi.envelope'].create({
+            'name': 'XLS envelope',
+            'type': 'xls',
+            'receiver': self.partner.id,
+            'sender': self.env.user.partner_id.id,
+        })
+        self.assertEqual(env.type, 'xls')
+        # peppol/gs1 are added by their modules via selection_add
+        selections = self.env['edi.envelope']._fields['type']._description_selection(self.env)
+        values = [v for v, _label in selections]
+        self.assertIn('xls', values)
+        # peppol/gs1 are added by their own modules (selection_add) and
+        # asserted in those modules' tests — edi_base loads first.
+
     def _xlsx(self, rows, header=None):
         import xlsxwriter
         buf = io.BytesIO()

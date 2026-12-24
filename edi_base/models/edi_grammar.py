@@ -84,7 +84,7 @@ class EdiGrammar(models.Model):
         if self.format == 'xls':
             try:
                 import openpyxl
-            except ImportError as exc:  # pragma: no cover
+            except ImportError:  # pragma: no cover
                 raise ValidationError(_("openpyxl is required to read xls."))
             wb = openpyxl.load_workbook(io.BytesIO(raw), data_only=True,
                                         read_only=True)
@@ -230,7 +230,7 @@ class EdiGrammar(models.Model):
         """
         try:
             import xlsxwriter
-        except ImportError as exc:  # pragma: no cover
+        except ImportError:  # pragma: no cover
             raise ValidationError(_("xlsxwriter is required to generate xls."))
         buf = io.BytesIO()
         wb = xlsxwriter.Workbook(buf, {'in_memory': True})
