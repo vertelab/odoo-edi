@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_envelope_form_b2brouter" model="ir.ui.view">
+        <field name="name">edi.envelope.form.b2brouter</field>
+        <field name="model">edi.envelope</field>
+        <field name="inherit_id" ref="edi_base.view_edi_envelope_form"/>
+        <field name="arch" type="xml">
+            <field name="type" position="after">
+                <field name="b2brouter_invoice_id" readonly="1"/>
+                <field name="b2brouter_account_id" readonly="1"/>
+                <field name="b2brouter_document_type" readonly="1"/>
+                <field name="b2brouter_order_id" readonly="1"/>
+                <field name="b2brouter_source" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

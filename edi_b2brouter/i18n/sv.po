@@ -1,0 +1,345 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_b2brouter
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:11+0000\n"
+"PO-Revision-Date: 2026-12-24 13:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_api_version
+msgid "API Version"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__account_id
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_account_id
+msgid "Account ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,help:edi_b2brouter.field_edi_transport__b2brouter_download_format
+msgid ""
+"Allowlisted non-regenerating formats only. Regenerating formats "
+"(as/xml.ubl.invoice.bis3 ...) are billed per call and are refused."
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__type__b2brouter
+msgid "B2Brouter (Peppol Access Point)"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model,name:edi_b2brouter.model_b2brouter_client
+msgid "B2Brouter API Client"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/b2brouter_client.py:0
+msgid "B2Brouter API key is missing in the pillar file."
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/b2brouter_client.py:0
+msgid ""
+"B2Brouter API key rejected (HTTP 401) — check the key and the environment "
+"prefix."
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_envelope__b2brouter_account_id
+msgid "B2Brouter Account ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_envelope__b2brouter_document_type
+msgid "B2Brouter Document Type"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model,name:edi_b2brouter.model_b2brouter_idempotence
+msgid "B2Brouter Incoming Document Idempotence"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_envelope__b2brouter_invoice_id
+msgid "B2Brouter Invoice ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_envelope__b2brouter_order_id
+msgid "B2Brouter Order ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model,name:edi_b2brouter.model_b2brouter_directory
+msgid "B2Brouter Peppol Directory Lookup"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_envelope__b2brouter_source
+msgid "B2Brouter Source"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid ""
+"B2Brouter cannot export the message type '%(type)s'. Punch-out, Catalogue, "
+"outgoing Order/OrderResponse, DespatchAdvice and Quote stay on edi_peppol."
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid ""
+"B2Brouter credentials are missing: no pillar file configured on the "
+"transport."
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid "B2Brouter credentials could not be read from '%(path)s': %(error)s"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid "B2Brouter document_types failed (HTTP %(status)s): %(detail)s"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid ""
+"B2Brouter download format '%(fmt)s' is refused — only as/original and "
+"as/legal are allowlisted (regenerating formats are billed per call)."
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid "B2Brouter import failed (HTTP %(status)s): %(msg)s code=%(code)s"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/b2brouter_client.py:0
+msgid "B2Brouter request failed: %(error)s"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/edi_transport.py:0
+msgid "B2Brouter transport_types failed (HTTP %(status)s): %(detail)s"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.actions.server,name:edi_b2brouter.ir_cron_b2brouter_poll_ir_actions_server
+msgid "B2Brouter: poll orders and invoices"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_base_url
+msgid "Base URL"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_download_format
+msgid "Download Format"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model,name:edi_b2brouter.model_edi_envelope
+msgid "Edi Envelope"
+msgstr "Kontakt"
+
+#. module: edi_b2brouter
+#: model:ir.model,name:edi_b2brouter.model_edi_transport
+msgid "Edi Transport"
+msgstr "Edi-transport"
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__envelope_id
+msgid "Envelope"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_environment
+msgid "Environment"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_exportable_types
+msgid "Exportable Document Types"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__external_id
+msgid "External ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__id
+msgid "ID"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_importable_types
+msgid "Importable Document Types"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__b2brouter_idempotence__kind__invoice
+msgid "Invoice"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__kind
+msgid "Kind"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_envelope__b2brouter_source__manual
+msgid "Manual"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.constraint,message:edi_b2brouter.constraint_b2brouter_idempotence_account_external_kind_uniq
+msgid "One incoming document per (account, external id, kind)."
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__b2brouter_idempotence__kind__order
+msgid "Order"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_order_poll_interval
+msgid "Order Poll Interval (min)"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,help:edi_b2brouter.field_edi_transport__b2brouter_pillar_file
+msgid ""
+"Path to the Salt-rendered pillar file with `api_key` and `signing_secret`. "
+"Never in the database or code."
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_pillar_file
+msgid "Pillar File"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_envelope__b2brouter_source__poll
+msgid "Poll"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_b2brouter_idempotence__processed
+msgid "Processed"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__b2brouter_environment__production
+msgid "Production"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__b2brouter_idempotence__kind__response
+msgid "Response"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__b2brouter_environment__sandbox
+msgid "Sandbox (test_ key)"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__b2brouter_environment__staging
+msgid "Staging (stag_ key)"
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/b2brouter_client.py:0
+msgid ""
+"The B2Brouter API key does not match the configured environment '%(env)s' "
+"(expected prefix '%(prefix)s')."
+msgstr ""
+
+#. module: edi_b2brouter
+#. odoo-python
+#: code:addons/edi_b2brouter/models/b2brouter_client.py:0
+msgid ""
+"The B2Brouter API key is a test/staging key and cannot be used in "
+"production."
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__type
+msgid "Type"
+msgstr "Typ"
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_envelope__b2brouter_source__webhook
+msgid "Webhook"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_webhook_token
+msgid "Webhook Token"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields,field_description:edi_b2brouter.field_edi_transport__b2brouter_webhook_url
+msgid "Webhook URL"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__b2brouter_download_format__legal
+msgid "as/legal"
+msgstr ""
+
+#. module: edi_b2brouter
+#: model:ir.model.fields.selection,name:edi_b2brouter.selection__edi_transport__b2brouter_download_format__original
+msgid "as/original"
+msgstr ""

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_transport_form_b2brouter" model="ir.ui.view">
+        <field name="name">edi.transport.form.b2brouter</field>
+        <field name="model">edi.transport</field>
+        <field name="inherit_id" ref="edi_base.view_edi_transport_form"/>
+        <field name="arch" type="xml">
+            <field name="type" position="after">
+                <field name="b2brouter_environment"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_base_url"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_account_id"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_api_version"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_pillar_file"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_webhook_url"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_webhook_token"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_download_format"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_order_poll_interval"
+                       invisible="type != 'b2brouter'"/>
+                <field name="b2brouter_exportable_types"
+                       invisible="type != 'b2brouter'" readonly="1"/>
+                <field name="b2brouter_importable_types"
+                       invisible="type != 'b2brouter'" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>
