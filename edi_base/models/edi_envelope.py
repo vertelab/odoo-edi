@@ -78,7 +78,8 @@ class EdiEnvelope(models.Model):
     receiver = fields.Many2one("res.partner", string="Receiver")
     payload = fields.Binary(string="Payload")
     payload_filename = fields.Char(string="Payload Filename")
-    type = fields.Selection(string="Type", selection=[('none', 'None')])
+    type = fields.Selection(string="Type",
+                            selection=[('none', 'None'), ('xls', 'XLS')])
     state = fields.Selection(string="State", selection=[
         ('to_be_sent', 'To be sent'),('sent', 'Sent'), ('received', 'Received'), ('error', 'Error')])
 
@@ -433,10 +434,16 @@ class EdiEnvelope(models.Model):
 
     @api.model
     def _enable_automatic_retry(self):
-        """Enable automatic retry and stamp the start point once (D19)."""
+        """Enable automatic retry and stamp the start point once (D19).
+
+        The start point is `write_date` in UTC (PostgreSQL `now() AT TIME ZONE
+        'UTC'`), so the timestamp must be UTC too — `fields.Datetime.now()` is
+        the server's local time and would filter out a brand-new failure in any
+        timezone east of UTC.
+        """
         params = self.env['ir.config_parameter'].sudo()
         if not params.get_param('edi_base.retry_from'):
-            params.set_param('edi_base.retry_from', fields.Datetime.now())
+            params.set_param('edi_base.retry_from', self.env.cr.now())
         return params.get_param('edi_base.retry_from')
 
     @api.model

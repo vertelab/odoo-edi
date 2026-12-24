@@ -22,3 +22,4 @@ from . import res_partner_inherited
 from . import edi_message_type
 from . import edi_confirm_rule
 from . import edi_exchange_agreement
+from . import edi_grammar

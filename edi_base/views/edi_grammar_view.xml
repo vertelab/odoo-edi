@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edi_grammar_list" model="ir.ui.view">
+        <field name="name">edi.grammar.list</field>
+        <field name="model">edi.grammar</field>
+        <field name="arch" type="xml">
+            <list string="EDI Grammar">
+                <field name="name"/>
+                <field name="format"/>
+                <field name="version"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_grammar_form" model="ir.ui.view">
+        <field name="name">edi.grammar.form</field>
+        <field name="model">edi.grammar</field>
+        <field name="arch" type="xml">
+            <form string="EDI Grammar">
+                <header>
+                    <button name="action_generate_template" type="object"
+                            string="Generate Template" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="format"/>
+                        </group>
+                        <group>
+                            <field name="version"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Columns" name="columns">
+                            <field name="column_ids">
+                                <list editable="bottom">
+                                    <field name="position"/>
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="required"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edi_grammar_view" model="ir.actions.act_window">
+        <field name="name">Grammar</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.grammar</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_edi_grammar_template_list" model="ir.ui.view">
+        <field name="name">edi.grammar.template.list</field>
+        <field name="model">edi.grammar.template</field>
+        <field name="arch" type="xml">
+            <list string="EDI Grammar Templates">
+                <field name="name"/>
+                <field name="format"/>
+                <field name="version"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edi_grammar_template_form" model="ir.ui.view">
+        <field name="name">edi.grammar.template.form</field>
+        <field name="model">edi.grammar.template</field>
+        <field name="arch" type="xml">
+            <form string="EDI Grammar Template">
+                <header>
+                    <button name="action_create_grammar" type="object"
+                            string="Create Grammar from Template" class="btn-primary"/>
+                    <button name="action_generate_template" type="object"
+                            string="Generate Template"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="format"/>
+                        </group>
+                        <group>
+                            <field name="version"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Columns" name="columns">
+                            <field name="column_ids">
+                                <list editable="bottom">
+                                    <field name="position"/>
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="required"/>
+                                    <field name="description"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edi_grammar_template_view" model="ir.actions.act_window">
+        <field name="name">Grammar Template</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">edi.grammar.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

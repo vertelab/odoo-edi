@@ -82,4 +82,7 @@
     <menuitem id="edi_confirm_rule_menu" name="Acknowledgement Rule" action="edi_base.action_edi_confirm_rule_view" parent="edi_base.edi_configuration"/>
 
     <menuitem id="edi_exchange_agreement_menu" name="Exchange Agreement" action="edi_base.action_edi_exchange_agreement_view" parent="edi_parent" sequence="35"/>
+
+    <menuitem id="edi_grammar_menu" name="Grammar" action="edi_base.action_edi_grammar_view" parent="edi_base.edi_configuration"/>
+    <menuitem id="edi_grammar_template_menu" name="Grammar Template" action="edi_base.action_edi_grammar_template_view" parent="edi_base.edi_configuration"/>
 </odoo>

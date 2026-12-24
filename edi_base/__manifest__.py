@@ -23,7 +23,7 @@
 #
 {
     'name': 'EDI: Base',
-    'version': '1.0',
+    'version': '18.0.1.1.0',
     'summary': """
         Short (1 phrase/line) summary of the module's purpose, used as
         subtitle on modules listing or apps.odoo.com""",
@@ -52,6 +52,7 @@
         'views/res_company_inherited_view.xml',
         'views/edi_route_view.xml',
         'views/edi_route_line_view.xml',
+        'views/edi_grammar_view.xml',
         'views/edi_session_view.xml',
         'views/edi_session_line_view.xml',
         'views/res_partner_inherited_view.xml',

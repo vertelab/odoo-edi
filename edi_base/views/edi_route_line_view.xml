@@ -5,10 +5,13 @@
         <field name="model">edi.route.line</field>
         <field name="arch" type="xml">
             <list string="EDI Route Line">
+                <field name="route_id"/>
+                <field name="direction"/>
                 <field name="message_format_id"/>
+                <field name="translation_id"/>
+                <field name="grammar_id"/>
                 <field name="transport_id"/>
                 <field name="domain"/>
-                <field name="route_id"/>
             </list>
         </field>
     </record>
@@ -20,10 +23,13 @@
             <form string="EDI Route Line">
                 <sheet>
                     <group>
+                        <field name="route_id"/>
+                        <field name="direction"/>
                         <field name="message_format_id"/>
+                        <field name="translation_id"/>
+                        <field name="grammar_id"/>
                         <field name="transport_id"/>
                         <field name="domain"/>
-                        <field name="route_id"/>
                     </group>
                 </sheet>
             </form>

@@ -1,0 +1,205 @@
+# -*- coding: utf-8 -*-
+
+import base64
+import io
+
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests.common import TransactionCase
+
+
+class TestEdiRouteGrammar(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
+        cls.partner = cls.env['res.partner'].create({
+            'name': 'Grammar Partner', 'email': 'grammar@example.com'})
+        cls.partner2 = cls.env['res.partner'].create({
+            'name': 'Grammar Partner 2', 'email': 'grammar2@example.com'})
+        cls.transport = cls.env['edi.transport'].create({
+            'name': 'Grammar transport', 'transport_type': 'test'})
+        cls.format = cls.env['edi.message.format'].create({
+            'name': 'xls:order'})
+
+    # ── 1.1–1.4 route direction, partner, session ────────────────────
+
+    def test_01_route_direction_and_partner(self):
+        route = self.env['edi.route'].create({
+            'route_type': 'XLS order in', 'direction': 'in',
+            'partner_id': self.partner.id,
+        })
+        self.assertEqual(route.direction, 'in')
+        self.assertEqual(route.partner_id, self.partner)
+        # partner.route_id is set automatically when empty
+        self.assertEqual(self.partner.route_id, route)
+
+    def test_02_partner_two_routes(self):
+        out = self.env['edi.route'].create({
+            'route_type': 'Out', 'direction': 'out',
+            'partner_id': self.partner.id})
+        self.env['edi.route'].create({
+            'route_type': 'In', 'direction': 'in',
+            'partner_id': self.partner.id})
+        routes = self.env['edi.route'].search(
+            [('partner_id', '=', self.partner.id)])
+        self.assertEqual(len(routes), 2)
+        self.assertIn(out, routes)
+
+    def test_03_create_edi_session_filters_direction(self):
+        route = self.env['edi.route'].create({
+            'route_type': 'Mixed', 'direction': 'out',
+            'route_line_ids': [
+                (0, 0, {'message_format_id': self.format.id,
+                        'direction': 'out'}),
+                (0, 0, {'message_format_id': self.format.id,
+                        'direction': 'in'}),
+                (0, 0, {'message_format_id': self.format.id}),
+            ],
+        })
+        session = route.create_edi_session()
+        # the out line + the direction-less line; not the in line
+        self.assertEqual(len(session.sessions_line_ids), 2)
+
+    def test_04_safe_domain_rejects_eval(self):
+        line = self.env['edi.route.line'].create({
+            'route_id': self.env['edi.route'].create({'direction': 'in'}).id,
+            'domain': "[('partner_id', '=', __import__('os').getpid())]"})
+        with self.assertRaises(UserError):
+            self.env['edi.route']._safe_domain(line)
+        ok = self.env['edi.route.line'].create({
+            'route_id': line.route_id.id,
+            'domain': "[('partner_id', '=', 1)]"})
+        self.assertEqual(self.env['edi.route']._safe_domain(ok),
+                         [('partner_id', '=', 1)])
+
+    # ── 2.1–2.5 grammar ───────────────────────────────────────────────
+
+    def _grammar(self, **kw):
+        vals = {
+            'name': 'XLS order',
+            'format': 'xls',
+            'version': 1,
+            'column_ids': [
+                (0, 0, {'name': 'sku', 'type': 'text', 'required': True, 'position': 1}),
+                (0, 0, {'name': 'qty', 'type': 'decimal', 'required': True, 'position': 2}),
+                (0, 0, {'name': 'price', 'type': 'decimal', 'position': 3}),
+            ],
+        }
+        vals.update(kw)
+        return self.env['edi.grammar'].create(vals)
+
+    def test_05_grammar_column_constraints(self):
+        grammar = self._grammar()
+        with self.assertRaises(Exception):
+            self.env['edi.grammar.column'].create({
+                'grammar_id': grammar.id, 'name': 'sku', 'type': 'text'})
+
+    def test_06_validate_ok_and_missing_column(self):
+        grammar = self._grammar()
+        payload = base64.b64encode(self._xlsx(
+            [['sku', 'qty', 'price'], ['A-1', '2', '10.5']]))
+        self.assertEqual(grammar.validate(payload), [])
+        bad = base64.b64encode(self._xlsx(
+            [['qty', 'price'], ['2', '10.5']]))
+        errors = grammar.validate(bad)
+        self.assertTrue(errors)
+        self.assertEqual(errors[0]['column'], 'sku')
+
+    def test_07_validate_bad_type_row(self):
+        grammar = self._grammar()
+        payload = base64.b64encode(self._xlsx(
+            [['sku', 'qty'], ['A-1', 'abc']]))
+        errors = grammar.validate(payload)
+        self.assertTrue(errors)
+        self.assertEqual(errors[0]['row'], 2)
+        self.assertEqual(errors[0]['column'], 'qty')
+
+    def test_08_template_roundtrip(self):
+        grammar = self._grammar()
+        content = grammar.generate_template()
+        self.assertTrue(content)
+        payload = base64.b64encode(content)
+        # the generated template validates against the grammar (example row)
+        errors = grammar.validate(payload)
+        self.assertEqual(errors, [])
+
+    def test_09_version_rejected(self):
+        grammar = self._grammar()
+        payload = base64.b64encode(self._xlsx(
+            [['sku', 'qty'], ['A-1', '2']], header={'format_version': 2}))
+        errors = grammar.validate(payload)
+        self.assertTrue(any(e['column'] == 'format_version' for e in errors))
+
+    # ── 2b templates ──────────────────────────────────────────────────
+
+    def test_10_template_creates_grammar_copy(self):
+        template = self.env['edi.grammar.template'].create({
+            'name': 'peppol:order:3', 'format': 'xml', 'version': 1,
+            'column_ids': [
+                (0, 0, {'name': 'order_id', 'type': 'text', 'required': True}),
+                (0, 0, {'name': 'qty', 'type': 'decimal'}),
+            ],
+        })
+        grammar = template.action_create_grammar()
+        self.assertEqual(grammar.format, 'xml')
+        self.assertEqual(len(grammar.column_ids), 2)
+        # a change in the template does NOT change the created grammar
+        template.column_ids[0].name = 'renamed'
+        self.assertTrue(grammar.column_ids.filtered(
+            lambda c: c.name == 'order_id'))
+
+    def test_11_template_generate(self):
+        template = self.env['edi.grammar.template'].create({
+            'name': 'xls:order', 'format': 'xls',
+            'column_ids': [(0, 0, {'name': 'sku', 'type': 'text'})],
+        })
+        content = template.generate_template()
+        self.assertTrue(content)
+
+    # ── 3.1–3.2 route line grammar + message validation ──────────────
+
+    def test_12_message_grammar_validation(self):
+        grammar = self._grammar()
+        route = self.env['edi.route'].create({
+            'direction': 'in', 'partner_id': self.partner.id,
+            'route_line_ids': [
+                (0, 0, {'message_format_id': self.format.id,
+                        'grammar_id': grammar.id,
+                        'translation_id': self.format.id})],
+        })
+        self.assertTrue(route.route_line_ids.grammar_id)
+        msg = self.env['edi.message'].create({
+            'name': 'XLS order in',
+            'message_format_id': self.format.id,
+            'receiver': self.partner.id,
+            'payload': base64.b64encode(self._xlsx([['qty'], ['2']])),
+        })
+        with self.assertRaises(UserError):
+            msg.unpack()
+
+    def test_13_message_without_grammar_unchanged(self):
+        msg = self.env['edi.message'].create({
+            'name': 'No grammar',
+            'message_format_id': self.format.id,
+            'receiver': self.partner2.id,
+            'payload': base64.b64encode(b'whatever'),
+        })
+        self.assertFalse(msg._get_route_grammar())
+        msg.unpack()  # no error
+
+    def _xlsx(self, rows, header=None):
+        import xlsxwriter
+        buf = io.BytesIO()
+        wb = xlsxwriter.Workbook(buf, {'in_memory': True})
+        sheet = wb.add_worksheet('Order')
+        for r, row in enumerate(rows):
+            for c, value in enumerate(row):
+                sheet.write(r, c, value)
+        if header:
+            h = wb.add_worksheet('Header')
+            for r, (k, v) in enumerate(header.items()):
+                h.write(r, 0, k)
+                h.write(r, 1, v)
+        wb.close()
+        return buf.getvalue()

@@ -4,18 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20251029\n"
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-03 14:44+0000\n"
-"PO-Revision-Date: 2025-11-03 15:49+0100\n"
+"POT-Creation-Date: 2026-12-24 08:25+0000\n"
+"PO-Revision-Date: 2026-12-24 08:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: edi_base
 #. odoo-python
@@ -32,14 +30,355 @@ msgstr ""
 "             "
 
 #. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "'%s' is not a boolean."
+msgstr "'%s' är inte ett ja/nej-värde."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "'%s' is not a date (YYYY-MM-DD)."
+msgstr "'%s' är inte ett datum (ÅÅÅÅ-MM-DD)."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "'%s' is not a number."
+msgstr "'%s' är inte ett tal."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "'%s' is not a version number."
+msgstr "'%s' är inte ett versionsnummer."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "'%s' is not an integer."
+msgstr "'%s' är inte ett heltal."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport.py:0
+msgid "(empty)"
+msgstr "(tom)"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport_format__max_size
+msgid "0 = no limit."
+msgstr "0 = ingen gräns."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport__envelope_limit
+msgid ""
+"1 = one message per envelope; 0 = unlimited (collect messages to the same "
+"recipient and channel in one envelope)."
+msgstr ""
+"1 = ett meddelande per kuvert; 0 = obegränsat (samla meddelanden till samma "
+"mottagare och kanal i ett kuvert)."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_grammar_column_grammar_name_uniq
+msgid "A grammar cannot have two columns with the same name."
+msgstr "En grammatik kan inte ha två kolumner med samma namn."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "A grammar column needs a name."
+msgstr "En grammatikkolumn måste ha ett namn."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_res_partner_delivery_capability_partner_channel_uniq
+msgid "A partner has at most one capability per channel."
+msgstr "En partner har högst en leveransmöjlighet per kanal."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_grammar_template_column_template_name_uniq
+msgid "A template cannot have two columns with the same name."
+msgstr "En formatmall kan inte ha två kolumner med samma namn."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_transport_format_transport_message_type_uniq
+msgid "A transport declares one format per message type."
+msgstr "En transport deklarerar ett format per meddelandetyp."
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__accepted
+msgid "Accepted"
+msgstr "Mottaget"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_account_move_send_batch_wizard
+msgid "Account Move Send Batch Wizard"
+msgstr "Guide för massutskick av verifikationer"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_account_move_send_wizard
+msgid "Account Move Send Wizard"
+msgstr "Guide för utskick av verifikation"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__recipient_acknowledged
+msgid "Acknowledged"
+msgstr "Bekräftat"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_confirm_rule_view
+#: model:ir.ui.menu,name:edi_base.edi_confirm_rule_menu
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_confirm_rule_form
+msgid "Acknowledgement Rule"
+msgstr "Kvittensregel"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_confirm_rule_list
+msgid "Acknowledgement Rules"
+msgstr "Kvittensregler"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+msgid "Activate"
+msgstr "Aktivera"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__active
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__active
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__active
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__state__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__agreement_reference
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__agreement_id
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+msgid "Agreement"
+msgstr "Avtal"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_line_list
+msgid "Agreement Lines"
+msgstr "Avtalsrader"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__agreement_model
+msgid "Agreement Model"
+msgstr "Avtalsmodell"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__agreement_res_id
+msgid "Agreement Record ID"
+msgstr "Avtalspost-ID"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__allowed_channel_ids
+msgid "Allowed Channels"
+msgstr "Tillåtna kanaler"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-edifact-aperak
+msgid "Ask EDIFACT APERAK when sending"
+msgstr "Begär EDIFACT APERAK vid sändning"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-edifact-contrl
+msgid "Ask EDIFACT CONTRL when sending"
+msgstr "Begär EDIFACT CONTRL vid sändning"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-peppol-mlr
+msgid "Ask Peppol Message Level Response when sending"
+msgstr "Begär Peppol Message Level Response vid sändning"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-email-mdn
+msgid "Ask email MDN when sending"
+msgstr "Begär e-post-MDN vid sändning"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-invoice-response
+msgid "Ask for Invoice Response when sending"
+msgstr "Begär Invoice Response vid sändning"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__ask-order-response
+msgid "Ask for Order Response when sending an order"
+msgstr "Begär Order Response vid sändning av en order"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__confirm_ask
+msgid "Ask for acknowledgement"
+msgstr "Begär kvittens"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__attempt_count
+msgid "Attempts"
+msgstr "Försök"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_transport__transport_type__base
+msgid "Base (no driver)"
+msgstr "Bas (ingen drivrutin)"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_column__type__boolean
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template_column__type__boolean
+msgid "Boolean"
+msgstr "Ja/nej"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__direction__both
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__direction__both
+msgid "Both"
+msgstr "Båda"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__business_event
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__business_event
+msgid "Business Event"
+msgstr "Affärshändelse"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar__format__csv
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template__format__csv
+msgid "CSV"
+msgstr "CSV"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__source__call
+msgid "Call"
+msgstr "Anrop"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__call_id
+msgid "Call ID"
+msgstr "Anrops-ID"
+
+#. module: edi_base
 #: model_terms:ir.ui.view,arch_db:edi_base.view_file_envelope_upload_wizard
 msgid "Cancel"
 msgstr "Avbryt"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__cancelled
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__cancelled
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__cancelled
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__state__cancelled
+msgid "Cancelled"
+msgstr "Avbruten"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_catalogue
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__catalogue
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__catalogue
+msgid "Catalogue"
+msgstr "Katalog"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_catalogue_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__catalogue_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__catalogue_response
+msgid "Catalogue response"
+msgstr "Katalogsvar"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__channel_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__channel_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport__channel_id
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__channel_id
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__channel
+#: model:ir.ui.menu,name:edi_base.edi_channel_menu
+msgid "Channel"
+msgstr "Kanal"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_res_partner_delivery_capability__key
+msgid ""
+"Channel address: email address, Peppol endpoint, EDI code, postal address."
+msgstr "Kanaladress: e-postadress, Peppol-endpoint, EDI-kod, postadress."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__charset
+#: model:ir.model.fields,field_description:edi_base.field_edi_message__charset
+msgid "Charset"
+msgstr "Teckenuppsättning"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__name
+msgid "Column Name"
+msgstr "Kolumnnamn"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__column_ids
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__column_ids
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_template_form
+msgid "Columns"
+msgstr "Kolumner"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_res_company__delivery_channel_priority
+msgid ""
+"Comma-separated channel codes, highest priority first (e.g. "
+"'peppol,kivra,email')."
+msgstr ""
+"Kommaseparerade kanalkoder, högsta prioritet först (t.ex. "
+"'peppol,kivra,email')."
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__condition_domain
+msgid "Condition"
+msgstr "Villkor"
+
+#. module: edi_base
 #: model:ir.ui.menu,name:edi_base.edi_configuration
 msgid "Configuration"
 msgstr "Konfiguration"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__confirmtype
+msgid "Confirm Type"
+msgstr "Kvittenstyp"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__all
+msgid "Confirm all"
+msgstr "Bekräfta alla"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__confirmed_delivered
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__confirmed_delivered
+msgid "Confirmed delivered"
+msgstr "Bekräftat levererat"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__confirmed_failed
+msgid "Confirmed failed"
+msgstr "Bekräftat misslyckat"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__confirmed_pending
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__confirmed_pending
+msgid "Confirmed pending"
+msgstr "Bekräftelse väntar"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__consignee
@@ -52,30 +391,76 @@ msgid "Consignor"
 msgstr "Avsändare"
 
 #. module: edi_base
+#: model:ir.model,name:edi_base.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_template_form
+msgid "Create Grammar from Template"
+msgstr "Skapa grammatik ur mall"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__create_uid
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__create_uid
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__create_uid
 msgid "Created by"
 msgstr "Skapad av"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__create_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__create_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__create_date
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__create_date
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__create_date
 msgid "Created on"
 msgstr "Skapad den"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_credit_note
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__credit_note
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__credit_note
+msgid "Credit note"
+msgstr "Kreditnota"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_message_type__edifact_version
+msgid "D96A, D01B, D03A ..."
+msgstr "D96A, D01B, D03A ..."
 
 #. module: edi_base
 #: model:ir.model.fields,help:edi_base.field_edi_message__res_id
@@ -87,9 +472,68 @@ msgstr ""
 "endast är inställt på 'form'"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_column__type__date
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template_column__type__date
+msgid "Date"
+msgstr "Datum"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_column__type__decimal
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template_column__type__decimal
+msgid "Decimal"
+msgstr "Decimaltal"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__confirmed_delivered
+msgid "Delivered"
+msgstr "Levererat"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_partner__delivery_capability_ids
+#: model:ir.model.fields,field_description:edi_base.field_res_users__delivery_capability_ids
+#: model_terms:ir.ui.view,arch_db:edi_base.view_res_partner_delivery_capability_list
+msgid "Delivery Capabilities"
+msgstr "Leveransmöjligheter"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_account_bank_statement_line__delivery_channel_id
+#: model:ir.model.fields,field_description:edi_base.field_account_move__delivery_channel_id
+msgid "Delivery Channel"
+msgstr "Leveranskanal"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_company__delivery_channel_priority
+msgid "Delivery Channel Priority"
+msgstr "Leveranskanalprioritet"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_account_bank_statement_line__delivery_envelope_ids
+#: model:ir.model.fields,field_description:edi_base.field_account_move__delivery_envelope_ids
+msgid "Delivery Envelopes"
+msgstr "Leveranskuvert"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_account_bank_statement_line__delivery_state
+#: model:ir.model.fields,field_description:edi_base.field_account_move__delivery_state
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__delivery_state
+msgid "Delivery State"
+msgstr "Leveransstatus"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__description
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__description
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__description
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__description
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__description
 msgid "Description"
 msgstr "Beskrivning"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_despatch_advice
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__despatch_advice
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__despatch_advice
+msgid "Despatch advice"
+msgstr "Leveransbesked"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__res_model
@@ -97,17 +541,57 @@ msgid "Destination Model"
 msgstr "Destinationsmodell"
 
 #. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_envelope__channel_id
+msgid ""
+"Destination channel (D6). The transport is what we call; the channel is "
+"where the document lands."
+msgstr ""
+"Destinationskanal (D6). Transporten är det vi anropar; kanalen är där "
+"dokumentet landar."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__deviation_note
+msgid "Deviation Note"
+msgstr "Avvikelsenotering"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__direction
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__direction
+#: model:ir.model.fields,field_description:edi_base.field_edi_route__direction
+#: model:ir.model.fields,field_description:edi_base.field_edi_route_line__direction
+msgid "Direction"
+msgstr "Riktning"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__display_name
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__display_name
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__display_name
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__display_name
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__display_name
 msgid "Display Name"
 msgstr "Visningsnamn"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type_email.py:0
+msgid "Document from %s"
+msgstr "Dokument från %s"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__domain
@@ -116,18 +600,99 @@ msgid "Domain"
 msgstr "Domän"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: edi_base
 #: model:ir.ui.menu,name:edi_base.edi_parent
+#: model_terms:ir.ui.view,arch_db:edi_base.view_company_form_edi
 #: model_terms:ir.ui.view,arch_db:edi_base.view_res_partner_form_inherited
 msgid "EDI"
 msgstr "EDI"
 
 #. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_confirm_rule
+msgid "EDI Acknowledgement Rule"
+msgstr "EDI-kvittensregel"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_open_edi_channel_view
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_channel_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_channel_list
+msgid "EDI Channel"
+msgstr "EDI-kanal"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_channel
+msgid "EDI Delivery Channel"
+msgstr "EDI-leveranskanal"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_transport_type_email
+msgid "EDI Email Transport Type"
+msgstr "EDI-e-posttransporttyp"
+
+#. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_envelope_view
 #: model:ir.ui.menu,name:edi_base.edi_envelope
+#: model_terms:ir.ui.view,arch_db:edi_base.search_edi_envelope
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_envelope_form
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_envelope_list
 msgid "EDI Envelope"
 msgstr "EDI-kuvert"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_envelope_event
+msgid "EDI Envelope Event"
+msgstr "EDI-kuverthändelse"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_open_edi_envelope_failed_view
+msgid "EDI Envelope Failed"
+msgstr "EDI-kuvert misslyckat"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_exchange_agreement
+msgid "EDI Exchange Agreement (agreed deviations per partner)"
+msgstr "EDI-utbytesavtal (avtalade avvikelser per partner)"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_exchange_agreement_line
+msgid "EDI Exchange Agreement Line"
+msgstr "EDI-utbytesavtalsrad"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_grammar
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_list
+msgid "EDI Grammar"
+msgstr "EDI-grammatik"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_grammar_column
+msgid "EDI Grammar Column"
+msgstr "EDI-grammatikkolumn"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_template_form
+msgid "EDI Grammar Template"
+msgstr "EDI-formatmall"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_grammar_template
+msgid "EDI Grammar Template (format template)"
+msgstr "EDI-formatmall (formatförlaga)"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_grammar_template_column
+msgid "EDI Grammar Template Column"
+msgstr "EDI-formatmallkolumn"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_template_list
+msgid "EDI Grammar Templates"
+msgstr "EDI-formatmallar"
 
 #. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_message_view
@@ -145,12 +710,24 @@ msgid "EDI Message Format"
 msgstr "Format för EDI-meddelanden"
 
 #. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_message_type_view
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_type_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_type_list
+msgid "EDI Message Type"
+msgstr "EDI-meddelandetyp"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_message_type
+msgid "EDI Message Type (business event)"
+msgstr "EDI-meddelandetyp (affärshändelse)"
+
+#. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_route_view
 #: model:ir.ui.menu,name:edi_base.edi_route_parent
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_route_form
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_route_list
 msgid "EDI Route"
-msgstr "EDI Route"
+msgstr "EDI-route"
 
 #. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_route_line_view
@@ -158,6 +735,11 @@ msgstr "EDI Route"
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_route_line_list
 msgid "EDI Route Line"
 msgstr "EDI Route Rad"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_xml_mixin
+msgid "EDI Safe XML Parsing"
+msgstr "EDI säker XML-tolkning"
 
 #. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_session_view
@@ -175,6 +757,11 @@ msgid "EDI Session Line"
 msgstr "EDI-sessionsrad"
 
 #. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_transport_type_test
+msgid "EDI Test Transport Type"
+msgstr "EDI-testtransporttyp"
+
+#. module: edi_base
 #: model:ir.actions.act_window,name:edi_base.action_open_edi_transport_view
 #: model:ir.ui.menu,name:edi_base.edi_transport
 #: model_terms:ir.ui.view,arch_db:edi_base.view_edi_transport_form
@@ -183,10 +770,53 @@ msgid "EDI Transport"
 msgstr "EDI-transport"
 
 #. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_transport_format
+msgid "EDI Transport Format Declaration"
+msgstr "EDI-transportformatdeklaration"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_edi_transport_type
+msgid "EDI Transport Type Contract"
+msgstr "EDI-transporttypkontrakt"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_envelope_event.py:0
+msgid "EDI envelope events are append-only and cannot be changed."
+msgstr "EDI-kuverthändelser är endast tillägg och kan inte ändras."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_envelope_event.py:0
+msgid "EDI envelope events are append-only and cannot be deleted."
+msgstr "EDI-kuverthändelser är endast tillägg och kan inte raderas."
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar__format__edifact
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template__format__edifact
+msgid "EDIFACT"
+msgstr "EDIFACT"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__edifact_code
+msgid "EDIFACT Code"
+msgstr "EDIFACT-kod"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__edifact_version
+msgid "EDIFACT Version"
+msgstr "EDIFACT-version"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_message_type__edifact_code
+msgid "EDIFACT message type: ORDERS, ORDRSP, DESADV, INVOIC, APERAK, CONTRL."
+msgstr ""
+"EDIFACT-meddelandetyp: ORDERS, ORDRSP, DESADV, INVOIC, APERAK, CONTRL."
+
+#. module: edi_base
 #: model:ir.model,name:edi_base.model_edi_envelope
-#: model:ir.model,name:edi_base.model_res_partner
 msgid "Edi Envelope"
-msgstr "Edi-kuvert"
+msgstr "Kontakt"
 
 #. module: edi_base
 #: model:ir.model,name:edi_base.model_edi_message
@@ -208,7 +838,7 @@ msgstr "Format för Edi-meddelanden"
 #: model:ir.model.fields,field_description:edi_base.field_res_partner__route_id
 #: model:ir.model.fields,field_description:edi_base.field_res_users__route_id
 msgid "Edi Route"
-msgstr "Edi Route"
+msgstr "Edi-route"
 
 #. module: edi_base
 #: model:ir.model,name:edi_base.model_edi_route_line
@@ -228,14 +858,57 @@ msgstr "Edi Sessionsrad"
 #. module: edi_base
 #: model:ir.model,name:edi_base.model_edi_transport
 msgid "Edi Transport"
-msgstr "Edi Transport"
+msgstr "Edi-transport"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_transport__transport_type__email
+msgid "Email (mail.mail)"
+msgstr "E-post (mail.mail)"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type_email.py:0
+msgid "Email delivery failed"
+msgstr "E-postleverans misslyckades"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route_line__direction
+msgid ""
+"Empty = applies to the route's direction (both). Set to limit the line to "
+"one direction (D1)."
+msgstr ""
+"Tom = gäller routens riktning (båda). Sätt ett värde för att begränsa raden "
+"till en riktning (D1)."
 
 #. module: edi_base
 #. odoo-python
 #: code:addons/edi_base/wizard/edi_envelope_wizard.py:0
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__envelope_id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__envelope_id
 msgid "Envelope"
 msgstr "Kuvert"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_envelope.py:0
+msgid "Envelope %s"
+msgstr "Kuvert %s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_envelope.py:0
+msgid "Envelope %s has no transport."
+msgstr "Kuvert %s saknar transport."
+
+#. module: edi_base
+#: model:ir.ui.menu,name:edi_base.edi_envelope_failed
+msgid "Envelope Failed"
+msgstr "Kuvert misslyckat"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport__envelope_limit
+msgid "Envelope Limit"
+msgstr "Kuvertgräns"
 
 #. module: edi_base
 #: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__state__error
@@ -243,22 +916,210 @@ msgid "Error"
 msgstr "Fel"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__error_code
+msgid "Error Code"
+msgstr "Felkod"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__error_text
+msgid "Error Text"
+msgstr "Feltext"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_envelope_form
+msgid "Event Log"
+msgstr "Händelselogg"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__event_ids
+msgid "Events"
+msgstr "Händelser"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_exchange_agreement_view
+#: model:ir.ui.menu,name:edi_base.edi_exchange_agreement_menu
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+msgid "Exchange Agreement"
+msgstr "Utbytesavtal"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_list
+msgid "Exchange Agreements"
+msgstr "Utbytesavtal"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__expired
+msgid "Expired"
+msgstr "Utgånget"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__confirmed_failed
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__confirmed_failed
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__failed
+#: model_terms:ir.ui.view,arch_db:edi_base.search_edi_envelope
+msgid "Failed"
+msgstr "Misslyckat"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__file_name
 msgid "File Name"
 msgstr "Filnamn"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__format
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__format
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__format
+msgid "Format"
+msgstr "Format"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport__format_ids
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_transport_form
+msgid "Format Declarations"
+msgstr "Formatdeklarationer"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport_format__format
+msgid "Format code (e.g. 'peppol-bis-3', 'pdf')."
+msgstr "Formatkod (t.ex. 'peppol-bis-3', 'pdf')."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__frompartner_id
+msgid "From Partner"
+msgstr "Från partner"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__frompartner
+msgid "From partner"
+msgstr "Från partner"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_template_form
+msgid "Generate Template"
+msgstr "Skapa mall"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_grammar_view
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__grammar_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_route_line__grammar_id
+#: model:ir.ui.menu,name:edi_base.edi_grammar_menu
+msgid "Grammar"
+msgstr "Grammatik"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message.py:0
+msgid "Grammar %(grammar)s: row %(row)s, column %(column)s: %(error)s"
+msgstr "Grammatik %(grammar)s: rad %(row)s, kolumn %(column)s: %(error)s"
+
+#. module: edi_base
+#: model:ir.actions.act_window,name:edi_base.action_edi_grammar_template_view
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__template_id
+#: model:ir.ui.menu,name:edi_base.edi_grammar_template_menu
+msgid "Grammar Template"
+msgstr "Formatmall"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__timeout_minutes
+msgid ""
+"How long to wait for a reply before silence counts as acceptance "
+"(implicit_acceptance) or the exchange is overdue."
+msgstr ""
+"Hur länge man väntar på svar innan tystnad räknas som godkännande "
+"(implicit_acceptance) eller utbytet är försenat."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__id
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__id
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__id
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__id
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__id
 msgid "ID"
 msgstr "ID"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__idempotency_key
+msgid "Idempotency Key"
+msgstr "Idempotensnyckel"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__implicit_acceptance
+msgid "Implicit acceptance"
+msgstr "Underförstått godkännande"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__direction__in
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__direction__in
+msgid "In"
+msgstr "In"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__included
+msgid "Included"
+msgstr "Ingår"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_route__direction__in
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_route_line__direction__in
+msgid "Incoming"
+msgstr "Inkommande"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_column__type__integer
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template_column__type__integer
+msgid "Integer"
+msgstr "Heltal"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_invoice
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__invoice
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__invoice
+msgid "Invoice"
+msgstr "Faktura"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_invoice_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__invoice_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__invoice_response
+msgid "Invoice response"
+msgstr "Fakturasvar"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__invoice_response_accepted
+msgid "Invoice response accepted"
+msgstr "Fakturasvar godkänt"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__invoice_response_paid
+msgid "Invoice response paid"
+msgstr "Fakturasvar betalt"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__invoice_response_rejected
+msgid "Invoice response rejected"
+msgstr "Fakturasvar avvisat"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_company__is_public_actor
+msgid "Is Public Actor"
+msgstr "Är offentlig aktör"
 
 #. module: edi_base
 #: model:ir.model.fields,help:edi_base.field_edi_session_line__odoo_reference
@@ -266,30 +1127,103 @@ msgid "Is the odoo record connected to this line."
 msgstr "Är odoo-posten ansluten till denna rad."
 
 #. module: edi_base
+#: model:ir.model,name:edi_base.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikation"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__key
+msgid "Key"
+msgstr "Nyckel"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__kind
+msgid "Kind"
+msgstr "Typ"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_route_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_route_list
+msgid "Label"
+msgstr "Etikett"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__last_error
+msgid "Last Error"
+msgstr "Senaste fel"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__write_uid
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__write_uid
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__write_uid
 msgid "Last Updated by"
 msgstr "Senast uppdaterad av"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_route__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__write_date
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__write_date
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__write_date
 #: model:ir.model.fields,field_description:edi_base.field_file_upload_envelope_wizard__write_date
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__write_date
 msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__line_ids
+msgid "Lines"
+msgstr "Rader"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__mandatory
+msgid "Mandatory"
+msgstr "Obligatorisk"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__manual
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__manual
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__source__manual
+#: model_terms:ir.ui.view,arch_db:edi_base.search_edi_envelope
+msgid "Manual"
+msgstr "Manuell"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__max_size
+msgid "Max Size (bytes)"
+msgstr "Maxstorlek (byte)"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__message_id
@@ -304,10 +1238,69 @@ msgid "Message Format"
 msgstr "Meddelandeformat"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__message_type
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__message_type
+#: model:ir.model.fields,field_description:edi_base.field_edi_message__message_type
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__message_type
+#: model:ir.ui.menu,name:edi_base.edi_message_type_menu
+msgid "Message Type"
+msgstr "Meddelandetyp"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_message__message_type_id
+msgid "Message Type (event)"
+msgstr "Meddelandetyp (händelse)"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+msgid "Message Types"
+msgstr "Meddelandetyper"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_message_level_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__message_level_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__message_level_response
+msgid "Message level response"
+msgstr "Meddelandenivåsvar"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__messagetype
+msgid "Message type"
+msgstr "Meddelandetyp"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_message_type.py:0
+msgid ""
+"Message type '%(event)s' needs at least one track: EDIFACT code or Peppol "
+"URN."
+msgstr ""
+"Meddelandetypen '%(event)s' behöver minst ett spår: EDIFACT-kod eller "
+"Peppol-URN."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport_format__message_type
+msgid "Message type the declaration covers (e.g. 'invoice')."
+msgstr "Meddelandetypen deklarationen täcker (t.ex. 'invoice')."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_message__message_type
+msgid "Message type the format declaration uses (D7), e.g. 'invoice'."
+msgstr "Meddelandetypen formatdeklarationen använder (D7), t.ex. 'invoice'."
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__message_ids
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__message_ids
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_envelope_form
 msgid "Messages"
 msgstr "Meddelanden"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__mimetype
+#: model:ir.model.fields,field_description:edi_base.field_edi_message__mimetype
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__mimetype
+msgid "Mime Type"
+msgstr "MIME-typ"
 
 #. module: edi_base
 #: model:ir.model.fields,help:edi_base.field_edi_message__res_model
@@ -315,13 +1308,40 @@ msgid "Model name of the object to open in the view window"
 msgstr "Modellnamn för det objekt som ska öppnas i visningsfönstret"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__name
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__name
 #: model:ir.model.fields,field_description:edi_base.field_edi_message_format__name
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__name
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__name
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__name
 msgid "Name"
 msgstr "Namn"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__negativerule
+msgid "Negative Rule"
+msgstr "Negativ regel"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+msgid "New Version"
+msgstr "Ny version"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__none
+msgid "No events"
+msgstr "Inga händelser"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type_email.py:0
+msgid "No invoice PDF to attach for message '%s'."
+msgstr "Ingen faktura-PDF att bifoga för meddelandet '%s'."
 
 #. module: edi_base
 #: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__type__none
@@ -330,9 +1350,147 @@ msgid "None"
 msgstr "Ingen"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__none
+msgid "Not sent"
+msgstr "Inte skickat"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__note
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__note
+msgid "Note"
+msgstr "Notering"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_exchange_agreement_form
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_message_type_form
+msgid "Notes..."
+msgstr "Anteckningar..."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__occurred_at
+msgid "Occurred At"
+msgstr "Inträffade"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__odoo_reference
 msgid "Odoo Reference"
 msgstr "Odooreferens"
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_exchange_agreement_partner_direction_version_uniq
+msgid "One agreement per partner, direction and version."
+msgstr "Ett avtal per partner, riktning och version."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_exchange_agreement_line_agreement_event_uniq
+msgid "One line per business event in an agreement."
+msgstr "En rad per affärshändelse i ett avtal."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_message_type_business_event_uniq
+msgid "One message type per business event."
+msgstr "En meddelandetyp per affärshändelse."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route_line__grammar_id
+msgid ""
+"Optional grammar (D3/D3b): the payload is validated against it before the "
+"translation unpacks/packs."
+msgstr ""
+"Valfri grammatik (D3/D3b): lasten valideras mot den innan translationen "
+"packar upp/packar."
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order
+msgid "Order"
+msgstr "Order"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_acknowledgement
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_acknowledgement
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_acknowledgement
+msgid "Order acknowledgement"
+msgstr "Orderbekräftelse"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_agreement
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_agreement
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_agreement
+msgid "Order agreement"
+msgstr "Orderavtal"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_cancellation
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_cancellation
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_cancellation
+msgid "Order cancellation"
+msgstr "Orderavbokning"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_change
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_change
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_change
+msgid "Order change"
+msgstr "Orderändring"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_confirmation
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_confirmation
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_confirmation
+msgid "Order confirmation"
+msgstr "Orderbekräftelse"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_order_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__order_response
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__order_response
+msgid "Order response"
+msgstr "Ordersvar"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__direction__out
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__direction__out
+msgid "Out"
+msgstr "Ut"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_route__direction__out
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_route_line__direction__out
+msgid "Outgoing"
+msgstr "Utgående"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_envelope__queue_state
+msgid ""
+"Owned by the queue worker. `delivery_state` is a projection of the event "
+"log."
+msgstr ""
+"Ägs av köarbetaren. `delivery_state` är en projektion av händelseloggen."
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__packed
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__packed
+msgid "Packed"
+msgstr "Packat"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__payment_received
+msgid "Paid"
+msgstr "Betalt"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__partner_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_route__partner_id
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__partner_id
+msgid "Partner"
+msgstr "Partner"
+
+#. module: edi_base
+#: model:ir.model,name:edi_base.model_res_partner_delivery_capability
+msgid "Partner Delivery Capability"
+msgstr "Partners leveransmöjlighet"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__payload
@@ -346,14 +1504,81 @@ msgid "Payload Filename"
 msgstr "Filnamn för nyttolast"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__payload_hash
+msgid "Payload Hash"
+msgstr "Lastens checksumma"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__payload_filename
 msgid "Payload filename"
 msgstr "Filnamn för nyttolast"
 
 #. module: edi_base
-#: model:ir.model.fields.selection,name:edi_base.selection__edi_session_line__odoo_reference__purchase_order
-msgid "Purchase"
-msgstr "Köp"
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__payment_received
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__payment_received
+msgid "Payment received"
+msgstr "Betalning mottagen"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_message_type__peppol_urn
+msgid "Peppol URN"
+msgstr "Peppol-URN"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__source__poll
+msgid "Poll"
+msgstr "Pollning"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__position
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__position
+msgid "Position"
+msgstr "Position"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__provider_accepted
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__provider_accepted
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__provider_accepted
+msgid "Provider accepted"
+msgstr "Leverantör mottog"
+
+#. module: edi_base
+#: model:edi.message.type,name:edi_base.edi_message_type_punch_out
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement_line__business_event__punch_out
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__punch_out
+msgid "Punch out"
+msgstr "Punch out"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__condition_domain
+msgid ""
+"Python domain against the source document's fields, e.g. `[('amount_total', "
+"'>', 10000)]`. Empty = always applies."
+msgstr ""
+"Python-domän mot källdokumentets fält, t.ex. `[('amount_total', '>', "
+"10000)]`. Tom = gäller alltid."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__queue_state
+msgid "Queue State"
+msgstr "Köstatus"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__queued
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__queued
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__queued
+msgid "Queued"
+msgstr "Köad"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__raw
+msgid "Raw Data"
+msgstr "Rådata"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__source__receipt
+msgid "Receipt"
+msgstr "Kvitto"
 
 #. module: edi_base
 #: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__state__received
@@ -367,18 +1592,65 @@ msgid "Receiver"
 msgstr "Mottagare"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__recipient_acknowledged
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__recipient_acknowledged
+msgid "Recipient acknowledged"
+msgstr "Mottagaren kvitterade"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__recipient_rejected
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__recipient_rejected
+msgid "Recipient rejected"
+msgstr "Mottagaren avvisade"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__res_id
 msgid "Record ID"
 msgstr "Post ID"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__reference
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__reference
 msgid "Reference"
 msgstr "Referens"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__recipient_rejected
+msgid "Rejected"
+msgstr "Avvisat"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_message_type__business_event__reminder
+msgid "Reminder"
+msgstr "Påminnelse"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__required
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__required
+msgid "Required"
+msgstr "Obligatorisk"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__requires_public_actor
+msgid "Requires Public Actor"
+msgstr "Kräver offentlig aktör"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__retry
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_envelope_form
+msgid "Retry"
+msgstr "Nytt försök"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__retry_after
+msgid "Retry After"
+msgstr "Försök igen efter"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__route_id
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__route_id
 #: model:ir.model.fields,field_description:edi_base.field_edi_session__route_id
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__route
 #: model:ir.ui.menu,name:edi_base.edi_route
 msgid "Route"
 msgstr "Route"
@@ -400,15 +1672,68 @@ msgid "Route Type"
 msgstr "Routetyp"
 
 #. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__ruletype
+msgid "Rule Type"
+msgstr "Regeltyp"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-edifact-aperak
+msgid "Send EDIFACT APERAK when receiving"
+msgstr "Skicka EDIFACT APERAK vid mottagande"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-edifact-contrl
+msgid "Send EDIFACT CONTRL when receiving"
+msgstr "Skicka EDIFACT CONTRL vid mottagande"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-invoice-response
+msgid "Send Invoice Response on receiving an invoice"
+msgstr "Skicka Invoice Response vid mottagande av en faktura"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-peppol-mlr
+msgid "Send Peppol Message Level Response when receiving"
+msgstr "Skicka Peppol Message Level Response vid mottagande"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-order-response
+msgid "Send Peppol Order Response on receiving an order"
+msgstr "Skicka Peppol Order Response vid mottagande av en order"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__confirm_send
+msgid "Send acknowledgement"
+msgstr "Skicka kvittens"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__confirmtype__send-email-mdn
+msgid "Send email MDN when receiving"
+msgstr "Skicka e-post-MDN vid mottagande"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__sender
 #: model:ir.model.fields,field_description:edi_base.field_edi_message__sender
 msgid "Sender"
 msgstr "Sändare"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__queue_state__sending
+msgid "Sending"
+msgstr "Skickar"
+
+#. module: edi_base
 #: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__state__sent
 msgid "Sent"
 msgstr "Skickat"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_channel__sequence
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__sequence
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__sequence
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__sequence
+msgid "Sequence"
+msgstr "Sekvens"
 
 #. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__session_id
@@ -432,9 +1757,203 @@ msgid "Sessions"
 msgstr "Sessioner"
 
 #. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__implicit_acceptance
+msgid "Silence = acceptance within `timeout_minutes`."
+msgstr "Tystnad = godkännande inom `timeout_minutes`."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope_event__source
+msgid "Source"
+msgstr "Källa"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__res_model
+msgid "Source Model"
+msgstr "Källmodell"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_envelope__res_id
+msgid "Source Record ID"
+msgstr "Källpost-ID"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__state
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__state
 msgid "State"
 msgstr "Läge"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__account_move__delivery_state__submitted
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__submitted
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__submitted
+msgid "Submitted"
+msgstr "Inskickat"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_exchange_agreement__state__superseded
+msgid "Superseded"
+msgstr "Ersatt"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_transport__transport_type__test
+msgid "Test (logs, does not send)"
+msgstr "Test (loggar, skickar inte)"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_column__type__text
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template_column__type__text
+msgid "Text"
+msgstr "Text"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_message_type__peppol_urn
+msgid "The Peppol CustomizationID, e.g. urn:fdc:peppol.eu:poacc:trns:order:3"
+msgstr "Peppol CustomizationID, t.ex. urn:fdc:peppol.eu:poacc:trns:order:3"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_xml.py:0
+msgid "The XML document was rejected (unsafe or malformed): %s"
+msgstr "XML-dokumentet avvisades (osäkert eller felformat): %s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_channel.py:0
+msgid ""
+"The channel '%(channel)s' is only open to a public actor (legally required)."
+" Mark the company as a public actor or choose another channel."
+msgstr ""
+"Kanalen '%(channel)s' är bara öppen för en offentlig aktör (lagkrav). "
+"Markera bolaget som offentlig aktör eller välj en annan kanal."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_channel_code_uniq
+msgid "The channel code must be unique."
+msgstr "Kanalkoden måste vara unik."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "The column '%s' is required on this row."
+msgstr "Kolonnen '%s' krävs på denna rad."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_exchange_agreement.py:0
+msgid "The condition '%(domain)s' cannot be evaluated: %(error)s"
+msgstr "Villkoret '%(domain)s' kan inte utvärderas: %(error)s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_exchange_agreement.py:0
+msgid ""
+"The condition '%(domain)s' on '%(line)s' could not be evaluated: %(error)s"
+msgstr "Villkoret '%(domain)s' på '%(line)s' kunde inte utvärderas: %(error)s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_exchange_agreement.py:0
+msgid ""
+"The condition on '%(line)s' needs a source document to evaluate against."
+msgstr "Villkoret på '%(line)s' kräver ett källdokument att utvärderas mot."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport__channel_id
+msgid ""
+"The destination channel this transport delivers to (D6). Channel and "
+"transport are two fields — they may differ."
+msgstr ""
+"Destinationskanalen transporten levererar till (D6). Kanal och transport är "
+"två fält — de kan skilja sig."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid ""
+"The file format version %(file)s is newer than the supported version "
+"%(supported)s."
+msgstr ""
+"Filens formatversion %(file)s är nyare än den stödda versionen "
+"%(supported)s."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "The file is empty."
+msgstr "Filen är tom."
+
+#. module: edi_base
+#: model:ir.model.constraint,message:edi_base.constraint_edi_envelope_idempotency_key_uniq
+msgid "The idempotency key must be unique when set."
+msgstr "Idempotensnyckeln måste vara unik när den sätts."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route_line__translation_id
+msgid "The message format that packs/unpacks (D3)."
+msgstr "Meddelandeformatet som packar/packar upp (D3)."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route__partner_id
+msgid ""
+"The partner this route belongs to (optional). A partner can have several "
+"routes — one per direction (D1). `res.partner.route_id` is kept as a "
+"convenience pointer."
+msgstr ""
+"Partnern routen hör till (valfri). En partner kan ha flera routes — en per "
+"riktning (D1). `res.partner.route_id` behålls som en bekvämlighetspekare."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "The required column '%s' is missing."
+msgstr "Den obligatoriska kolumnen '%s' saknas."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_route.py:0
+msgid "The route line domain %(domain)r is not allowed: %(error)s"
+msgstr "Route-radens domän %(domain)r är inte tillåten: %(error)s"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_route.py:0
+msgid "The route line domain must evaluate to a list, got %(type)s."
+msgstr "Route-radens domän måste utvärderas till en lista, fick %(type)s."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_message__message_type_id
+msgid ""
+"The shared business event (D7). Optional: without it the type is resolved "
+"from `message_format_id.name`."
+msgstr ""
+"Den gemensamma affärshändelsen (D7). Valfri: utan den slås typen upp från "
+"`message_format_id.name`."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport.py:0
+msgid ""
+"The transport '%(transport)s' declares no format for the message type "
+"'%(message_type)s'. Declare it before packing."
+msgstr ""
+"Transporten '%(transport)s' deklarerar inget format för meddelandetypen "
+"'%(message_type)s'. Deklarera det innan packning."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_envelope.py:0
+msgid "The transport returned an empty payload for envelope %s."
+msgstr "Transporten returnerade en tom last för kuvert %s."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement_line__timeout_minutes
+msgid "Timeout (minutes)"
+msgstr "Tidsgräns (minuter)"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_confirm_rule__topartner_id
+msgid "To Partner"
+msgstr "Till partner"
 
 #. module: edi_base
 #: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__state__to_be_sent
@@ -442,22 +1961,65 @@ msgid "To be sent"
 msgstr "Att skickas"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_confirm_rule__ruletype__topartner
+msgid "To partner"
+msgstr "Till partner"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_route_line__translation_id
+msgid "Translation"
+msgstr "Translation"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__transport_id
 #: model:ir.model.fields,field_description:edi_base.field_edi_route_line__transport_id
 #: model:ir.model.fields,field_description:edi_base.field_edi_session_line__transport_id
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport_format__transport_id
 msgid "Transport"
 msgstr "Transport"
 
 #. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type.py:0
+msgid "Transport '%(transport)s' (type '%(type)s') does not implement pack()."
+msgstr ""
+"Transporten '%(transport)s' (typ '%(type)s') implementerar inte pack()."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type.py:0
+msgid "Transport '%(transport)s' (type '%(type)s') does not implement send()."
+msgstr ""
+"Transporten '%(transport)s' (typ '%(type)s') implementerar inte send()."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_transport__transport_type
+msgid "Transport Type"
+msgstr "Transporttyp"
+
+#. module: edi_base
 #: model:ir.model.fields,field_description:edi_base.field_edi_envelope__type
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__type
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template_column__type
 #: model:ir.model.fields,field_description:edi_base.field_edi_transport__type
 msgid "Type"
 msgstr "Typ"
 
 #. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__delivery_state__unknown
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__kind__unknown
+msgid "Unknown"
+msgstr "Okänd"
+
+#. module: edi_base
 #: model_terms:ir.ui.view,arch_db:edi_base.view_file_envelope_upload_wizard
 msgid "Unpack"
 msgstr "Packa upp"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__included
+msgid "Untick to omit the step for this partner (deviation)."
+msgstr "Avmarkera för att utelämna steget för denna partner (avvikelse)."
 
 #. module: edi_base
 #: model:ir.ui.menu,name:edi_base.ed_upload_wizard
@@ -479,3 +2041,105 @@ msgstr "Ladda upp fil"
 #: model:ir.model,name:edi_base.model_file_upload_envelope_wizard
 msgid "Upload a edi envelope File Wizard"
 msgstr "Ladda upp ett edi-kuvert Filguide"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_confirm_rule__negativerule
+msgid ""
+"Use to exclude. Positive rules are checked first, then negative rules. E.g. "
+"include a channel, exclude partner X."
+msgstr ""
+"Används för att utesluta. Positiva regler prövas först, därefter negativa "
+"regler. T.ex. inkludera en kanal, uteslut partner X."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__valid_from
+msgid "Valid From"
+msgstr "Giltig från"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__valid_to
+msgid "Valid To"
+msgstr "Giltig till"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_res_partner_delivery_capability__verified
+msgid "Verified"
+msgstr "Verifierad"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_exchange_agreement__version
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__version
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_template__version
+msgid "Version"
+msgstr "Version"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__confirm_ask
+msgid "We ask the partner for an acknowledgement of this message."
+msgstr "Vi ber partnern kvittera detta meddelande."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__confirm_send
+msgid "We send an acknowledgement when this message arrives."
+msgstr "Vi skickar en kvittens när detta meddelande kommer in."
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope_event__source__webhook
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_transport__transport_type
+msgid "Which edi.transport.type implementation runs this transport."
+msgstr "Vilken edi.transport.type-implementation som kör denna transport."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route__direction
+msgid ""
+"Which way the documents go. `route_type` is a label; the direction is the "
+"machine-readable fact (D1 of edi-route-grammar)."
+msgstr ""
+"Vilken väg dokumenten går. `route_type` är en etikett; riktningen är det "
+"maskinläsbara faktumet (D1 i edi-route-grammar)."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_exchange_agreement_line__deviation_note
+msgid "Why this deviates from the standard."
+msgstr "Varför detta avviker från standarden."
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_envelope__type__xls
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar__format__xls
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template__format__xls
+msgid "XLS"
+msgstr "XLS"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar__format__xml
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_grammar_template__format__xml
+msgid "XML"
+msgstr "XML"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "openpyxl is required to read xls."
+msgstr "openpyxl krävs för att läsa xls."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type_test.py:0
+msgid "test transport: 400 invalid input"
+msgstr "testtransport: 400 ogiltig inmatning"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_transport_type_test.py:0
+msgid "test transport: 503 service unavailable"
+msgstr "testtransport: 503 tjänsten ej tillgänglig"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "xlsxwriter is required to generate xls."
+msgstr "xlsxwriter krävs för att generera xls."

@@ -8,3 +8,4 @@ from . import test_edi_bots_lessons
 from . import test_edi_message_type
 from . import test_edi_confirm_rule
 from . import test_edi_exchange_agreement
+from . import test_edi_route_grammar

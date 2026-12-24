@@ -1,5 +1,6 @@
 
-from odoo import fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class EdiRoute(models.Model):
@@ -14,8 +15,32 @@ class EdiRoute(models.Model):
         string="Direction", required=True, default='out', index=True,
         help="Which way the documents go. `route_type` is a label; the "
              "direction is the machine-readable fact (D1 of edi-route-grammar).")
+    partner_id = fields.Many2one(
+        'res.partner', string="Partner", index=True,
+        help="The partner this route belongs to (optional). A partner can "
+             "have several routes — one per direction (D1). "
+             "`res.partner.route_id` is kept as a convenience pointer.")
     route_line_ids = fields.One2many("edi.route.line", "route_id", string="Route Lines")
     session_ids = fields.One2many("edi.session", "route_id", string="Sessions")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        routes = super().create(vals_list)
+        for route in routes:
+            partner = route.partner_id
+            if partner and not partner.route_id:
+                partner.sudo().route_id = route
+        return routes
+
+    def _lines_for_direction(self):
+        """The route lines that apply to this route's direction.
+
+        A line with no direction applies to both; a line with a direction
+        applies only when it matches the route (D1 — no route_type string).
+        """
+        self.ensure_one()
+        return self.route_line_ids.filtered(
+            lambda line: not line.direction or line.direction == self.direction)
 
     def create_edi_session(self):
         self.ensure_one()
@@ -24,8 +49,8 @@ class EdiRoute(models.Model):
             'route_type':self.route_type,
             'route_id':self.id,
         })
-        
-        for edi_line in self.route_line_ids:
+
+        for edi_line in self._lines_for_direction():
             self.env['edi.session.line'].create({
                 'message_format_id':edi_line.message_format_id.id,
                 'transport_id':edi_line.transport_id.id,
@@ -35,6 +60,20 @@ class EdiRoute(models.Model):
 
         return edi_session
 
-
-
-    
+    @api.model
+    def _safe_domain(self, line):
+        """Evaluate a route line's domain with safe_eval — never eval() (D6)."""
+        from odoo.tools.safe_eval import safe_eval
+        if not line.domain:
+            return []
+        try:
+            value = safe_eval(line.domain, {'partner': False})
+        except Exception as exc:
+            raise UserError(_(
+                "The route line domain %(domain)r is not allowed: %(error)s",
+                domain=line.domain, error=exc)) from exc
+        if not isinstance(value, (list, tuple)):
+            raise UserError(_(
+                "The route line domain must evaluate to a list, got %(type)s.",
+                type=type(value).__name__))
+        return value

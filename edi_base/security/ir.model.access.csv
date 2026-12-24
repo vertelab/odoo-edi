@@ -16,3 +16,7 @@ edi_base.access_edi_message_type,access_edi_message_type,edi_base.model_edi_mess
 edi_base.access_edi_confirm_rule,access_edi_confirm_rule,edi_base.model_edi_confirm_rule,base.group_user,1,1,1,1
 edi_base.access_edi_exchange_agreement,access_edi_exchange_agreement,edi_base.model_edi_exchange_agreement,base.group_user,1,1,1,1
 edi_base.access_edi_exchange_agreement_line,access_edi_exchange_agreement_line,edi_base.model_edi_exchange_agreement_line,base.group_user,1,1,1,1
+edi_base.access_edi_grammar,access_edi_grammar,edi_base.model_edi_grammar,base.group_user,1,1,1,1
+edi_base.access_edi_grammar_column,access_edi_grammar_column,edi_base.model_edi_grammar_column,base.group_user,1,1,1,1
+edi_base.access_edi_grammar_template,access_edi_grammar_template,edi_base.model_edi_grammar_template,base.group_user,1,1,1,1
+edi_base.access_edi_grammar_template_column,access_edi_grammar_template_column,edi_base.model_edi_grammar_template_column,base.group_user,1,1,1,1

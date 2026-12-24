@@ -5,8 +5,9 @@
         <field name="model">edi.route</field>
         <field name="arch" type="xml">
             <list string="EDI Route">
-                <field name="route_type"/>
+                <field name="route_type" string="Label"/>
                 <field name="direction"/>
+                <field name="partner_id"/>
             </list>
         </field>
     </record>
@@ -18,8 +19,11 @@
             <form string="EDI Route">
                 <sheet>
                     <group>
-                        <field name="route_type"/>
+                        <field name="route_type" string="Label"/>
                         <field name="direction"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
                         <field name="route_line_ids"/>
                         <field name="session_ids"/>
                     </group>

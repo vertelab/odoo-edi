@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 
 
 class EdiMessage(models.Model):
@@ -50,10 +51,56 @@ class EdiMessage(models.Model):
 
     reference = fields.Reference(string='Reference', selection='_selection_target_model', compute=_compute_rec_reference)
 
+    # ── Grammar validation (D4 of edi-route-grammar) ───────────────────
+
+    def _get_route_grammar(self):
+        """The grammar on the route line for this message, if any (D3).
+
+        Looks up the route line(s) of the message's partner (its `route_id`
+        or routes bound to it) that carry the same translation/message
+        format. No grammar → empty recordset (behaviour unchanged).
+        """
+        self.ensure_one()
+        partner = self.receiver or self.sender
+        if not partner:
+            return self.env['edi.grammar']
+        routes = partner.route_id | self.env['edi.route'].search(
+            [('partner_id', '=', partner.id)])
+        if not routes:
+            return self.env['edi.grammar']
+        lines = self.env['edi.route.line'].search([
+            ('route_id', 'in', routes.ids),
+            ('grammar_id', '!=', False),
+        ])
+        lines = lines.filtered(
+            lambda l: (l.translation_id and l.translation_id == self.message_format_id)
+            or l.message_format_id == self.message_format_id)
+        return lines[:1].grammar_id
+
+    def _check_grammar(self):
+        """Validate the payload against the route grammar before parsing."""
+        self.ensure_one()
+        grammar = self._get_route_grammar()
+        if not grammar:
+            return True
+        errors = grammar.validate(self.payload)
+        if not errors:
+            return True
+        first = errors[0]
+        text = _("Grammar %(grammar)s: row %(row)s, column %(column)s: %(error)s",
+                 grammar=grammar.name, row=first.get('row'),
+                 column=first.get('column', ''), error=first.get('error'))
+        if self.envelope_id:
+            self.envelope_id.write({'state': 'error'})
+            self.envelope_id._add_event(
+                'confirmed_failed', 'call', raw={'grammar_errors': errors},
+                error_text=text)
+        raise UserError(text)
+
     def pack(self):
-        pass
+        self._check_grammar()
 
     def unpack(self):
-        pass
+        self._check_grammar()
 
     
