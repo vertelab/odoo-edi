@@ -165,7 +165,6 @@ class TestXlsOrder(TransactionCase):
     def test_08_duplicate_reference_reuses_order(self):
         rows = [{'sku': 'P-100', 'qty': 1, 'unit': 'styck'}]
         first = self._message(rows).unpack()
-        envelope = self.env['edi.envelope'].create({'name': 'x', 'type': 'xls'})
         second = self._message(rows)._xls_order_analyse(
             self.vendor, self.company)
         existing = self.env['purchase.order']._xls_order_find_duplicate(
