@@ -202,8 +202,7 @@ class TestEdiRouteGrammar(TransactionCase):
         selections = self.env['edi.envelope']._fields['type']._description_selection(self.env)
         values = [v for v, _label in selections]
         self.assertIn('xls', values)
-        # peppol/gs1 are added by their own modules (selection_add) and
-        # asserted in those modules' tests — edi_base loads first.
+        # peppol (edi_peppol) and gs1 (edi_gs1) join via selection_add
 
     def _xlsx(self, rows, header=None):
         import xlsxwriter
