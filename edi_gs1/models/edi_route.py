@@ -35,7 +35,7 @@ class EdiRoute(models.Model):
             for line in partner.route_id.route_line_ids:
                 # Build domain for this route line
                 domain = [('partner_id', '=', partner.id), ('move_type', '=', 'in_invoice')]
-                domain += eval(line.domain)
+                domain += self._safe_domain(line)
 
                 # Find records matching the domain
                 rec_ids = self.env[line.res_model].search(domain)

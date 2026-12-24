@@ -28,7 +28,7 @@ class PurchaseOrder(models.Model):
     def compute_show_send_peppol_button(self):
         for purchase_order in self:
             purchase_order.show_send_peppol_button = False
-            if purchase_order.partner_id and purchase_order.partner_id.route_id.route_type == "BIS Ordering 3.3 Outgoing":
+            if purchase_order.partner_id and purchase_order.partner_id.route_id.direction == 'out':
                 route_line_id = self.env['edi.route.line'].search([('route_id','=',purchase_order.partner_id.route_id.id),('message_format_id.name','=','urn:fdc:peppol.eu:poacc:trns:order:3')])
                 domain = safe_eval(route_line_id.domain)
                 domain.append(('id','=',purchase_order.id))
@@ -38,7 +38,7 @@ class PurchaseOrder(models.Model):
 
     def send_peppol_outgoing_message(self):
         for purchase_order in self:
-            if purchase_order.partner_id and purchase_order.partner_id.route_id.route_type == "BIS Ordering 3.3 Outgoing":
+            if purchase_order.partner_id and purchase_order.partner_id.route_id.direction == 'out':
                 route_line_id = self.env['edi.route.line'].search([('route_id','=',purchase_order.partner_id.route_id.id),('message_format_id.name','=','urn:fdc:peppol.eu:poacc:trns:order:3')])
                 ##Create an edi.session
                 session_id = purchase_order.partner_id.route_id.create_edi_session()

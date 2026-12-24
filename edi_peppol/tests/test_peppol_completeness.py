@@ -18,7 +18,9 @@ class TestPeppolCompleteness(TransactionCase):
         cls.env = cls.env(context=dict(cls.env.context,
                                        tracking_disable=True))
         cls.company = cls.env.company
-        cls.company.write({
+        # peppol_eas/peppol_endpoint live on res.partner (account_edi_ubl_cii);
+        # res.company inherits them via _inherits, so write on the partner.
+        cls.company.partner_id.write({
             'peppol_eas': '0192',
             'peppol_endpoint': '5566778899',
         })

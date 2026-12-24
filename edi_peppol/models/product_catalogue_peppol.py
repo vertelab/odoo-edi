@@ -1,3 +1,4 @@
+import json
 from odoo import models, fields
 
 class ProductCataloguePeppol(models.Model):
@@ -54,7 +55,7 @@ class ProductCataloguePeppol(models.Model):
     def action_accept_catalogue(self):
         for line in self.line_ids:
             if not line.product_id and line.json_data:
-                json_data = eval(line.json_data)
+                json_data = json.loads(line.json_data)
                 catalogue_item_data = self.edi_message_id._get_catalogue_item(item=json_data.get('Item'))
                 line.product_id = self.env['product.product'].create(catalogue_item_data).id
         self.state = 'accepted'
