@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_b2c_provider_form_addoro" model="ir.ui.view">
+        <field name="name">b2c.provider.form.addoro</field>
+        <field name="model">b2c.provider</field>
+        <field name="inherit_id" ref="edi_b2c.view_b2c_provider_form"/>
+        <field name="arch" type="xml">
+            <field name="has_reroute" position="after">
+                <field name="addoro_pillar_file"/>
+                <field name="addoro_base_url"/>
+                <field name="addoro_batch_type"/>
+                <field name="addoro_webhook_token"/>
+            </field>
+        </field>
+    </record>
+</odoo>

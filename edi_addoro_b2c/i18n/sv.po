@@ -1,0 +1,137 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_addoro_b2c
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 13:06+0000\n"
+"PO-Revision-Date: 2026-12-24 13:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_addoro_b2c
+#: model:b2c.provider,name:edi_addoro_b2c.b2c_provider_addoro
+msgid "Addoro"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model,name:edi_addoro_b2c.model_addoro_client
+msgid "Addoro API Client"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid ""
+"Addoro credentials are incomplete in the pillar file '%(path)s': `username` "
+"and `password` are required."
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid ""
+"Addoro credentials are missing: no pillar file is configured on the "
+"provider. Set the Salt pillar key `addoro_b2c` and render it to the "
+"provider's pillar file."
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid ""
+"Addoro credentials could not be read from the pillar file '%(path)s': "
+"%(error)s"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid "Addoro initBatchUpload failed (HTTP %(status)s): %(detail)s"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid "Addoro login failed (HTTP %(status)s): %(detail)s"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model,name:edi_addoro_b2c.model_addoro_lookup_mixin
+msgid "Addoro lookup answer -> channel"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/addoro_client.py:0
+msgid "Addoro request failed: %(error)s"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#. odoo-python
+#: code:addons/edi_addoro_b2c/models/b2c_provider_addoro.py:0
+msgid "Addoro uploadBatch failed (HTTP %(status)s): %(message)s code=%(code)s"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model,name:edi_addoro_b2c.model_b2c_send
+msgid "B2C Consumer Dispatch"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model,name:edi_addoro_b2c.model_b2c_provider
+msgid "B2C Invoicing Provider"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_provider__addoro_base_url
+msgid "Base URL"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_send__batch_id
+msgid "Batch ID"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_provider__addoro_batch_type
+msgid "Batch Type"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_send__document_id
+msgid "Document ID"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,help:edi_addoro_b2c.field_b2c_provider__addoro_pillar_file
+msgid ""
+"Path to the Salt-rendered pillar file with the Addoro credentials (username,"
+" password, webhook_secret)."
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_provider__addoro_pillar_file
+msgid "Pillar File"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,help:edi_addoro_b2c.field_b2c_provider__addoro_webhook_token
+msgid "The public webhook path token: /edi_addoro_b2c/webhook/<token>."
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,field_description:edi_addoro_b2c.field_b2c_provider__addoro_webhook_token
+msgid "Webhook Token"
+msgstr ""
+
+#. module: edi_addoro_b2c
+#: model:ir.model.fields,help:edi_addoro_b2c.field_b2c_provider__addoro_base_url
+msgid "test.addoro.com for tests; the production URL when agreed."
+msgstr ""

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="b2c_provider_addoro" model="b2c.provider">
+            <field name="name">Addoro</field>
+            <field name="code">addoro_b2c</field>
+            <field name="kind">ctd</field>
+            <field name="has_lookup">True</field>
+            <field name="lookup_countries">SE,NO,FI</field>
+            <field name="has_webhook">True</field>
+            <field name="has_reroute">False</field>
+            <field name="addoro_base_url">https://test.addoro.com</field>
+        </record>
+    </data>
+</odoo>

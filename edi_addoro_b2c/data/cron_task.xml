@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The webhook triggers this; it also runs on cadence as the
+             fallback when a webhook does not arrive (5.4). -->
+        <record id="cron_task_addoro_b2c_status" model="cron.task">
+            <field name="name">EDI: Addoro B2C status</field>
+            <field name="technical_name">addoro_b2c_status</field>
+            <field name="module">edi_addoro_b2c</field>
+            <field name="model_name">b2c.send</field>
+            <field name="method_name">_cron_addoro_status</field>
+            <field name="cadence">hour</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>
