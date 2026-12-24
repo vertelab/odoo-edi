@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The neutral layer has no providers of its own. Provider rows
+             are created by the provider modules (edi_maventa_b2c,
+             edi_addoro_b2c). -->
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Status poll for Maventa B2C dispatches (5.2). Maventa has no
+             B2C status webhook; GET /v1/invoices/{id}/actions is the truth.
+             Called by cron.task (odoo-base/cron_tick) — never a module-local
+             ir.cron. `active` is set explicitly: an inactive row never runs. -->
+        <record id="cron_task_maventa_b2c_status" model="cron.task">
+            <field name="name">EDI: Maventa B2C status</field>
+            <field name="technical_name">maventa_b2c_status</field>
+            <field name="module">edi_maventa_b2c</field>
+            <field name="model_name">b2c.send</field>
+            <field name="method_name">_cron_maventa_status</field>
+            <field name="cadence">hour</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

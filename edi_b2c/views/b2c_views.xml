@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_b2c_provider_list" model="ir.ui.view">
+        <field name="name">b2c.provider.list</field>
+        <field name="model">b2c.provider</field>
+        <field name="arch" type="xml">
+            <list string="B2C Providers">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="kind"/>
+                <field name="company_id"/>
+                <field name="has_lookup"/>
+                <field name="lookup_countries"/>
+                <field name="has_webhook"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_b2c_provider_form" model="ir.ui.view">
+        <field name="name">b2c.provider.form</field>
+        <field name="model">b2c.provider</field>
+        <field name="arch" type="xml">
+            <form string="B2C Provider">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="kind"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="has_lookup"/>
+                            <field name="lookup_countries"/>
+                            <field name="has_webhook"/>
+                            <field name="has_reroute"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_b2c_send_list" model="ir.ui.view">
+        <field name="name">b2c.send.list</field>
+        <field name="model">b2c.send</field>
+        <field name="arch" type="xml">
+            <list string="B2C Dispatches">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="provider_id"/>
+                <field name="channel"/>
+                <field name="gate_channel"/>
+                <field name="gate_source"/>
+                <field name="state"/>
+                <field name="status_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_b2c_send_form" model="ir.ui.view">
+        <field name="name">b2c.send.form</field>
+        <field name="model">b2c.send</field>
+        <field name="arch" type="xml">
+            <form string="B2C Dispatch">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="invoice_id"/>
+                            <field name="partner_id"/>
+                            <field name="provider_id"/>
+                            <field name="channel"/>
+                        </group>
+                        <group>
+                            <field name="gate_channel"/>
+                            <field name="gate_source"/>
+                            <field name="gate_at"/>
+                            <field name="gate_reason"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="provider_ref"/>
+                            <field name="batch_id"/>
+                            <field name="document_id"/>
+                        </group>
+                        <group>
+                            <field name="status_at"/>
+                            <field name="error_code"/>
+                        </group>
+                    </group>
+                    <field name="last_error"/>
+                    <field name="history"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_b2c_provider_view" model="ir.actions.act_window">
+        <field name="name">B2C Provider</field>
+        <field name="res_model">b2c.provider</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_b2c_send_view" model="ir.actions.act_window">
+        <field name="name">B2C Dispatch</field>
+        <field name="res_model">b2c.send</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="b2c_menu_root" name="B2C Invoicing" sequence="60"/>
+    <menuitem id="b2c_send_menu" name="Dispatches"
+              action="action_b2c_send_view" parent="b2c_menu_root"/>
+    <menuitem id="b2c_provider_menu" name="Providers"
+              action="action_b2c_provider_view" parent="b2c_menu_root"/>
+</odoo>

@@ -1,0 +1,551 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_b2c
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:58+0000\n"
+"PO-Revision-Date: 2026-12-24 12:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__active
+msgid "Active"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_provider__kind__aggregator
+msgid "Aggregator"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_send__history
+msgid "Append-only trace: gate, channel, fallback steps and why."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model,name:edi_b2c.model_b2c_send
+msgid "B2C Consumer Dispatch"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.actions.act_window,name:edi_b2c.action_b2c_send_view
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_b2c_send_form
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_move_form_b2c
+msgid "B2C Dispatch"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_account_bank_statement_line__b2c_send_ids
+#: model:ir.model.fields,field_description:edi_b2c.field_account_move__b2c_send_ids
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_b2c_send_list
+msgid "B2C Dispatches"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.ui.menu,name:edi_b2c.b2c_menu_root
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_company_form_b2c
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_partner_form_b2c
+msgid "B2C Invoicing"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model,name:edi_b2c.model_b2c_provider
+msgid "B2C Invoicing Provider"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.actions.act_window,name:edi_b2c.action_b2c_provider_view
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_b2c_provider_form
+msgid "B2C Provider"
+msgstr ""
+
+#. module: edi_b2c
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_b2c_provider_list
+msgid "B2C Providers"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_account_bank_statement_line__b2c_send_count
+#: model:ir.model.fields,field_description:edi_b2c.field_account_move__b2c_send_count
+msgid "B2C Send Count"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_terms_verified
+msgid "B2C Terms Verified"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__batch_id
+msgid "Batch ID"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__blocked
+msgid "Blocked (terms)"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_provider__kind__ctd
+msgid "CTD"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_source__register
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_source__register
+msgid "Central register (CAR)"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__channel
+msgid "Channel"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__code
+msgid "Code"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_provider__lookup_countries
+msgid ""
+"Comma-separated ISO codes the lookup API covers (e.g. 'SE,NO'). A lookup for"
+" a country not listed is not an answer."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_fallback_disabled
+msgid ""
+"Comma-separated channels that must not be used as fallback (e.g. "
+"'email,paper')."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model,name:edi_b2c.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__company_id
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__company_id
+msgid "Company"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_provider_id
+msgid "Consumer Invoicing Provider"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_provider_id
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_provider_id
+msgid "Consumer Invoicing Provider (override)"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model,name:edi_b2c.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__create_uid
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__create_date
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_credit_note_allowed
+msgid "Credit Note Allowed"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_credit_note_allowed
+msgid "Credit notes may be sent via the consumer channel."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_partner__b2c_provider_id
+#: model:ir.model.fields,help:edi_b2c.field_res_users__b2c_provider_id
+msgid "Customer-level override of the company's provider."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__delivered
+msgid "Delivered"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_mailbox_operator
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_mailbox_operator
+msgid "Digital Mailbox Operator"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__channel__mailbox
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_channel__mailbox
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_channel__mailbox
+msgid "Digital mailbox"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_fallback_disabled
+msgid "Disabled Fallback Steps"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.ui.menu,name:edi_b2c.b2c_send_menu
+msgid "Dispatches"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__display_name
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__document_id
+msgid "Document ID"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__channel__email
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_channel__email
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_channel__email
+msgid "Email"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_provider__company_id
+msgid ""
+"Empty = all companies. A provider is usually per company, since the "
+"agreement and the credentials belong to a company."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__error_code
+msgid "Error Code"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__fallback
+msgid "Fallback"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__gate_at
+msgid "Gate Answered At"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__gate_channel
+msgid "Gate Channel"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__gate_reason
+msgid "Gate Reason"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__gate_source
+msgid "Gate Source"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__has_lookup
+msgid "Has capability lookup"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__has_reroute
+msgid "Has reroute"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__has_webhook
+msgid "Has webhook"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__history
+msgid "History"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__id
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__id
+msgid "ID"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__channel__einvoice
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_channel__einvoice
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_channel__einvoice
+msgid "Internet bank (eFaktura)"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__invoice_id
+msgid "Invoice"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model,name:edi_b2c.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikat"
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__kind
+msgid "Kind"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__last_error
+msgid "Last Error"
+msgstr ""
+
+#. module: edi_b2c
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_partner_form_b2c
+msgid "Last Lookup"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__write_uid
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__write_date
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_lookup_at
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_lookup_at
+msgid "Lookup At"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_lookup_channel
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_lookup_channel
+msgid "Lookup Channel"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__lookup_countries
+msgid "Lookup Countries"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_lookup_source
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_lookup_source
+msgid "Lookup Source"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_min_lead_days
+msgid "Minimum Lead Time (days)"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_min_lead_days
+msgid ""
+"Minimum days between the invoice date and the due date for the consumer "
+"channel. 0 = not stated."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__name
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__name
+msgid "Name"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__note
+msgid "Note"
+msgstr ""
+
+#. module: edi_b2c
+#: model_terms:ir.ui.view,arch_db:edi_b2c.view_b2c_provider_form
+msgid "Notes..."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_own_answer_at
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_own_answer_at
+msgid "Own Answer At"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__channel__paper
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_channel__paper
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_channel__paper
+msgid "Paper"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_source__flag
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_source__flag
+msgid "Partner flag"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_company__b2c_account_ocr
+msgid "Payment Account OCR"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_ssn
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_ssn
+msgid "Personal Identity Number"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__provider_ref
+msgid "Provider Reference"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_source__lookup
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_source__lookup
+msgid "Provider lookup"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.ui.menu,name:edi_b2c.b2c_provider_menu
+msgid "Providers"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_receives_mailbox
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_receives_mailbox
+msgid "Receives digital mailbox"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_res_partner__b2c_receives_einvoice
+#: model:ir.model.fields,field_description:edi_b2c.field_res_users__b2c_receives_einvoice
+msgid "Receives eFaktura"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__partner_id
+msgid "Recipient"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__state__sent
+msgid "Sent"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_provider__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__state
+msgid "State"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,field_description:edi_b2c.field_b2c_send__status_at
+msgid "Status At"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_provider__code
+msgid "Technical key (e.g. the transport selection value)."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_provider_id
+msgid "The active consumer-invoicing provider for this company."
+msgstr ""
+
+#. module: edi_b2c
+#. odoo-python
+#: code:addons/edi_b2c/models/b2c_provider.py:0
+msgid ""
+"The provider '%(provider)s' does not implement consumer invoicing (send)."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.constraint,message:edi_b2c.constraint_b2c_provider_code_uniq
+msgid "The provider code must be unique."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_send__provider_id
+msgid "The provider used for this dispatch (logged on the dispatch)."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_b2c_provider__has_lookup
+msgid ""
+"The provider's lookup API covers the recipient's country — a lookup that "
+"only covers another country is not an answer about this recipient."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_terms_verified
+msgid ""
+"The provider's terms (credit note, lead time, org number, account) are "
+"stated in the configuration and verified against the provider's agreement. "
+"Without a verified value the provider is not activated."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_company__b2c_account_ocr
+msgid "The sender's Bankgiro/Plusgiro is OCR-enabled."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_partner__b2c_ssn
+#: model:ir.model.fields,help:edi_b2c.field_res_users__b2c_ssn
+msgid "Twelve digits (YYYYMMDDNNNN), for consumer invoicing."
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields.selection,name:edi_b2c.selection__b2c_send__gate_source__unknown
+#: model:ir.model.fields.selection,name:edi_b2c.selection__res_partner__b2c_lookup_source__unknown
+msgid "Unknown"
+msgstr ""
+
+#. module: edi_b2c
+#: model:ir.model.fields,help:edi_b2c.field_res_partner__b2c_own_answer_at
+#: model:ir.model.fields,help:edi_b2c.field_res_users__b2c_own_answer_at
+msgid "When the partner's own flags were last confirmed."
+msgstr ""

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_b2c" model="ir.ui.view">
+        <field name="name">res.partner.form.b2c</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="B2C Invoicing" name="b2c">
+                    <group>
+                        <group>
+                            <field name="b2c_provider_id"/>
+                            <field name="b2c_ssn"/>
+                        </group>
+                        <group>
+                            <field name="b2c_receives_einvoice"/>
+                            <field name="b2c_receives_mailbox"/>
+                            <field name="b2c_mailbox_operator"/>
+                            <field name="b2c_own_answer_at"/>
+                        </group>
+                    </group>
+                    <group string="Last Lookup">
+                        <field name="b2c_lookup_channel" readonly="1"/>
+                        <field name="b2c_lookup_source" readonly="1"/>
+                        <field name="b2c_lookup_at" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

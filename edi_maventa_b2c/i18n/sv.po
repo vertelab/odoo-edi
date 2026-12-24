@@ -1,0 +1,153 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_maventa_b2c
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:58+0000\n"
+"PO-Revision-Date: 2026-12-24 12:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__maventa_account_type
+msgid "Account Type"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__maventa_agreement_id
+msgid "Agreement Id"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model,name:edi_maventa_b2c.model_b2c_send
+msgid "B2C Consumer Dispatch"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model,name:edi_maventa_b2c.model_b2c_provider
+msgid "B2C Invoicing Provider"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__maventa_agreement_status
+msgid "B2CSE Agreement Status"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields.selection,name:edi_maventa_b2c.selection__b2c_provider__maventa_account_type__bankgiro
+msgid "Bankgiro"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model,name:edi_maventa_b2c.model_edi_transport
+msgid "Edi Transport"
+msgstr "Edi-transport"
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__maventa_fui
+msgid "FUI"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:b2c.provider,name:edi_maventa_b2c.b2c_provider_maventa
+msgid "Maventa"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model,name:edi_maventa_b2c.model_maventa_client
+msgid "Maventa API Client"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__maventa_account_number
+msgid "Maventa Account Number"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields.selection,name:edi_maventa_b2c.selection__edi_transport__type__maventa_b2c
+msgid "Maventa B2CSE"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/b2c_provider_maventa.py:0
+msgid "Maventa B2CSE agreement failed (HTTP %(status)s): %(message)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/maventa_client.py:0
+msgid ""
+"Maventa credentials are incomplete in the pillar file '%(path)s': "
+"`client_id` and `client_secret` are required."
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/maventa_client.py:0
+msgid ""
+"Maventa credentials are missing: no pillar file is configured on the "
+"provider. Set the Salt pillar key `maventa_b2c` and render it to the "
+"provider's pillar file."
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/maventa_client.py:0
+msgid ""
+"Maventa credentials could not be read from the pillar file '%(path)s': "
+"%(error)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/maventa_client.py:0
+msgid "Maventa request failed: %(error)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/b2c_provider_maventa.py:0
+msgid "Maventa reroute to %(channel)s failed (HTTP %(status)s): %(msg)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/b2c_provider_maventa.py:0
+msgid "Maventa send failed (HTTP %(status)s): %(message)s code=%(code)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#. odoo-python
+#: code:addons/edi_maventa_b2c/models/maventa_client.py:0
+msgid "Maventa token request failed (HTTP %(status)s): %(detail)s"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,help:edi_maventa_b2c.field_b2c_provider__pillar_file
+msgid ""
+"Path to the Salt-rendered pillar file with the Maventa credentials "
+"(client_id, client_secret, format, ...). mode 640, owner odoo."
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_b2c_provider__pillar_file
+msgid "Pillar File"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields.selection,name:edi_maventa_b2c.selection__b2c_provider__maventa_account_type__plusgiro
+msgid "Plusgiro"
+msgstr ""
+
+#. module: edi_maventa_b2c
+#: model:ir.model.fields,field_description:edi_maventa_b2c.field_edi_transport__type
+msgid "Type"
+msgstr "Typ"

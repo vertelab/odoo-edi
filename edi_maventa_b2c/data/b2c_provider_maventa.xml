@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="b2c_provider_maventa" model="b2c.provider">
+            <field name="name">Maventa</field>
+            <field name="code">maventa_b2c</field>
+            <field name="kind">aggregator</field>
+            <field name="has_lookup">False</field>
+            <field name="lookup_countries"></field>
+            <field name="has_webhook">False</field>
+            <field name="has_reroute">True</field>
+        </record>
+    </data>
+</odoo>

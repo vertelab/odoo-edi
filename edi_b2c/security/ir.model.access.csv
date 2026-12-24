@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_b2c_provider,access_b2c_provider,edi_b2c.model_b2c_provider,base.group_user,1,1,1,1
+access_b2c_send,access_b2c_send,edi_b2c.model_b2c_send,base.group_user,1,1,1,1
