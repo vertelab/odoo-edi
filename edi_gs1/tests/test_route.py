@@ -39,3 +39,15 @@ class TestGs1Route(TransactionCase):
         line = incoming.route_line_ids.filtered(
             lambda l: l.res_model == 'purchase.order')
         self.assertTrue(line, 'no route line with res_model')
+
+
+class TestGs1GrammarTemplate(TransactionCase):
+    """The edifact:invoic:d96a format template (edi-route-grammar 2b.3)."""
+
+    def test_invoic_grammar_template_available(self):
+        template = self.env.ref(
+            'edi_gs1.edi_grammar_template_edifact_invoic',
+            raise_if_not_found=False)
+        self.assertTrue(template)
+        self.assertEqual(template.format, 'edifact')
+        self.assertIn('qty_6060', template.column_ids.mapped('name'))

@@ -47,6 +47,7 @@
         'views/edi_route_views.xml',
         'views/account_move_views.xml',
         'data/edi_message_format.xml',
+        'data/edi_grammar_template.xml',
         'data/edi_route.xml',
     ],
     'demo': [],

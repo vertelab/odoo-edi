@@ -50,6 +50,7 @@
         'views/stock_picking_views.xml',
         'views/templates.xml',
         'data/message_format.xml',
+        'data/edi_grammar_template.xml',
     ],
     'demo': [],
     'application': False,

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Formatmallen för EDIFACT INVOIC D96A (edi-route-grammar 2b.3).
+             EDIFACT är positionsbaserat — `position` är segmentets ordning i
+             INVOIC, namnet är segmentets tagg + fältkod. -->
+        <record id="edi_grammar_template_edifact_invoic" model="edi.grammar.template">
+            <field name="name">edifact:invoic:d96a</field>
+            <field name="format">edifact</field>
+            <field name="version">1</field>
+            <field name="description">EDIFACT INVOIC D96A — ESAP 20.1 flow</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_bgm" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">bgm_1004</field>
+            <field name="type">text</field>
+            <field name="required" eval="True"/>
+            <field name="position">10</field>
+            <field name="description">BGM+380 — invoice number</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_dtm" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">dtm_2380</field>
+            <field name="type">text</field>
+            <field name="required" eval="True"/>
+            <field name="position">20</field>
+            <field name="description">DTM+137 — invoice date (CCYYMMDD)</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_nad_by" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">nad_by_3039</field>
+            <field name="type">text</field>
+            <field name="position">30</field>
+            <field name="description">NAD+BY — buyer party identifier</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_nad_su" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">nad_su_3039</field>
+            <field name="type">text</field>
+            <field name="position">40</field>
+            <field name="description">NAD+SU — supplier party identifier</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_lin" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">lin_1082</field>
+            <field name="type">integer</field>
+            <field name="position">50</field>
+            <field name="description">LIN+ — line number</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_qty" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">qty_6060</field>
+            <field name="type">decimal</field>
+            <field name="required" eval="True"/>
+            <field name="position">60</field>
+            <field name="description">QTY+47 — invoiced quantity</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_moa" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">moa_5004</field>
+            <field name="type">decimal</field>
+            <field name="position">70</field>
+            <field name="description">MOA+9 — line amount</field>
+        </record>
+        <record id="edi_grammar_template_edifact_invoic_unt" model="edi.grammar.template.column">
+            <field name="template_id" ref="edi_grammar_template_edifact_invoic"/>
+            <field name="name">unt_0074</field>
+            <field name="type">integer</field>
+            <field name="position">80</field>
+            <field name="description">UNT — segment count</field>
+        </record>
+    </data>
+</odoo>

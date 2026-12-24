@@ -334,3 +334,10 @@ class TestPeppolCompleteness(TransactionCase):
         msg.unpack()
         kinds = envelope.event_ids.mapped('kind')
         self.assertIn('recipient_acknowledged', kinds)
+
+    def test_peppol_order_grammar_template_available(self):
+        template = self.env.ref(
+            'edi_peppol.edi_grammar_template_peppol_order',
+            raise_if_not_found=False)
+        self.assertTrue(template, 'Peppol order format template data missing')
+        self.assertEqual(template.format, 'xml')
