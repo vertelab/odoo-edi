@@ -36,7 +36,8 @@ class EdiMessage(models.Model):
         self.ensure_one()
         return self.sender or self.receiver
 
-    def _xls_order_analyse(self, partner, company=None, order_date=None):
+    def _xls_order_analyse(self, partner, company=None, order_date=None,
+                           direction='purchase'):
         """Read the payload and match every row against `partner` (D2/D5/D6).
 
         Returns a dict with `header`, `rows`, `warnings`, `unmatched`.
@@ -56,7 +57,8 @@ class EdiMessage(models.Model):
         unmatched = 0
         for row in data['rows']:
             analysed = self._xls_order_match_row(
-                row, partner, company=company, order_date=order_date)
+                row, partner, company=company, order_date=order_date,
+                direction=direction)
             if not analysed['product_id']:
                 unmatched += 1
             rows.append(analysed)
@@ -67,7 +69,8 @@ class EdiMessage(models.Model):
             'unmatched': unmatched,
         }
 
-    def _xls_order_match_row(self, row, partner, company=None, order_date=None):
+    def _xls_order_match_row(self, row, partner, company=None,
+                             order_date=None, direction='purchase'):
         """Match one row: saved mapping first, then a unique default_code (D2).
 
         A product chosen for an unmatched SKU in the wizard is passed in the
@@ -102,7 +105,8 @@ class EdiMessage(models.Model):
             row, unit, product, mapping)
         qty_units = qty * pack_size
         odoo_price = self._xls_order_odoo_price(
-            product, partner, qty_units, order_date) if product else 0.0
+            product, partner, qty_units, order_date,
+            direction=direction) if product else 0.0
         po_price = (price / pack_size) if (price is not None and pack_size) \
             else None
         return {
@@ -163,12 +167,24 @@ class EdiMessage(models.Model):
             "per pack.", unit=unit)
 
     @api.model
-    def _xls_order_odoo_price(self, product, partner, qty, date=None):
-        """Odoo's effective unit price for `product` from `partner` (D6)."""
+    def _xls_order_odoo_price(self, product, partner, qty, date=None,
+                              direction='purchase'):
+        """Odoo's effective unit price for `product` from `partner` (D6).
+
+        Purchase: the vendor pricelist (`_select_seller`).
+        Sale: the customer's pricelist (`property_product_pricelist`).
+        """
         if not product:
             return 0.0
         company = self.env.company
         date = date or fields.Date.context_today(self)
+        if direction == 'sale':
+            pricelist = (partner.property_product_pricelist
+                         if partner else self.env['product.pricelist'])
+            if not pricelist:
+                return 0.0
+            return pricelist._get_product_price(
+                product, qty, currency=company.currency_id, date=date)
         seller = product._select_seller(
             partner_id=partner.id if partner else False, quantity=qty,
             date=date, uom_id=product.uom_po_id or product.uom_id)
@@ -178,25 +194,41 @@ class EdiMessage(models.Model):
         return seller.currency_id._convert(
             price, company.currency_id, company, date)
 
-    # ── unpack → purchase.order (D1/D7) ───────────────────────────────
+    # ── unpack → purchase.order / sale.order (D1/D2/D7) ──────────────
+
+    def _xls_order_direction(self):
+        """The direction: from the envelope, else the context, else purchase."""
+        self.ensure_one()
+        envelope = self.envelope_id
+        if envelope and 'xls_order_direction' in envelope._fields \
+                and envelope.xls_order_direction:
+            return envelope.xls_order_direction
+        return self.env.context.get('xls_order_direction') or 'purchase'
+
+    @api.model
+    def _xls_order_model(self, direction):
+        return 'sale.order' if direction == 'sale' else 'purchase.order'
 
     def _xls_order_unpack(self):
-        """Create the draft `purchase.order` from this message (D1).
+        """Create the draft order from this message (D1/D2).
 
         Idempotent: the same payload returns the existing order; an existing
         active order with the same customer reference is reused (D7).
+        The direction (purchase / sale) picks which order is created.
         """
         self.ensure_one()
         envelope = self.envelope_id
         partner = self._xls_order_partner()
+        direction = self._xls_order_direction()
+        model = self._xls_order_model(direction)
         company = self.env.company
         if envelope and 'company_id' in envelope._fields:
             company = envelope.company_id or company
 
         # D7 — same payload already imported → the existing order
-        duplicate = self._xls_order_duplicate_by_payload()
+        duplicate = self._xls_order_duplicate_by_payload(model)
         if duplicate and duplicate.res_id:
-            order = self.env[duplicate.res_model or 'purchase.order'].browse(
+            order = self.env[duplicate.res_model or model].browse(
                 duplicate.res_id).exists()
             if order:
                 self._xls_order_link(order)
@@ -204,75 +236,25 @@ class EdiMessage(models.Model):
 
         if not partner:
             raise UserError(_(
-                "The XLS order has no sender: the email address or the vendor "
-                "is needed to create a purchase order."))
+                "The XLS order has no sender: the email address or the "
+                "partner is needed to create the order."))
 
-        analysis = self._xls_order_analyse(partner, company=company)
+        analysis = self._xls_order_analyse(
+            partner, company=company, direction=direction)
         header = analysis['header']
         reference = header.get('customer_reference')
 
-        # D7 — customer + company + reference already in an active order
-        existing = self.env['purchase.order']._xls_order_find_duplicate(
+        # D7 — partner + company + reference already in an active order
+        existing = self.env[model]._xls_order_find_duplicate(
             partner, company, reference)
         if existing:
             self._xls_order_link(existing)
             return existing
 
-        order = self._xls_order_create(analysis, partner, company)
+        creator = (self._xls_order_create_sale if direction == 'sale'
+                   else self._xls_order_create)
+        order = creator(analysis, partner, company)
         self._xls_order_link(order)
-        return order
-
-    def _xls_order_duplicate_by_payload(self):
-        """An envelope that already imported this exact payload, if any."""
-        self.ensure_one()
-        if not self.envelope_id or not self.envelope_id.payload_hash:
-            return self.env['edi.envelope']
-        return self.env['edi.envelope'].search([
-            ('id', '!=', self.envelope_id.id),
-            ('payload_hash', '=', self.envelope_id.payload_hash),
-            ('res_model', '=', 'purchase.order'),
-            ('res_id', '!=', False),
-            ('state', '!=', 'error'),
-        ], order='id desc', limit=1)
-
-    def _xls_order_link(self, order):
-        self.ensure_one()
-        self.write({'res_model': 'purchase.order', 'res_id': order.id})
-        if self.envelope_id:
-            self.envelope_id.write({
-                'res_model': 'purchase.order', 'res_id': order.id})
-
-    @api.model
-    def _xls_order_create(self, analysis, partner, company):
-        """Create the draft purchase order from the analysis (D5/D6)."""
-        header = analysis['header']
-        currency = self.env['res.currency']
-        if header.get('currency'):
-            currency = currency.search(
-                [('name', '=', header['currency'].strip().upper())], limit=1)
-        vals = {
-            'partner_id': partner.id,
-            'company_id': company.id,
-            'partner_ref': header.get('customer_reference'),
-            'origin': _("XLS order import"),
-        }
-        if currency:
-            vals['currency_id'] = currency.id
-        order_date = self._xls_date(header.get('date'))
-        if order_date:
-            vals['date_order'] = order_date
-        requested = self._xls_date(header.get('requested_delivery'))
-        if requested:
-            vals['date_planned'] = requested
-        if header.get('note'):
-            vals['notes'] = header['note']
-        vals['order_line'] = [
-            (0, 0, line_vals) for line_vals in (
-                self._xls_order_line_vals(row, order_date, requested, partner)
-                for row in analysis['rows'] if row['product_id'])
-        ]
-        order = self.env['purchase.order'].with_company(company).create(vals)
-        order._xls_order_apply_prices(analysis['rows'])
         if analysis['unmatched']:
             order.message_post(body=_(
                 "%(count)s row(s) had no matching product and were not added. "
@@ -280,6 +262,100 @@ class EdiMessage(models.Model):
                 "reference.", count=analysis['unmatched']))
         if analysis['warnings']:
             order.message_post(body='<br/>'.join(analysis['warnings']))
+        return order
+
+    def _xls_order_duplicate_by_payload(self, model='purchase.order'):
+        """An envelope that already imported this exact payload, if any."""
+        self.ensure_one()
+        if not self.envelope_id or not self.envelope_id.payload_hash:
+            return self.env['edi.envelope']
+        return self.env['edi.envelope'].search([
+            ('id', '!=', self.envelope_id.id),
+            ('payload_hash', '=', self.envelope_id.payload_hash),
+            ('res_model', '=', model),
+            ('res_id', '!=', False),
+            ('state', '!=', 'error'),
+        ], order='id desc', limit=1)
+
+    def _xls_order_link(self, order):
+        self.ensure_one()
+        values = {'res_model': order._name, 'res_id': order.id}
+        self.write(values)
+        if self.envelope_id:
+            self.envelope_id.write(values)
+
+    @api.model
+    def _xls_order_header_vals(self, header, company, notes_key):
+        """The header values shared by the two directions (D2)."""
+        currency = self.env['res.currency']
+        if header.get('currency'):
+            currency = currency.search(
+                [('name', '=', header['currency'].strip().upper())], limit=1)
+        vals = {}
+        if currency:
+            vals['currency_id'] = currency.id
+        if header.get('note'):
+            vals[notes_key] = header['note']
+        return currency, vals
+
+    @api.model
+    def _xls_order_create(self, analysis, partner, company):
+        """Create the draft purchase order from the analysis (D5/D6)."""
+        header = analysis['header']
+        currency, vals = self._xls_order_header_vals(
+            header, company, 'notes')
+        vals.update({
+            'partner_id': partner.id,
+            'company_id': company.id,
+            'partner_ref': header.get('customer_reference'),
+            'origin': _("XLS order import"),
+        })
+        order_date = self._xls_date(header.get('date'))
+        if order_date:
+            vals['date_order'] = order_date
+        requested = self._xls_date(header.get('requested_delivery'))
+        if requested:
+            vals['date_planned'] = requested
+        vals['order_line'] = [
+            (0, 0, line_vals) for line_vals in (
+                self._xls_order_line_vals(row, order_date, requested, partner)
+                for row in analysis['rows'] if row['product_id'])
+        ]
+        order = self.env['purchase.order'].with_company(company).create(vals)
+        order._xls_order_apply_prices(analysis['rows'])
+        return order
+
+    @api.model
+    def _xls_order_create_sale(self, analysis, partner, company):
+        """Create the draft sale order from the analysis (D2).
+
+        The customer is the buyer: `client_order_ref` carries the customer's
+        reference and the delivery date becomes `commitment_date`. The line
+        delivery date is converted to `customer_lead` (days from the order
+        date) and kept as text in `xls_delivery_date`.
+        """
+        header = analysis['header']
+        currency, vals = self._xls_order_header_vals(header, company, 'note')
+        vals.update({
+            'partner_id': partner.id,
+            'company_id': company.id,
+            'client_order_ref': header.get('customer_reference'),
+            'origin': _("XLS order import"),
+        })
+        order_date = self._xls_date(header.get('date'))
+        if order_date:
+            vals['date_order'] = order_date
+        requested = self._xls_date(header.get('requested_delivery'))
+        if requested:
+            vals['commitment_date'] = requested
+        vals['order_line'] = [
+            (0, 0, line_vals) for line_vals in (
+                self._xls_order_sale_line_vals(row, order_date, requested,
+                                               partner)
+                for row in analysis['rows'] if row['product_id'])
+        ]
+        order = self.env['sale.order'].with_company(company).create(vals)
+        order._xls_order_apply_prices(analysis['rows'])
         return order
 
     @api.model
@@ -295,16 +371,10 @@ class EdiMessage(models.Model):
         return False
 
     @api.model
-    def _xls_order_line_vals(self, row, order_date, requested, partner):
-        product = self.env['product.product'].browse(row['product_id'])
-        date_planned = (self._xls_date(row.get('delivery_date')) or requested
-                        or order_date or fields.Datetime.now())
+    def _xls_order_line_common(self, row, product):
         return {
             'product_id': product.id,
             'name': row.get('description') or product.display_name,
-            'product_qty': row['qty_units'],
-            'product_uom': (product.uom_po_id or product.uom_id).id,
-            'date_planned': date_planned,
             'xls_sku': row['sku'],
             'xls_match_type': row['match'] or 'manual',
             'xls_pack_qty': row['qty'],
@@ -312,4 +382,33 @@ class EdiMessage(models.Model):
             'xls_pack_unit': row.get('unit') or False,
             'xls_pack_warning': row.get('pack_warning') or False,
             'xls_po_price': row['po_price_unit'] or 0.0,
+            'xls_delivery_date': row.get('delivery_date') or False,
         }
+
+    @api.model
+    def _xls_order_line_vals(self, row, order_date, requested, partner):
+        product = self.env['product.product'].browse(row['product_id'])
+        date_planned = (self._xls_date(row.get('delivery_date')) or requested
+                        or order_date or fields.Datetime.now())
+        vals = self._xls_order_line_common(row, product)
+        vals.update({
+            'product_qty': row['qty_units'],
+            'product_uom': (product.uom_po_id or product.uom_id).id,
+            'date_planned': date_planned,
+        })
+        return vals
+
+    @api.model
+    def _xls_order_sale_line_vals(self, row, order_date, requested, partner):
+        product = self.env['product.product'].browse(row['product_id'])
+        delivery = (self._xls_date(row.get('delivery_date')) or requested)
+        lead = 0
+        if delivery and order_date:
+            lead = max((delivery - order_date).days, 0)
+        vals = self._xls_order_line_common(row, product)
+        vals.update({
+            'product_uom_qty': row['qty_units'],
+            'product_uom': product.uom_id.id,
+            'customer_lead': lead,
+        })
+        return vals

@@ -4,12 +4,24 @@ from odoo import _, fields, models
 from odoo.exceptions import UserError
 
 
+XLS_ORDER_DIRECTIONS = [
+    ('purchase', 'Purchase (the customer is the vendor)'),
+    ('sale', 'Sale (the customer is the buyer)'),
+]
+
+
 class EdiEnvelope(models.Model):
     _inherit = 'edi.envelope'
 
     company_id = fields.Many2one(
         'res.company', string="Company", index=True,
         default=lambda self: self.env.company)
+    xls_order_direction = fields.Selection(
+        XLS_ORDER_DIRECTIONS, string="XLS Order Direction",
+        default='purchase', required=True,
+        help="Which order an imported XLS file creates: a purchase order "
+             "(the sender is the vendor) or a sale order (the sender is the "
+             "buyer).")
 
     # ── Unfold (tasks 3.2/3.3) ────────────────────────────────────────
 

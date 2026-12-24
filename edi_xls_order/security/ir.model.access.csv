@@ -4,3 +4,5 @@ access_edi_mail_alias,edi.mail.alias,model_edi_mail_alias,purchase.group_purchas
 access_xls_order_upload_wizard,xls.order.upload.wizard,model_xls_order_upload_wizard,purchase.group_purchase_user,1,1,1,1
 access_xls_order_upload_line,xls.order.upload.line,model_xls_order_upload_line,purchase.group_purchase_user,1,1,1,1
 access_xls_order_template_wizard,xls.order.template.wizard,model_xls_order_template_wizard,purchase.group_purchase_user,1,1,1,1
+access_xls_order_line_mixin,xls.order.line.mixin,model_xls_order_line_mixin,sales_team.group_sale_salesman,1,0,0,0
+access_xls_order_duplicate_mixin,xls.order.duplicate.mixin,model_xls_order_duplicate_mixin,sales_team.group_sale_salesman,1,0,0,0

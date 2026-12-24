@@ -35,4 +35,40 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Säljriktningen (D2): samma fält på säljorderraden och riktning på
+         säljordern. -->
+    <record id="sale_order_form_xls_order" model="ir.ui.view">
+        <field name="name">sale.order.form.xls.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="xls_sku" column_invisible="1"/>
+                <field name="xls_match_type" column_invisible="1"/>
+                <field name="xls_pack_qty" optional="hide"/>
+                <field name="xls_pack_size" optional="hide"/>
+                <field name="xls_pack_unit" optional="hide"/>
+                <field name="xls_pack_warning" column_invisible="1"/>
+                <field name="xls_price_choice" optional="show"/>
+                <field name="xls_po_price" optional="hide"/>
+                <field name="xls_odoo_price" optional="hide"/>
+                <field name="xls_price_diff_pack" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_form_xls_order_button" model="ir.ui.view">
+        <field name="name">sale.order.form.xls.order.button</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_xls_order_upload_wizard)d" type="action"
+                        string="Upload XLS Order" class="btn-secondary"
+                        invisible="state not in ('draft', 'sent')"
+                        groups="sales_team.group_sale_salesman"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

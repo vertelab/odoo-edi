@@ -10,6 +10,7 @@
                     <field name="file_data" filename="file_name"/>
                     <field name="file_name" invisible="1"/>
                     <field name="partner_id"/>
+                    <field name="direction" widget="radio"/>
                     <field name="company_id" groups="base.group_multi_company"/>
                 </group>
                 <group invisible="state != 'preview'">

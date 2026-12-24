@@ -809,3 +809,133 @@ msgstr "XLS-order"
 #: code:addons/edi_xls_order/models/edi_message.py:0
 msgid "XLS order import"
 msgstr "XLS-orderimport"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_upload_wizard__direction
+msgid "Direction"
+msgstr "Riktning"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_edi_route
+msgid "Edi Route"
+msgstr "EDI-route"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_mail_alias__direction
+msgid "Order Direction"
+msgstr "Orderriktning"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_envelope__xls_order_direction__purchase
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_mail_alias__direction__purchase
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_wizard__direction__purchase
+msgid "Purchase (the customer is the vendor)"
+msgstr "Inköp (kunden är leverantören)"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_xls_order_upload_wizard__direction
+msgid ""
+"Purchase: the customer is the vendor (a purchase order). Sale: the customer "
+"is the buyer (a sale order)."
+msgstr ""
+"Inköp: kunden är leverantören (en inköpsorder). Försäljning: kunden är "
+"köparen (en säljorder)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_route__route_type
+msgid "Route Type"
+msgstr "Routetyp"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_envelope__xls_order_direction__sale
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_mail_alias__direction__sale
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__xls_order_upload_wizard__direction__sale
+msgid "Sale (the customer is the buyer)"
+msgstr "Försäljning (kunden är köparen)"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/wizard/xls_order_upload_wizard.py:0
+msgid "Sale Order"
+msgstr "Säljorder"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_sale_order
+msgid "Sales Order"
+msgstr "Säljorder"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Säljorderrad"
+
+#. module: edi_xls_order
+#. odoo-python
+#: code:addons/edi_xls_order/models/edi_message.py:0
+msgid ""
+"The XLS order has no sender: the email address or the partner is needed to "
+"create the order."
+msgstr ""
+"XLS-ordern saknar avsändare: e-postadressen eller partnern behövs för att "
+"skapa ordern."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_purchase_order_line__xls_delivery_date
+#: model:ir.model.fields,help:edi_xls_order.field_sale_order_line__xls_delivery_date
+#: model:ir.model.fields,help:edi_xls_order.field_xls_order_line_mixin__xls_delivery_date
+msgid "The delivery date text from the order row."
+msgstr "Leveransdatumets text från orderraden."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_route__route_type
+msgid ""
+"Which flow this route carries. Modules add their own values with "
+"selection_add (e.g. gs1_in, gs1_out, xls_order_in)."
+msgstr ""
+"Vilket flöde routen bär. Moduler lägger till egna värden med selection_add "
+"(t.ex. gs1_in, gs1_out, xls_order_in)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_envelope__xls_order_direction
+msgid ""
+"Which order an imported XLS file creates: a purchase order (the sender is "
+"the vendor) or a sale order (the sender is the buyer)."
+msgstr ""
+"Vilken order en importerad XLS-fil skapar: en inköpsorder (avsändaren är "
+"leverantören) eller en säljorder (avsändaren är köparen)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_edi_mail_alias__direction
+msgid ""
+"Which order an incoming XLS file creates: a purchase order (the sender is "
+"the vendor) or a sale order (the sender is the buyer)."
+msgstr ""
+"Vilken order en inkommande XLS-fil skapar: en inköpsorder (avsändaren är "
+"leverantören) eller en säljorder (avsändaren är köparen)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_purchase_order_line__xls_delivery_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_sale_order_line__xls_delivery_date
+#: model:ir.model.fields,field_description:edi_xls_order.field_xls_order_line_mixin__xls_delivery_date
+msgid "XLS Delivery Date"
+msgstr "XLS leveransdatum"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_edi_envelope__xls_order_direction
+msgid "XLS Order Direction"
+msgstr "XLS-orderriktning"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_xls_order_duplicate_mixin
+msgid "XLS Order Duplicate Mixin"
+msgstr "XLS-order dubblettmixin"
+
+#. module: edi_xls_order
+#: model:ir.model.fields.selection,name:edi_xls_order.selection__edi_route__route_type__xls_order_in
+msgid "XLS Order Incoming"
+msgstr "XLS-order inkommande"
+
+#. module: edi_xls_order
+#: model:ir.model,name:edi_xls_order.model_xls_order_line_mixin
+msgid "XLS Order Line Mixin"
+msgstr "XLS-orderradmixin"

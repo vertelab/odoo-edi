@@ -32,6 +32,12 @@ Features
   (``res.company.xls_order_allowed_emails``; empty = known partners only). An
   email without an attachment or from a disallowed sender is bounced; an
   unsupported attachment becomes an envelope in ``error``.
+* **Direction (purchase / sale)** — the mailbox (``edi.mail.alias.direction``)
+  and the wizard (``direction``) decide which order is created: ``purchase``
+  (default; the sender is the vendor → ``purchase.order``) or ``sale`` (the
+  sender is the buyer → ``sale.order`` with ``client_order_ref`` and
+  ``commitment_date``, price from the customer's pricelist). The direction is
+  stored on the envelope (``xls_order_direction``).
 * **Upload wizard** — Purchase → XLS Orders → Upload Order File: preview
   (matched/unmatched rows, pack conversion, price differences), then
   *Create Draft* calls the same ``unpack()``.
@@ -44,7 +50,7 @@ Features
 Depends
 =======
 
-``edi_base``, ``purchase``.
+``edi_base``, ``purchase``, ``sale``.
 
 Usage
 =====
@@ -58,7 +64,8 @@ Usage
 Known limits
 ============
 
-* Only ``purchase.order`` is created (direction in: the customer is the
-  vendor). A ``sale.order`` direction is an open question.
+* The direction is per mailbox and per wizard run (``purchase`` default).
+  One mailbox serves one direction; a company that receives both kinds of
+  orders needs two mailboxes.
 * The wizard's saved choice is not remembered as a mapping — a manual
   product choice must be saved on the partner to stick.

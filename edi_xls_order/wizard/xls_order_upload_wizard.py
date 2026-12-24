@@ -6,6 +6,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from ..models import xls_order_parser as parser
+from ..models.edi_envelope import XLS_ORDER_DIRECTIONS
 
 
 class XlsOrderUploadWizard(models.TransientModel):
@@ -26,6 +27,11 @@ class XlsOrderUploadWizard(models.TransientModel):
     company_id = fields.Many2one(
         'res.company', string="Company", required=True,
         default=lambda self: self.env.company)
+    direction = fields.Selection(
+        XLS_ORDER_DIRECTIONS, string="Direction", required=True,
+        default='purchase',
+        help="Purchase: the customer is the vendor (a purchase order). "
+             "Sale: the customer is the buyer (a sale order).")
     state = fields.Selection(
         [('draft', 'Upload'), ('preview', 'Preview')],
         string="Step", default='draft', required=True)
@@ -65,7 +71,8 @@ class XlsOrderUploadWizard(models.TransientModel):
         message = self._xls_order_message()
         try:
             analysis = message._xls_order_analyse(
-                self.partner_id, company=self.company_id)
+                self.partner_id, company=self.company_id,
+                direction=self.direction)
         except UserError as exc:
             raise UserError(str(exc)) from exc
         lines = [(5, 0, 0)]
@@ -135,6 +142,7 @@ class XlsOrderUploadWizard(models.TransientModel):
             'payload': self.file_data,
             'payload_filename': self.file_name or 'order.xlsx',
             'message_type': 'purchase_order',
+            'xls_order_direction': self.direction,
         })
         message = envelope._xls_order_message()
         order = message.with_context(
@@ -147,8 +155,9 @@ class XlsOrderUploadWizard(models.TransientModel):
                  'order_id': order.id if order else None})
         return {
             'type': 'ir.actions.act_window',
-            'name': _('Purchase Order'),
-            'res_model': 'purchase.order',
+            'name': _('Sale Order') if self.direction == 'sale'
+            else _('Purchase Order'),
+            'res_model': order._name if order else 'purchase.order',
             'res_id': order.id if order else False,
             'view_mode': 'form',
             'target': 'current',

@@ -361,3 +361,194 @@ class TestXlsOrder(TransactionCase):
             'route_type': 'xls_order_in', 'direction': 'in'})
         self.assertEqual(route.route_type, 'xls_order_in')
         self.assertEqual(route.display_name, 'XLS Order Incoming')
+
+    # ── edi-xls-order-sale-direction ────────────────────────────────────
+
+    def _sale_partner(self):
+        self.env['res.partner.xls.order.sku'].create({
+            'partner_id': self.vendor.id, 'sku': 'P-100',
+            'product_id': self.product_piece.id})
+        pricelist = self.env['product.pricelist'].create({
+            'name': 'XLS test pricelist',
+            'currency_id': self.company.currency_id.id})
+        self.env['product.pricelist.item'].create({
+            'pricelist_id': pricelist.id,
+            'product_tmpl_id': self.product_piece.product_tmpl_id.id,
+            'fixed_price': 12.0})
+        self.env['product.pricelist.item'].create({
+            'pricelist_id': pricelist.id,
+            'product_tmpl_id': self.product_pack.product_tmpl_id.id,
+            'fixed_price': 2.4})
+        self.vendor.specific_property_product_pricelist = pricelist.id
+        return pricelist
+
+    def _sale_answer(self, rows, ref='PO-SALE-1'):
+        payload = _xlsx_from_dicts({
+            'format_version': 1,
+            'customer_reference': ref,
+            'currency': self.company.currency_id.name,
+        }, rows)
+        return self.env['edi.message'].create({
+            'name': 'sale order.xlsx',
+            'message_format_id': self.env['edi.message.format'].search(
+                [('name', '=', 'xls:order')], limit=1).id,
+            'payload': payload, 'payload_filename': 'sale.xlsx',
+            'sender': self.vendor.id,
+            'message_type': 'purchase_order',
+        })
+
+    def test_21_sale_direction_creates_draft_sale_order(self):
+        self._sale_partner()
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 2, 'price': 12.0, 'unit': 'styck'},
+            {'sku': 'P-200', 'qty': 1, 'price': 30.0, 'unit': 'kartong',
+             'units_per_pack': 12}])
+        order = message.with_context(
+            xls_order_direction='sale').unpack()
+        self.assertEqual(order._name, 'sale.order')
+        self.assertEqual(order.state, 'draft')
+        self.assertEqual(order.partner_id, self.vendor)
+        self.assertEqual(order.client_order_ref, 'PO-SALE-1')
+        self.assertEqual(len(order.order_line), 2)
+        self.assertEqual(message.res_model, 'sale.order')
+        self.assertEqual(message.res_id, order.id)
+        line_pack = order.order_line.filtered(
+            lambda l: l.product_id == self.product_pack)
+        self.assertEqual(line_pack.product_uom_qty, 12.0)
+        self.assertEqual(line_pack.xls_pack_size, 12.0)
+        self.assertEqual(line_pack.xls_pack_unit, 'kartong')
+        self.assertEqual(line_pack.xls_sku, 'P-200')
+
+    def test_22_default_direction_is_purchase(self):
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 1, 'unit': 'styck'}], ref='PO-PUR-1')
+        order = message.unpack()
+        self.assertEqual(order._name, 'purchase.order')
+
+    def test_23_sale_envelope_direction_wins(self):
+        self._sale_partner()
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 1, 'unit': 'styck'}], ref='PO-SALE-2')
+        envelope = self.env['edi.envelope'].create({
+            'name': 'sale', 'type': 'xls', 'state': 'received',
+            'sender': self.vendor.id, 'company_id': self.company.id,
+            'xls_order_direction': 'sale',
+            'payload': message.payload, 'payload_filename': 'sale.xlsx'})
+        order = envelope._xls_order_unfold()
+        self.assertEqual(order._name, 'sale.order')
+        self.assertEqual(envelope.res_model, 'sale.order')
+        self.assertEqual(envelope.res_id, order.id)
+
+    def test_24_sale_duplicate_by_reference_and_payload(self):
+        self._sale_partner()
+        rows = [{'sku': 'P-100', 'qty': 1, 'price': 12.0, 'unit': 'styck'}]
+        first = self._sale_answer(rows, ref='PO-SALE-3').with_context(
+            xls_order_direction='sale').unpack()
+        again = self._sale_answer(rows, ref='PO-SALE-3').with_context(
+            xls_order_direction='sale').unpack()
+        self.assertEqual(again, first)
+        self.assertEqual(len(self.env['sale.order'].search(
+            [('partner_id', '=', self.vendor.id),
+             ('client_order_ref', '=', 'PO-SALE-3')])), 1)
+
+    def test_25_sale_price_choice_uses_pricelist_and_po_clears_discount(self):
+        self._sale_partner()
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 1, 'price': 12.0, 'unit': 'styck'}],
+            ref='PO-SALE-4')
+        order = message.with_context(
+            xls_order_direction='sale').unpack()
+        line = order.order_line[0]
+        self.assertAlmostEqual(line.xls_odoo_price, 12.0, places=2)
+        self.assertAlmostEqual(line.xls_po_price, 12.0, places=2)
+        self.assertAlmostEqual(line.xls_price_diff_pack, 0.0, places=2)
+        self.assertEqual(line.xls_price_choice, 'po')
+        self.assertAlmostEqual(line.price_unit, 12.0, places=2)
+
+    def test_26_sale_price_po_overrides_pricelist_and_clears_discount(self):
+        self._sale_partner()
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 1, 'price': 9.5, 'unit': 'styck'}],
+            ref='PO-SALE-5')
+        order = message.with_context(
+            xls_order_direction='sale').unpack()
+        line = order.order_line[0]
+        self.assertEqual(line.xls_price_choice, 'po')
+        self.assertAlmostEqual(line.price_unit, 9.5, places=2)
+        self.assertEqual(line.discount, 0.0)
+        self.assertAlmostEqual(line.xls_price_diff_pack, -2.5, places=2)
+
+    def test_27_sale_delivery_date_becomes_customer_lead(self):
+        self._sale_partner()
+        payload = _xlsx_from_dicts({
+            'format_version': 1,
+            'customer_reference': 'PO-SALE-6',
+            'date': '2026-01-10',
+            'requested_delivery': '2026-01-20',
+            'currency': self.company.currency_id.name,
+        }, [{'sku': 'P-100', 'qty': 1, 'unit': 'styck',
+             'delivery_date': '2026-01-15'}])
+        message = self.env['edi.message'].create({
+            'name': 'sale lead.xlsx',
+            'message_format_id': self.env['edi.message.format'].search(
+                [('name', '=', 'xls:order')], limit=1).id,
+            'payload': payload, 'payload_filename': 'sale.xlsx',
+            'sender': self.vendor.id,
+            'message_type': 'purchase_order',
+        })
+        order = message.with_context(
+            xls_order_direction='sale').unpack()
+        self.assertEqual(order.commitment_date,
+                         fields.Datetime.to_datetime('2026-01-20'))
+        line = order.order_line[0]
+        self.assertEqual(line.customer_lead, 5.0)
+        self.assertEqual(line.xls_delivery_date, '2026-01-15')
+
+    def test_28_sale_unmatched_row_is_noted(self):
+        self._sale_partner()
+        message = self._sale_answer([
+            {'sku': 'NOPE', 'qty': 1, 'unit': 'styck'}], ref='PO-SALE-7')
+        order = message.with_context(
+            xls_order_direction='sale').unpack()
+        self.assertEqual(len(order.order_line), 0)
+        self.assertTrue(order.message_ids)
+
+    def test_29_mailbox_direction_sets_envelope_direction(self):
+        self._sale_partner()
+        mailbox = self.env['edi.mail.alias'].create({
+            'name': 'xlsorders-sale', 'company_id': self.company.id,
+            'direction': 'sale'})
+        message = self._sale_answer([
+            {'sku': 'P-100', 'qty': 1, 'unit': 'styck'}], ref='PO-SALE-8')
+        raw = base64.b64decode(message.payload)
+        mailbox.message_new({
+            'subject': 'PO-SALE-8', 'email_from': self.vendor.email,
+            'attachments': [('sale.xlsx', raw, None)],
+        }, {'company_id': self.company.id, 'mailbox_id': mailbox.id})
+        envelope = mailbox.last_envelope_id
+        self.assertEqual(envelope.xls_order_direction, 'sale')
+        self.assertEqual(envelope.res_model, 'sale.order')
+        self.assertEqual(self.env[envelope.res_model].browse(
+            envelope.res_id).state, 'draft')
+
+    def test_30_wizard_direction_sale_creates_sale_order(self):
+        self._sale_partner()
+        payload = _xlsx_from_dicts({
+            'format_version': 1,
+            'customer_reference': 'PO-SALE-9',
+            'currency': self.company.currency_id.name,
+        }, [{'sku': 'P-100', 'qty': 1, 'price': 12.0, 'unit': 'styck'}])
+        wizard = self.env['xls.order.upload.wizard'].create({
+            'file_data': payload, 'file_name': 'sale.xlsx',
+            'partner_id': self.vendor.id,
+            'company_id': self.company.id,
+            'direction': 'sale'})
+        wizard.action_preview()
+        self.assertEqual(wizard.state, 'preview')
+        self.assertAlmostEqual(wizard.line_ids[0].odoo_price_unit, 12.0,
+                               places=2)
+        wizard.action_create_draft()
+        order = self.env['sale.order'].search(
+            [('client_order_ref', '=', 'PO-SALE-9')])
+        self.assertEqual(len(order), 1)
+        self.assertEqual(order.state, 'draft')

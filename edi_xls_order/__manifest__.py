@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'EDI: XLS Order Import',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.2.0',
     'summary': 'Incoming customer purchase orders as XLS through the EDI flow',
     'category': 'Inventory/Purchase',
     'description': """
@@ -12,7 +12,7 @@ customer SKU mapping, pack conversion, price comparison and duplicate control.
     'author': 'Vertel Sverige AB',
     'website': 'https://vertel.se/apps/odoo-',
     'license': 'AGPL-3',
-    'depends': ['edi_base', 'purchase'],
+    'depends': ['edi_base', 'purchase', 'sale'],
     'data': [
         'security/ir.model.access.csv',
         'data/xls_order_data.xml',

@@ -8,6 +8,7 @@
             <list string="XLS Order Mailboxes">
                 <field name="name"/>
                 <field name="alias_email"/>
+                <field name="direction"/>
                 <field name="company_id"/>
                 <field name="active"/>
             </list>
@@ -23,6 +24,7 @@
                     <group>
                         <group>
                             <field name="name"/>
+                            <field name="direction"/>
                             <field name="company_id"/>
                         </group>
                         <group>

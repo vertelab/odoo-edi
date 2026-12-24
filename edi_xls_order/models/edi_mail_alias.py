@@ -8,6 +8,8 @@ from odoo import _, api, fields, models
 from odoo.tools import email_normalize
 from odoo.addons.mail.tools.alias_error import AliasError
 
+from .edi_envelope import XLS_ORDER_DIRECTIONS
+
 _logger = logging.getLogger(__name__)
 
 XLS_SUFFIXES = ('.xlsx', '.xlsm', '.xls', '.csv')
@@ -48,6 +50,12 @@ class EdiMailAlias(models.Model):
         'res.company', string="Company", required=True, index=True,
         default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
+    direction = fields.Selection(
+        XLS_ORDER_DIRECTIONS, string="Order Direction", required=True,
+        default='purchase',
+        help="Which order an incoming XLS file creates: a purchase order "
+             "(the sender is the vendor) or a sale order (the sender is the "
+             "buyer).")
     last_envelope_id = fields.Many2one(
         'edi.envelope', string="Last Envelope", readonly=True, copy=False)
 
@@ -147,6 +155,7 @@ class EdiMailAlias(models.Model):
             'payload_filename': filename,
             'payload_hash': hashlib.sha256(content or b'').hexdigest(),
             'message_type': 'purchase_order',
+            'xls_order_direction': self.direction or 'purchase',
         })
         envelope._add_event(
             'confirmed_delivered', 'call',
