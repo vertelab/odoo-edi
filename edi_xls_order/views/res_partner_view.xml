@@ -36,7 +36,8 @@
                             <field name="xls_order_allowed_emails"/>
                         </group>
                         <group>
-                            <field name="xls_order_alias_id"/>
+                            <field name="xls_order_purchase_email"/>
+                            <field name="xls_order_sale_email"/>
                         </group>
                     </group>
                 </page>

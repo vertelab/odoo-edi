@@ -939,3 +939,34 @@ msgstr "XLS-order inkommande"
 #: model:ir.model,name:edi_xls_order.model_xls_order_line_mixin
 msgid "XLS Order Line Mixin"
 msgstr "XLS-orderradmixin"
+
+#. module: edi_xls_order
+#: model:ir.model.constraint,message:edi_xls_order.constraint_edi_mail_alias_company_direction_uniq
+msgid "One XLS order mailbox per company and direction."
+msgstr "En XLS-ordermailbox per bolag och riktning."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_company__xls_order_purchase_email
+msgid ""
+"The mailbox that receives customer XLS purchase orders (the sender is the "
+"vendor)."
+msgstr ""
+"Brevlådan som tar emot kunders XLS-inköpsorder (avsändaren är leverantören)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,help:edi_xls_order.field_res_company__xls_order_sale_email
+msgid ""
+"The mailbox where customers send their purchase orders (the sender is the "
+"buyer)."
+msgstr ""
+"Brevlådan dit kunder skickar sina inköpsorder (avsändaren är köparen)."
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_company__xls_order_purchase_email
+msgid "XLS Order Incoming Address"
+msgstr "XLS-order inkommande adress"
+
+#. module: edi_xls_order
+#: model:ir.model.fields,field_description:edi_xls_order.field_res_company__xls_order_sale_email
+msgid "XLS Order Outgoing Address (customers)"
+msgstr "XLS-order utgående adress (kunder)"

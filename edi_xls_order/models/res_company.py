@@ -11,9 +11,23 @@ class ResCompany(models.Model):
         string="XLS Order Allowed Senders",
         help="Comma-separated sender addresses allowed to email orders to "
              "this company. Empty = every known partner is accepted.")
-    xls_order_alias_id = fields.Many2one(
-        'edi.mail.alias', string="XLS Order Mailbox",
-        help="The mailbox that receives customer XLS purchase orders.")
+    xls_order_purchase_email = fields.Char(
+        string="XLS Order Incoming Address", compute='_compute_xls_order_emails',
+        help="The mailbox that receives customer XLS purchase orders "
+             "(the sender is the vendor).")
+    xls_order_sale_email = fields.Char(
+        string="XLS Order Outgoing Address (customers)", compute='_compute_xls_order_emails',
+        help="The mailbox where customers send their purchase orders "
+             "(the sender is the buyer).")
+
+    @api.depends('alias_domain_id')
+    def _compute_xls_order_emails(self):
+        mailbox_model = self.env['edi.mail.alias']
+        for company in self:
+            purchase = mailbox_model._xls_order_mailbox(company, 'purchase')
+            sale = mailbox_model._xls_order_mailbox(company, 'sale')
+            company.xls_order_purchase_email = purchase.alias_email or False
+            company.xls_order_sale_email = sale.alias_email or False
 
     def _xls_order_sender_allowed(self, email_from):
         """Allowlist per company (task 4.3).

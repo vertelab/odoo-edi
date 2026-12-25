@@ -26,7 +26,11 @@ BOUNCE_CONTENT = (
 class EdiMailAlias(models.Model):
     """A mailbox that turns incoming email into `edi.envelope` rows (D2).
 
-    One mailbox per company (`res.company.xls_order_alias_id`). The model is
+    One mailbox per company **and direction** (decided 2026-12-25): the
+    address is `alias_name@<the company's alias domain>` — the company owns
+    its domain (`res.company.alias_domain_id`), so the address a customer
+    gets is `orders@<our company>.se`, not a per-customer address. The
+    company and direction are unique. The model is
     a `mail.thread` with an optional `mail.alias` (the mixin) — the alias
     points at *this* mailbox, so Odoo's mail gateway calls `message_new()`
     here for every email that arrives, and `_alias_get_error()` decides
@@ -59,6 +63,11 @@ class EdiMailAlias(models.Model):
     last_envelope_id = fields.Many2one(
         'edi.envelope', string="Last Envelope", readonly=True, copy=False)
 
+    _sql_constraints = [
+        ('company_direction_uniq', 'UNIQUE(company_id, direction)',
+         'One XLS order mailbox per company and direction.'),
+    ]
+
     # ── Alias wiring ──────────────────────────────────────────────────
 
     def _alias_get_creation_values(self):
@@ -72,13 +81,36 @@ class EdiMailAlias(models.Model):
         if mailbox.id:
             defaults['mailbox_id'] = mailbox.id
         values['alias_defaults'] = str(defaults)
+        # the address lives on the company's own alias domain (decision
+        # 2026-12-25: one alias per company/domain, not per customer)
+        values['alias_domain_id'] = (
+            company.alias_domain_id.id
+            or self.env.context.get('default_alias_domain_id')
+            or values.get('alias_domain_id'))
         return values
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             vals.setdefault('company_id', self.env.company.id)
+            # the mail.alias mixin creates the alias only when `alias_name`
+            # is given — our mailbox names it `name`
+            if not vals.get('alias_name'):
+                vals['alias_name'] = vals.get('name')
         return super().create(vals_list)
+
+    def write(self, vals):
+        # keep the alias address in step with the mailbox name
+        if vals.get('name') and not vals.get('alias_name'):
+            vals['alias_name'] = vals['name']
+        return super().write(vals)
+
+    @api.model
+    def _xls_order_mailbox(self, company, direction='purchase'):
+        """The mailbox of a company and direction, if one exists."""
+        return self.search([
+            ('company_id', '=', company.id),
+            ('direction', '=', direction)], limit=1)
 
     # ── Incoming email (D2, tasks 4.1–4.3) ────────────────────────────
 

@@ -552,3 +552,51 @@ class TestXlsOrder(TransactionCase):
             [('client_order_ref', '=', 'PO-SALE-9')])
         self.assertEqual(len(order), 1)
         self.assertEqual(order.state, 'draft')
+
+    # ── alias: one mailbox per company and direction (2026-12-25) ──────
+
+    def test_31_one_mailbox_per_company_and_direction(self):
+        mailbox = self.env['edi.mail.alias'].create({
+            'name': 'orders-uniq', 'company_id': self.company.id,
+            'direction': 'purchase'})
+        self.assertTrue(mailbox)
+        with self.assertRaises(Exception), self.cr.savepoint():
+            self.env['edi.mail.alias'].create({
+                'name': 'orders-uniq-2', 'company_id': self.company.id,
+                'direction': 'purchase'})
+        # the other direction is a separate mailbox
+        sale = self.env['edi.mail.alias'].create({
+            'name': 'orders-sale-uniq', 'company_id': self.company.id,
+            'direction': 'sale'})
+        self.assertTrue(sale)
+
+    def test_32_company_shows_the_mailbox_addresses(self):
+        # A mail.alias.domain is created with SQL: the first one in a database
+        # is assigned to *all* companies by Odoo's mail module, which trips an
+        # unrelated singleton bug in hr_attendance on this database.
+        self.env.cr.execute("""
+            INSERT INTO mail_alias_domain (name, bounce_alias, catchall_alias,
+                                           sequence, create_uid, write_uid,
+                                           create_date, write_date)
+            VALUES ('xlsorders.example.com', 'bounce', 'catchall', 10, 1, 1,
+                    now(), now())
+            RETURNING id
+        """)
+        domain_id = self.env.cr.fetchone()[0]
+        self.company.write({'alias_domain_id': domain_id})
+        self.env['edi.mail.alias'].create({
+            'name': 'orders', 'company_id': self.company.id,
+            'direction': 'purchase'})
+        self.env['edi.mail.alias'].create({
+            'name': 'customerorders', 'company_id': self.company.id,
+            'direction': 'sale'})
+        self.company.invalidate_recordset()
+        self.assertTrue(self.company.xls_order_purchase_email)
+        self.assertTrue(self.company.xls_order_sale_email)
+        self.assertTrue(self.company.xls_order_purchase_email.startswith(
+            'orders@'))
+        self.assertTrue(self.company.xls_order_sale_email.startswith(
+            'customerorders@'))
+        mailbox = self.env['edi.mail.alias']._xls_order_mailbox(
+            self.company, 'sale')
+        self.assertEqual(mailbox.alias_domain_id.id, domain_id)

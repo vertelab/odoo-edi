@@ -27,9 +27,14 @@ Features
   is stored; ``po`` replaces ``price_unit`` and clears the discount.
 * **Duplicate control** — same ``payload_hash`` on another envelope, and
   ``(partner, company, partner_ref)`` against active purchase orders.
-* **Incoming email** — ``edi.mail.alias`` (one per company,
-  ``res.company.xls_order_alias_id``), sender allowlist
-  (``res.company.xls_order_allowed_emails``; empty = known partners only). An
+* **Incoming email** — ``edi.mail.alias``: **one mailbox per company and
+  direction** (unique ``(company_id, direction)``). The address is
+  ``alias_name@<the company's alias domain>`` — the company owns its domain
+  (``res.company.alias_domain_id``), so a customer gets
+  ``orders@<our company>.se``, not a per-customer address. The two addresses
+  are shown on the company's *XLS Order* tab
+  (``xls_order_purchase_email`` / ``xls_order_sale_email``). Sender allowlist
+  ``res.company.xls_order_allowed_emails`` (empty = known partners only). An
   email without an attachment or from a disallowed sender is bounced; an
   unsupported attachment becomes an envelope in ``error``.
 * **Direction (purchase / sale)** — the mailbox (``edi.mail.alias.direction``)
@@ -66,6 +71,9 @@ Known limits
 
 * The direction is per mailbox and per wizard run (``purchase`` default).
   One mailbox serves one direction; a company that receives both kinds of
-  orders needs two mailboxes.
+  orders needs two mailboxes — the address is per company, not per customer
+  (decided 2026-12-25).
+* A company needs an ``alias_domain_id`` (Odoo's alias domain) for the
+  mailbox to get an address at all; without it ``alias_email`` is empty.
 * The wizard's saved choice is not remembered as a mapping — a manual
   product choice must be saved on the partner to stick.
