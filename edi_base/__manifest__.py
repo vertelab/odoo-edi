@@ -23,7 +23,7 @@
 #
 {
     'name': 'EDI: Base',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.3.0',
     'summary': """
         Short (1 phrase/line) summary of the module's purpose, used as
         subtitle on modules listing or apps.odoo.com""",
@@ -43,6 +43,7 @@
      #},
     'data': [
         'security/ir.model.access.csv',
+        'security/edi_grammar_rules.xml',
         'data/edi_channel.xml',
         'views/edi_envelope_view.xml',
         'views/account_move_view.xml',

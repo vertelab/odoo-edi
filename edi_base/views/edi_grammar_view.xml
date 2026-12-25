@@ -8,6 +8,9 @@
                 <field name="name"/>
                 <field name="format"/>
                 <field name="version"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="template_id"/>
+                <field name="needs_sync"/>
                 <field name="description"/>
             </list>
         </field>
@@ -21,17 +24,26 @@
                 <header>
                     <button name="action_generate_template" type="object"
                             string="Generate Template" class="btn-primary"/>
+                    <button name="action_sync_from_template" type="object"
+                            string="Sync from Template"
+                            invisible="not (template_id and needs_sync)"/>
                 </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="name"/>
                             <field name="format"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
                         </group>
                         <group>
                             <field name="version"/>
+                            <field name="template_id"/>
                             <field name="description"/>
                         </group>
+                    </group>
+                    <group invisible="not needs_sync">
+                        <field name="template_diff" readonly="1"/>
                     </group>
                     <notebook>
                         <page string="Columns" name="columns">
@@ -42,6 +54,8 @@
                                     <field name="type"/>
                                     <field name="required"/>
                                     <field name="description"/>
+                                    <field name="template_column_id"
+                                           optional="hide"/>
                                 </list>
                             </field>
                         </page>

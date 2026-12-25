@@ -2143,3 +2143,95 @@ msgstr "testtransport: 503 tjänsten ej tillgänglig"
 #: code:addons/edi_base/models/edi_grammar.py:0
 msgid "xlsxwriter is required to generate xls."
 msgstr "xlsxwriter krävs för att generera xls."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "+ add column %(name)s (%(type)s, position %(position)s)"
+msgstr "+ lägg till kolumn %(name)s (%(type)s, position %(position)s)"
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "- remove column %(name)s (gone from the template)"
+msgstr "- ta bort kolumn %(name)s (borta ur mallen)"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_grammar__company_id
+msgid ""
+"Company that owns the grammar (D5). Format templates are global; a grammar "
+"belongs to one company."
+msgstr ""
+"Bolaget som äger grammatiken (D5). Formatmallarna är globala; en grammatik "
+"tillhör ett bolag."
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__template_id
+msgid "Format Template"
+msgstr "Formatmall"
+
+#. module: edi_base
+#: model:ir.model.fields.selection,name:edi_base.selection__edi_route__route_type__generic
+msgid "Generic route"
+msgstr "Allmän route"
+
+#. module: edi_base
+#: model_terms:ir.ui.view,arch_db:edi_base.view_edi_grammar_form
+msgid "Sync from Template"
+msgstr "Synka från mall"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__needs_sync
+msgid "Template Changed"
+msgstr "Mallen har ändrats"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar_column__template_column_id
+msgid "Template Column"
+msgstr "Mallkolumn"
+
+#. module: edi_base
+#: model:ir.model.fields,field_description:edi_base.field_edi_grammar__template_diff
+msgid "Template Difference"
+msgstr "Skillnad mot mallen"
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_grammar__needs_sync
+msgid ""
+"The format template has columns the grammar does not have (yet), or the "
+"grammar's linked columns differ from it."
+msgstr ""
+"Formatmallen har kolumner som grammatiken inte har (än), eller så skiljer "
+"sig grammatikens länkade kolumner från den."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_grammar__template_id
+msgid ""
+"The format template this grammar was created from (D1). Empty = a standalone"
+" grammar."
+msgstr ""
+"Formatmallen som grammatiken skapades ur (D1). Tom = fristående grammatik."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_grammar_column__template_column_id
+msgid ""
+"The template column this row was copied from. Linked rows follow the format "
+"template; unlinked rows are local."
+msgstr ""
+"Mallkolumnen som raden kopierades från. Länkade rader följer formatmallen; "
+"olänkade rader är lokala."
+
+#. module: edi_base
+#: model:ir.model.fields,help:edi_base.field_edi_route__route_type
+msgid ""
+"Which flow this route carries. Modules add their own values with "
+"selection_add (e.g. gs1_in, gs1_out, xls_order_in)."
+msgstr ""
+"Vilket flöde routen bär. Moduler lägger till egna värden med selection_add "
+"(t.ex. gs1_in, gs1_out, xls_order_in)."
+
+#. module: edi_base
+#. odoo-python
+#: code:addons/edi_base/models/edi_grammar.py:0
+msgid "~ change %(name)s.%(field)s: %(old)s → %(new)s"
+msgstr "~ ändra %(name)s.%(field)s: %(old)s → %(new)s"

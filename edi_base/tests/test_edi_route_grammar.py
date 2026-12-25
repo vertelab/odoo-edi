@@ -144,10 +144,13 @@ class TestEdiRouteGrammar(TransactionCase):
         grammar = template.action_create_grammar()
         self.assertEqual(grammar.format, 'xml')
         self.assertEqual(len(grammar.column_ids), 2)
-        # a change in the template does NOT change the created grammar
+        # the grammar is linked to the template (D1)
+        self.assertEqual(grammar.template_id, template)
+        self.assertTrue(all(grammar.column_ids.mapped('template_column_id')))
+        # a change in the template DOES reach the grammar (D3)
         template.column_ids[0].name = 'renamed'
         self.assertTrue(grammar.column_ids.filtered(
-            lambda c: c.name == 'order_id'))
+            lambda c: c.name == 'renamed'))
 
     def test_11_template_generate(self):
         template = self.env['edi.grammar.template'].create({
@@ -235,3 +238,90 @@ class TestEdiRouteGrammar(TransactionCase):
         route = self.env['edi.route'].create({'direction': 'out'})
         session = route.create_edi_session()
         self.assertEqual(session.route_type, 'Generic route')
+
+    # ── edi-grammar-inheritance: linking, sync, company ──────────────
+
+    def _template(self, **kw):
+        vals = {
+            'name': 'xls:order', 'format': 'xls', 'version': 1,
+            'column_ids': [
+                (0, 0, {'name': 'sku', 'type': 'text', 'required': True,
+                        'position': 1}),
+                (0, 0, {'name': 'qty', 'type': 'decimal', 'required': True,
+                        'position': 2}),
+            ],
+        }
+        vals.update(kw)
+        return self.env['edi.grammar.template'].create(vals)
+
+    def test_22_template_change_adds_column_to_grammar(self):
+        template = self._template()
+        grammar = template.action_create_grammar()
+        self.assertEqual(len(grammar.column_ids), 2)
+        self.env['edi.grammar.template.column'].create({
+            'template_id': template.id, 'name': 'price', 'type': 'decimal',
+            'position': 3})
+        grammar.invalidate_recordset()
+        self.assertEqual(len(grammar.column_ids), 3)
+        added = grammar.column_ids.filtered(lambda c: c.name == 'price')
+        self.assertEqual(added.template_column_id.name, 'price')
+
+    def test_23_template_change_updates_and_removes_linked_columns(self):
+        template = self._template()
+        grammar = template.action_create_grammar()
+        template.column_ids.filtered(lambda c: c.name == 'sku').write(
+            {'name': 'article', 'required': False})
+        grammar.invalidate_recordset()
+        self.assertIn('article', grammar.column_ids.mapped('name'))
+        self.assertNotIn('sku', grammar.column_ids.mapped('name'))
+        template.column_ids.filtered(lambda c: c.name == 'qty').unlink()
+        grammar.invalidate_recordset()
+        self.assertNotIn('qty', grammar.column_ids.mapped('name'))
+
+    def test_24_local_column_survives_sync_and_is_not_pushed(self):
+        template = self._template()
+        grammar = template.action_create_grammar()
+        self.env['edi.grammar.column'].create({
+            'grammar_id': grammar.id, 'name': 'customer_note',
+            'type': 'text', 'position': 9})
+        template.column_ids.filtered(lambda c: c.name == 'qty').write(
+            {'position': 5})
+        grammar.invalidate_recordset()
+        names = grammar.column_ids.mapped('name')
+        self.assertIn('customer_note', names)
+        self.assertNotIn('customer_note',
+                         template.column_ids.mapped('name'))
+        local = grammar.column_ids.filtered(
+            lambda c: c.name == 'customer_note')
+        self.assertFalse(local.template_column_id)
+
+    def test_25_grammar_shows_template_diff_and_syncs_on_button(self):
+        template = self._template()
+        grammar = template.action_create_grammar()
+        self.assertFalse(grammar.needs_sync)
+        # a local edit of a linked column makes the grammar diverge (D4)
+        grammar.column_ids.filtered(lambda c: c.name == 'sku').write(
+            {'name': 'sku_local'})
+        grammar.invalidate_recordset()
+        self.assertTrue(grammar.needs_sync)
+        self.assertIn('sku_local', grammar.template_diff or '')
+        # the button pulls the template value back
+        grammar.action_sync_from_template()
+        grammar.invalidate_recordset()
+        self.assertFalse(grammar.needs_sync)
+        self.assertIn('sku', grammar.column_ids.mapped('name'))
+
+    def test_26_grammar_belongs_to_a_company(self):
+        grammar = self._grammar()
+        self.assertEqual(grammar.company_id, self.env.company)
+        other = self.env['res.company'].create({'name': 'Grammar Co'})
+        grammar2 = self._grammar(company_id=other.id)
+        self.assertEqual(grammar2.company_id, other)
+
+    def test_27_template_version_follows_to_the_grammar(self):
+        template = self._template()
+        grammar = template.action_create_grammar()
+        self.assertEqual(grammar.version, 1)
+        template.version = 2
+        grammar.invalidate_recordset()
+        self.assertEqual(grammar.version, 2)

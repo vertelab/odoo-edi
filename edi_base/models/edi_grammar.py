@@ -38,6 +38,11 @@ class EdiGrammarColumn(models.Model):
     grammar_id = fields.Many2one(
         'edi.grammar', string="Grammar", required=True, ondelete='cascade',
         index=True)
+    template_column_id = fields.Many2one(
+        'edi.grammar.template.column', string="Template Column",
+        ondelete='cascade', index=True,
+        help="The template column this row was copied from. Linked rows "
+             "follow the format template; unlinked rows are local.")
     name = fields.Char(string="Column Name", required=True)
     type = fields.Selection(
         COLUMN_TYPES, string="Type", required=True, default='text')
@@ -69,6 +74,117 @@ class EdiGrammar(models.Model):
     description = fields.Text(string="Description")
     column_ids = fields.One2many(
         'edi.grammar.column', 'grammar_id', string="Columns")
+    company_id = fields.Many2one(
+        'res.company', string="Company", index=True, required=True,
+        default=lambda self: self.env.company,
+        help="Company that owns the grammar (D5). Format templates are "
+             "global; a grammar belongs to one company.")
+    template_id = fields.Many2one(
+        'edi.grammar.template', string="Format Template", ondelete='set null',
+        index=True,
+        help="The format template this grammar was created from (D1). "
+             "Empty = a standalone grammar.")
+    needs_sync = fields.Boolean(
+        string="Template Changed", compute='_compute_needs_sync',
+        help="The format template has columns the grammar does not have "
+             "(yet), or the grammar's linked columns differ from it.")
+    template_diff = fields.Text(
+        string="Template Difference", compute='_compute_needs_sync')
+
+    @api.depends('template_id', 'template_id.column_ids.name',
+                 'column_ids.template_column_id',
+                 'template_id.column_ids.position',
+                 'template_id.column_ids.required',
+                 'template_id.column_ids.type',
+                 'template_id.column_ids.description',
+                 'column_ids', 'column_ids.name', 'column_ids.position',
+                 'column_ids.required', 'column_ids.type',
+                 'column_ids.description')
+    def _compute_needs_sync(self):
+        for grammar in self:
+            changes = grammar._template_changes()
+            grammar.needs_sync = bool(changes)
+            grammar.template_diff = '\n'.join(changes) or False
+
+    def _template_changes(self):
+        """Readable lines for every difference against the template (D4)."""
+        self.ensure_one()
+        if not self.template_id:
+            return []
+        changes = []
+        columns = self.column_ids
+        linked = {c.template_column_id.id: c for c in columns
+                  if c.template_column_id}
+        for tcolumn in self.template_id.column_ids:
+            column = linked.get(tcolumn.id)
+            if not column:
+                changes.append(_("+ add column %(name)s (%(type)s, position "
+                                 "%(position)s)", name=tcolumn.name,
+                                 type=tcolumn.type,
+                                 position=tcolumn.position))
+                continue
+            for field_name in ('name', 'type', 'required', 'position',
+                               'description'):
+                if (column[field_name] or False) != \
+                        (tcolumn[field_name] or False):
+                    changes.append(_("~ change %(name)s.%(field)s: %(old)s → "
+                                     "%(new)s", name=tcolumn.name,
+                                     field=field_name,
+                                     old=column[field_name],
+                                     new=tcolumn[field_name]))
+        template_column_ids = self.template_id.column_ids.ids
+        for column in columns:
+            if column.template_column_id and \
+                    column.template_column_id.id not in template_column_ids:
+                changes.append(_("- remove column %(name)s (gone from the "
+                                 "template)", name=column.name))
+        return changes
+
+    def action_sync_from_template(self):
+        """Sync the grammar's linked columns from its format template (D3)."""
+        self.ensure_one()
+        self._sync_from_template()
+        return True
+
+    def _sync_from_template(self):
+        """Pull the template's columns into the grammar (D3).
+
+        Linked columns are updated, missing ones added, and linked columns
+        whose template column is gone are removed. Unlinked (local) columns
+        are left alone. The version follows the template.
+        """
+        self.ensure_one()
+        template = self.template_id
+        if not template:
+            return
+        values = {}
+        if template.version and template.version != self.version:
+            values['version'] = template.version
+        linked = {c.template_column_id.id: c for c in self.column_ids
+                  if c.template_column_id}
+        template_ids = set(template.column_ids.ids)
+        commands = []
+        for tcolumn in template.column_ids:
+            column_fields = {
+                'name': tcolumn.name,
+                'type': tcolumn.type,
+                'required': tcolumn.required,
+                'position': tcolumn.position,
+                'description': tcolumn.description,
+            }
+            column = linked.get(tcolumn.id)
+            if column:
+                commands.append((1, column.id, column_fields))
+            else:
+                column_fields['template_column_id'] = tcolumn.id
+                commands.append((0, 0, column_fields))
+        for tcolumn_id, column in linked.items():
+            if tcolumn_id not in template_ids:
+                commands.append((2, column.id, 0))
+        if commands:
+            values['column_ids'] = commands
+        if values:
+            self.write(values)
 
     # ── Validation (D4) ────────────────────────────────────────────────
 
@@ -312,6 +428,25 @@ class EdiGrammarTemplateColumn(models.Model):
          'A template cannot have two columns with the same name.'),
     ]
 
+    # ── Push to the grammars created from the template (D3) ───────────
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        columns = super().create(vals_list)
+        columns.mapped('template_id')._sync_grammars()
+        return columns
+
+    def write(self, vals):
+        res = super().write(vals)
+        self.mapped('template_id')._sync_grammars()
+        return res
+
+    def unlink(self):
+        templates = self.mapped('template_id')
+        res = super().unlink()
+        templates._sync_grammars()
+        return res
+
 
 class EdiGrammarTemplate(models.Model):
     _name = 'edi.grammar.template'
@@ -352,14 +487,25 @@ class EdiGrammarTemplate(models.Model):
             'target': 'self',
         }
 
+    def write(self, vals):
+        res = super().write(vals)
+        if 'version' in vals:
+            self._sync_grammars()
+        return res
+
     def action_create_grammar(self):
-        """Create an `edi.grammar` with the template's columns copied."""
+        """Create an `edi.grammar` linked to this template (D1/D2).
+
+        The columns are copied AND linked (`template_column_id`) so the
+        grammar follows the template from then on (D3).
+        """
         self.ensure_one()
         grammar = self.env['edi.grammar'].create({
             'name': self.name,
             'format': self.format,
             'version': self.version,
             'description': self.description,
+            'template_id': self.id,
             'column_ids': [
                 (0, 0, {
                     'name': column.name,
@@ -367,8 +513,19 @@ class EdiGrammarTemplate(models.Model):
                     'required': column.required,
                     'position': column.position,
                     'description': column.description,
+                    'template_column_id': column.id,
                 })
                 for column in self.column_ids
             ],
         })
         return grammar
+
+    # ── Push: template changes reach the grammars (D3) ────────────────
+
+    def _sync_grammars(self):
+        """Sync every grammar created from this template."""
+        for template in self:
+            grammars = self.env['edi.grammar'].search(
+                [('template_id', '=', template.id)])
+            for grammar in grammars:
+                grammar._sync_from_template()
