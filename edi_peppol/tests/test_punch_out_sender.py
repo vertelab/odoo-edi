@@ -150,7 +150,8 @@ class TestPunchOutSender(TransactionCase):
             display_type = False
 
         class FakeOrder:
-            order_line = [FakeLine()]
+            def __init__(self):
+                self.order_line = [FakeLine()]
 
         lines = self.sender.cart_from_sale_order(FakeOrder())
         self.assertEqual(len(lines), 1)
