@@ -160,3 +160,52 @@ class TestPunchOutSender(TransactionCase):
         xml = self.sender.build_response_xml(self.buyer, lines,
                                              cart_id='CART-5')
         self.assertIn('BULT-1', xml)
+
+
+class TestPeppolCodelist(TransactionCase):
+    """10.4 — deviation report: provider surface vs codelist version."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env = cls.env(context=dict(cls.env.context,
+                                       tracking_disable=True))
+        cls.codelist = cls.env['peppol.codelist']
+
+    def test_09_load_codelist(self):
+        data = self.codelist.load_codelist()
+        self.assertEqual(str(data['version']), '9.7')
+        self.assertGreater(len(data['entries']), 200)
+        self.assertIn('state', next(iter(data['entries'].values())))
+
+    def test_10_load_codelist_wrong_version(self):
+        from odoo.exceptions import UserError
+        with self.assertRaises(UserError):
+            self.codelist.load_codelist(version='99.9')
+
+    def test_11_deviation_report_states(self):
+        data = self.codelist.load_codelist()
+        entries = data['entries']
+        active = [v for v, e in entries.items() if e['state'] == 'active']
+        removed = [v for v, e in entries.items() if e['state'] == 'removed']
+        deprecated = [v for v, e in entries.items()
+                      if e['state'] == 'deprecated']
+        provider = active[:5] + removed[:2] + deprecated[:1] + ['urn:unknown']
+        report = self.codelist.deviation_report(provider)
+        self.assertIn('urn:unknown', report['added'])
+        self.assertTrue(report['removed'])
+        self.assertEqual(len(report['state_changed']), 3)
+
+    def test_12_provider_surface_reads_transport_fields(self):
+        # edi_b2brouter is not in the edi_peppol test registry — the
+        # capability fields are read through the transport's field list.
+        transport = self.env['edi.transport'].create({
+            'name': 'Codelist test'})
+        surface = self.codelist.provider_surface(transport)
+        self.assertEqual(surface, set())
+
+    def test_13_report_for_transport(self):
+        transport = self.env['edi.transport'].create({
+            'name': 'Codelist test 2'})
+        report = self.codelist.report_for_transport(transport)
+        self.assertTrue(report['removed'])
