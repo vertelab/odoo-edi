@@ -1,10 +1,8 @@
-# -*- coding: utf-8 -*-
 # Copyright 2026 Vertel Sverige AB
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo.tests import tagged
-
 from odoo.addons.account_edi_ubl_cii.tests.common import TestUblBis3Common
+from odoo.tests import tagged
 
 # The payment accounts used by the real supplier invoice XML 30841
 # (Vitec BidTheatre -> Berget AI AB).
