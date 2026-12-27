@@ -71,6 +71,10 @@ class TestEdiBotsLessons(TransactionCase):
     def test_34_reference_searchable(self):
         journal = self.env['account.journal'].search(
             [('type', '=', 'sale'), ('company_id', '=', self.env.company.id)], limit=1)
+        # l10n_se sets invoice_reference_model = se_ocr2; its implementation
+        # lives in l10n_se, which is not loaded in the edi_base test registry.
+        if 'invoice_reference_model' in journal._fields:
+            journal.invoice_reference_model = 'odoo'
         move = self.env['account.move'].create({
             'move_type': 'out_invoice',
             'partner_id': self.partner.id,

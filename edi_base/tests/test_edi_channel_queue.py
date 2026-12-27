@@ -31,6 +31,12 @@ class TestEdiChannelAndPackaging(TransactionCase):
             'format': 'json',
             'mimetype': 'application/json',
         })
+        # A Kivra transport may already exist (l10n_se_kivra_edi auto-installs
+        # one on the kivra channel). _select_channel searches limit=1, so make
+        # sure the test transport is the one found for the kivra channel.
+        cls.env['edi.transport'].search([
+            ('channel_id', '=', cls.channel_kivra.id),
+            ('id', '!=', cls.transport.id)]).write({'channel_id': False})
         cls.company = cls.env.company
         cls.company.write({'is_public_actor': False,
                            'delivery_channel_priority': 'peppol,kivra,email'})
