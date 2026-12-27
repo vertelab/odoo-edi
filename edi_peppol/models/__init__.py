@@ -10,3 +10,4 @@ from . import res_partner
 from . import stock_picking
 from . import edi_message_format_completeness
 from . import edi_envelope
+from . import punch_out_sender
