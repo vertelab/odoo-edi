@@ -281,3 +281,50 @@ class TestB2brouter(TransactionCase):
         self.assertEqual(env1, env2)
         self.assertEqual(self.env['b2brouter.idempotence'].search_count([
             ('external_id', '=', 'inv-9'), ('kind', '=', 'invoice')]), 1)
+
+    # ── 9.2 state change on existing envelope ────────────────────────
+
+    def test_28_state_change_updates_envelope(self):
+        envelope = self.env['edi.envelope'].create({
+            'name': 'INV-B2B', 'b2brouter_invoice_id': 'inv-55',
+            'type': 'sbd'})
+        res = self.transport._b2brouter_apply_state_change({
+            'invoice_id': 'inv-55', 'state': 'delivered'})
+        self.assertEqual(res, envelope)
+        self.assertIn('confirmed_delivered',
+                      envelope.event_ids.mapped('kind'))
+
+    def test_29_state_change_unknown_invoice_ignored(self):
+        res = self.transport._b2brouter_apply_state_change({
+            'invoice_id': 'nope', 'state': 'delivered'})
+        self.assertFalse(res)
+
+    # ── 9.5 incoming responses with the correct source ───────────────
+
+    def test_30_responses_recorded_with_poll_source(self):
+        envelope = self.env['edi.envelope'].create({
+            'name': 'INV-B2B2', 'b2brouter_invoice_id': 'inv-66',
+            'type': 'sbd'})
+        patcher, calls = self._mock([
+            (200, b'{"responses": [{"invoice_id": "inv-66", '
+                  b'"state": "rejected"}]}')])
+        with patcher:
+            self.transport._b2brouter_process_responses('inv-66')
+        event = envelope.event_ids.filtered(
+            lambda e: e.kind == 'recipient_rejected')
+        self.assertTrue(event)
+        self.assertEqual(event[0].source, 'poll')
+
+    # ── 10.7 addressing per document type ────────────────────────────
+
+    def test_31_address_for_uses_partner_peppol_id(self):
+        partner = self.env['res.partner'].create({
+            'name': 'P', 'peppol_eas': '0007', 'peppol_endpoint': '5566778899'})
+        addr = self.transport._b2brouter_address_for(partner, 'credit_note')
+        self.assertEqual(addr['pin_scheme'], '0007')
+        self.assertEqual(addr['pin_value'], '5566778899')
+        self.assertEqual(addr['document_type'], 'credit_note')
+
+    def test_32_address_for_empty_without_peppol_id(self):
+        partner = self.env['res.partner'].create({'name': 'Ingen Peppol'})
+        self.assertFalse(self.transport._b2brouter_address_for(partner))

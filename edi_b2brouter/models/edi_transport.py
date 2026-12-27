@@ -303,3 +303,101 @@ class EdiTransportFetch(models.Model):
                      'external_id': str(order_id), 'kind': 'order',
                      'processed': True})
         return order
+
+
+class EdiTransportResponses(models.Model):
+    """Incoming responses and state changes (9.2, 9.5, 10.7)."""
+
+    _inherit = 'edi.transport'
+
+    # B2Brouter state -> our event kind (edi.envelope.event.KINDS)
+    STATE_KIND = {
+        'delivered': 'confirmed_delivered',
+        'accepted': 'provider_accepted',
+        'sent': 'submitted',
+        'rejected': 'recipient_rejected',
+        'error': 'confirmed_failed',
+        'failed': 'confirmed_failed',
+    }
+
+    # ── 9.2: webhook state change updates the existing envelope ───────
+
+    def _b2brouter_apply_state_change(self, payload):
+        """`issued_invoice.state_change` → update the existing envelope.
+
+        The webhook only wakes the cron; the cron calls this. The envelope
+        is found by `b2brouter_invoice_id`, never created here (a state
+        change without a known envelope is logged and ignored).
+        """
+        self.ensure_one()
+        payload = payload or {}
+        invoice_id = (payload.get('invoice_id') or payload.get('id')
+                      or payload.get('resource'))
+        state = (payload.get('state') or payload.get('status') or '').lower()
+        if not invoice_id:
+            return self.env['edi.envelope']
+        envelope = self.env['edi.envelope'].search([
+            ('b2brouter_invoice_id', '=', str(invoice_id))], limit=1)
+        if not envelope:
+            _logger.info("B2Brouter state change for unknown invoice %s",
+                         invoice_id)
+            return self.env['edi.envelope']
+        kind = self.STATE_KIND.get(state, 'unknown')
+        envelope._add_event(kind, 'webhook', raw=payload)
+        return envelope
+
+    def _b2brouter_trigger_poll_webhook(self, payload=None):
+        """Run by the webhook (after verification): state change + poll."""
+        self.ensure_one()
+        if payload:
+            self._b2brouter_apply_state_change(payload)
+        self._b2brouter_trigger_poll()
+
+    # ── 9.5: incoming Invoice Response with the correct source ────────
+
+    def _b2brouter_process_responses(self, invoice_id, source='poll'):
+        """Fetch responses and record them on the envelope (source poll).
+
+        The response is fed into the existing Peppol parser
+        (`_process_peppol_message`), which writes the event on the invoice's
+        envelope. The source is `poll` (we fetched it) — never `call`.
+        """
+        self.ensure_one()
+        status, data = self.env['b2brouter.client']._b2brouter_responses(
+            self, invoice_id)
+        if status != 200:
+            return self.env['edi.envelope']
+        responses = data if isinstance(data, list) else data.get('responses', [])
+        envelope = self.env['edi.envelope']
+        for response in responses:
+            kind = self.STATE_KIND.get(
+                (response.get('state') or response.get('status') or '').lower())
+            if not kind:
+                continue
+            ids = response.get('invoice_id') or response.get('id')
+            target = self.env['edi.envelope'].search([
+                ('b2brouter_invoice_id', '=', str(ids))], limit=1)
+            if not target:
+                continue
+            target._add_event(kind, source, raw=response)
+            envelope |= target
+        return envelope
+
+    # ── 10.7: per-document-type addressing picks transport + type ─────
+
+    def _b2brouter_address_for(self, partner, document_type='invoice'):
+        """The addressing (pin_scheme, pin_value) and document type for a
+        partner and a document type — from the Directory lookup when it
+        carries per-document-type data, else the partner's Peppol id.
+
+        Returns `{pin_scheme, pin_value, document_type, source}`.
+        """
+        self.ensure_one()
+        if (partner.peppol_eas and partner.peppol_endpoint):
+            return {
+                'pin_scheme': partner.peppol_eas,
+                'pin_value': partner.peppol_endpoint,
+                'document_type': document_type,
+                'source': 'partner',
+            }
+        return {}

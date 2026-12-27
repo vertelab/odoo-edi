@@ -11,7 +11,7 @@
 ##############################################################################
 {
     'name': 'EDI: B2Brouter (Peppol Access Point)',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'summary': 'B2Brouter REST transport: invoice out/in, order polling, '
                'status and responses, Peppol Directory lookup',
     'category': '',
