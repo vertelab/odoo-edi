@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Punch Out — the seller half (11.21.0)."""
 
 import base64

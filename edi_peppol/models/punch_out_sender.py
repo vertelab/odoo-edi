@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Punch Out — the seller half (11.21.0).
 
 The buyer half (receiving a Punch Out request and returning a cart) lives
@@ -17,7 +16,7 @@ import logging
 from datetime import datetime
 from xml.sax.saxutils import escape
 
-from odoo import _, api, fields, models
+from odoo import _, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
