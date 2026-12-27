@@ -15,6 +15,18 @@ class TestPeppolPaymentBis3(TestUblBis3Common):
     """Verify the fixes delivered by edi_peppol_payment."""
 
     @classmethod
+    def get_default_groups(cls):
+        # `account_payment_order` (OCA) gives the only create right on
+        # res.partner.bank to its own group. The module is not in the test
+        # registry, so find the group by name instead of xmlid.
+        groups = super().get_default_groups()
+        payment_group = cls.env['res.groups'].search([
+            ('name', '=', 'Accounting / Payments')], limit=1)
+        if payment_group:
+            groups |= payment_group
+        return groups
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         # The common mixin's test company uses EUR (currency_id=base.EUR). A

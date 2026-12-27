@@ -19,6 +19,25 @@ class TestIncomingPeppolBank(TestUblBis3Common):
     Peppol (UBL BIS3) invoices, plus surfacing of all received accounts."""
 
     @classmethod
+    def get_default_groups(cls):
+        # `account_payment_order` (OCA) gives the only create right on
+        # res.partner.bank to its own group. The module is not in the test
+        # registry, so find the group by name instead of xmlid.
+        groups = super().get_default_groups()
+        payment_group = cls.env['res.groups'].search([
+            ('name', '=', 'Accounting / Payments')], limit=1)
+        if payment_group:
+            groups |= payment_group
+        return groups
+
+    @classmethod
+    def _create_partner_be(cls, **kwargs):
+        import logging
+        logging.getLogger(__name__).warning(
+            "DEBUG uid=%s user=%s", cls.env.uid, cls.env.user.login)
+        return super()._create_partner_be(**kwargs)
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         # The import path runs on the bis3 model; exercise its helpers there.
